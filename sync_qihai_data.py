@@ -1136,13 +1136,17 @@ def inject_into_html(html_path, payload):
     with open(html_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    start_marker = "/*__QIHAI_EMBEDDED_DATA_START__*/"
-    end_marker = "/*__QIHAI_EMBEDDED_DATA_END__*/"
-    pattern = re.compile(re.escape(start_marker) + r".*?" + re.escape(end_marker), re.DOTALL)
+    # 以字串拼接產生標記，避免被自身內嵌於 HTML 字串時誤匹配
+    start_marker = "/*" + "__QIHAI_EMBEDDED_DATA_START__" + "*/"
+    end_marker = "/*" + "__QIHAI_EMBEDDED_DATA_END__" + "*/"
+    pattern = re.compile(
+        r"(?m)^[ \t]*" + re.escape(start_marker) + r"[ \t]*\r?\n.*?^[ \t]*" + re.escape(end_marker) + r"[ \t]*$",
+        re.DOTALL,
+    )
     if not pattern.search(content):
         return False
 
-    json_str = json.dumps(payload, ensure_ascii=False)
+    json_str = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     replacement = f"{start_marker}\nconst EMBEDDED_DATA = {json_str};\n{end_marker}"
     updated = pattern.sub(lambda _: replacement, content, count=1)
 
