@@ -1,0 +1,48 @@
+name: 期海戰情室每日自動同步
+
+on:
+  schedule:
+    # GitHub Actions 排程採用 UTC 時間（台灣時間 = UTC+8）
+    # 1) 週一～週五 台灣 07:35（美股收盤 + 台指夜盤 05:00 收盤後，開盤前預備）
+    - cron: '35 23 * * 0-4'
+    # 2) 週一～週五 台灣 14:05（台指日盤 13:45 收盤後，即時更新日/週/月振幅與價差）
+    - cron: '5 6 * * 1-5'
+    # 3) 週一～週五 台灣 15:45（期交所公布三大法人未平倉、P/C Ratio 與週選大量區後）
+    - cron: '45 7 * * 1-5'
+  # 允許隨時在 GitHub 網頁或手機 App 手動按「Run workflow」即時更新
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-market-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 簽出專案檔案
+        uses: actions/checkout@v4
+
+      - name: 啟用 Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 執行台美股與週選資料同步
+        env:
+          # 選用：若遇 FinMind 免費次數上限，可在 Repo Settings -> Secrets 新增 FINMIND_TOKEN
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: |
+          python sync_qihai_data.py
+
+      - name: 自動提交並發布最新戰情室資料
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qihai_latest.json index.html
+          if git diff --staged --quiet; then
+            echo "資料無變動，略過提交。"
+          else
+            TZ=Asia/Taipei date_str=$(date "+%Y-%m-%d %H:%M")
+            git commit -m "chore: 自動更新期海戰情室數據 ($date_str)"
+            git push
+          fi
