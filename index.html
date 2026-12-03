@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>期海戰情室 v3.0｜當下即時快照・週振幅・週選未平倉大量區</title>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --bg-elev: #111827;
+    --card: #131c2e;
+    --card-2: #172236;
+    --border: #23304a;
+    --border-soft: #1b263d;
+    --text: #e8eef9;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.16);
+    /* 預設：台股紅漲綠跌 */
+    --up: #f43f5e;
+    --up-bg: rgba(244, 63, 94, 0.14);
+    --down: #10b981;
+    --down-bg: rgba(16, 185, 129, 0.14);
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+  }
+
+  body.us-colors {
+    --up: #10b981;
+    --up-bg: rgba(16, 185, 129, 0.14);
+    --down: #f43f5e;
+    --down-bg: rgba(244, 63, 94, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--text-dim); }
+  .accent { color: var(--accent); }
+  .amber { color: var(--amber); }
+  .purple { color: #c4b5fd; }
+
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 16px 20px 44px; }
+
+  /* Top Command Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(10, 14, 23, 0.93);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .topbar-inner {
+    max-width: 1480px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28);
+  }
+  .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+  .brand .ver { font-size: 11px; padding: 2px 7px; border-radius: 99px; background: var(--purple-soft); color: #c4b5fd; font-weight: 600; }
+  .brand p { font-size: 12px; color: var(--text-dim); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .seg {
+    display: inline-flex; background: var(--bg-elev); border: 1px solid var(--border);
+    border-radius: 9px; padding: 2px;
+  }
+  .seg button {
+    border: none; background: transparent; color: var(--text-dim);
+    padding: 6px 11px; font-size: 12.5px; font-weight: 600; border-radius: 7px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg button.active { background: var(--accent); color: #061321; }
+  .seg button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .seg-sm button { padding: 3px 9px; font-size: 11.5px; }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 12px; font-size: 12.5px; font-weight: 600; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); background: var(--card-2); }
+  .btn-primary { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+  .btn-primary:hover { background: #0369a1; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+  /* Status Strip */
+  .status-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 14px; margin-bottom: 16px;
+  }
+  .status-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-elev);
+  }
+  .pill.live { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.12); color: #34d399; }
+  .pill.realtime { border-color: rgba(56,189,248,0.55); background: rgba(56,189,248,0.14); color: #38bdf8; }
+  .pill.night { border-color: rgba(167,139,250,0.55); background: rgba(167,139,250,0.14); color: #c4b5fd; }
+  .pill.demo { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: #fbbf24; }
+  .pill.clickable { cursor: pointer; }
+  .pill.clickable:hover { filter: brightness(1.15); }
+  .status-note { font-size: 12px; color: var(--text-dim); }
+
+  /* Sync Console */
+  .sync-console {
+    display: none; background: #070b12; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px; margin-bottom: 16px;
+    font-family: var(--mono); font-size: 12px; max-height: 220px; overflow-y: auto;
+  }
+  .sync-console.open { display: block; }
+  .log-line { padding: 2px 0; border-bottom: 1px dashed rgba(255,255,255,0.04); }
+  .log-ok { color: #34d399; }
+  .log-warn { color: #fbbf24; }
+  .log-err { color: #fb7185; }
+  .log-info { color: #93c5fd; }
+
+  /* 5-Column KPI Strip */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px 15px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .kpi-label { font-size: 11.5px; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .kpi-val { font-size: 21px; font-weight: 700; letter-spacing: -0.3px; }
+  .kpi-sub { font-size: 11.5px; color: var(--text-dim); display: flex; flex-wrap: wrap; gap: 7px; }
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .badge-up { background: var(--up-bg); color: var(--up); }
+  .badge-down { background: var(--down-bg); color: var(--down); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-purple { background: var(--purple-soft); color: #c4b5fd; }
+
+  /* Cards & Grid */
+  .grid-2 { display: grid; grid-template-columns: 1.22fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 13px;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;
+  }
+  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .mod-tag {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+    background: var(--bg-elev); border: 1px solid var(--border); color: var(--accent);
+  }
+  .card-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+  .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  /* Sub-panels & Metric Rows */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .stat-box {
+    background: var(--bg-elev); border: 1px solid var(--border-soft); border-radius: 9px;
+    padding: 9px 11px;
+  }
+  .stat-box .lbl { font-size: 11.5px; color: var(--text-dim); }
+  .stat-box .val { font-size: 15.5px; font-weight: 700; margin-top: 2px; }
+  .stat-box .hint { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  /* Base Running Calculator */
+  .calc-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .calc-bar label { font-size: 12px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+  .calc-bar input, .calc-bar select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 8px; font-family: var(--mono); font-size: 12.5px;
+  }
+  .calc-bar input { width: 96px; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7.5px 9px; text-align: right; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+  th { color: var(--text-dim); font-weight: 600; font-size: 11.5px; background: rgba(10,14,23,0.4); }
+  th:first-child, td:first-child { text-align: left; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--accent); }
+  tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+
+  /* SVG container */
+  .chart-box {
+    background: #0d1422; border: 1px solid var(--border-soft); border-radius: 10px;
+    padding: 10px 10px 6px; width: 100%; overflow: hidden;
+  }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+  .chart-legend {
+    display: flex; flex-wrap: wrap; gap: 11px; font-size: 11.5px; color: var(--text-dim);
+    margin-bottom: 6px; padding: 0 4px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  /* Progress / Position Bar */
+  .pos-track {
+    height: 10px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 99px; position: relative; overflow: visible; margin: 7px 0 4px;
+  }
+  .pos-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--down), var(--amber), var(--up)); opacity: 0.7; }
+  .pos-pin {
+    position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px;
+    background: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.8); transform: translateX(-50%);
+  }
+
+  /* Option Wall Panel */
+  .opt-banner {
+    background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(56,189,248,0.05));
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 10px; padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* Breadth Heat Bar */
+  .heat-cell {
+    display: inline-block; min-width: 62px; padding: 2px 7px; border-radius: 5px;
+    font-family: var(--mono); font-weight: 600; text-align: right;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 8, 15, 0.78); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+    padding: 20px 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-head h3 { font-size: 16px; font-weight: 700; }
+  .close-btn { background: transparent; border: none; color: var(--text-dim); font-size: 20px; cursor: pointer; }
+  .close-btn:hover { color: var(--text); }
+
+  .dropzone {
+    border: 2px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center;
+    background: var(--bg-elev); cursor: pointer; transition: all 0.15s; margin-bottom: 12px;
+  }
+  .dropzone.dragover, .dropzone:hover { border-color: var(--accent); background: rgba(56,189,248,0.06); }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; color: var(--text-dim); }
+  .field input, .field textarea {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 10px; font-family: var(--mono); font-size: 13px;
+  }
+  .field textarea { min-height: 95px; resize: vertical; font-size: 12px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; z-index: 200;
+    background: #0f172a; border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5); opacity: 0; transform: translateY(10px);
+    pointer-events: none; transition: all 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .footer-note {
+    text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px;
+    padding-top: 14px; border-top: 1px solid var(--border-soft);
+  }
+
+  @media (max-width: 1240px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 1080px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Command Bar -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">期</div>
+      <div>
+        <h1>期海戰情室 <span class="ver">v3.0 雲端自動更新版</span></h1>
+        <p>當下即時／夜盤快照 ・ 日／週／月振幅測距 ・ 週選 OI 莊家防線 ・ 正逆價差 ・ 主力成本 ・ 美股共振</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="商品切換">
+        <button id="btnInstTX" class="active" onclick="setInstrument('TX')">TX1! 台指近月</button>
+        <button id="btnInstNQ" onclick="setInstrument('NQ')">NQ1! 小那斯達克</button>
+      </div>
+      <div class="seg" role="group" aria-label="時段切換">
+        <button id="btnSessDay" class="active" onclick="setSession('day')">日盤</button>
+        <button id="btnSessFull" onclick="setSession('full')">全盤 (含夜盤)</button>
+      </div>
+      <button class="btn btn-primary" id="btnSync" onclick="syncLiveData()">🔄 線上同步</button>
+      <button class="btn" onclick="openImportModal()">📂 匯入 / 腳本</button>
+      <button class="btn" onclick="openEditModal()">✏️ 編輯今日</button>
+      <button class="btn" onclick="copyBriefing()">📋 複製摘要</button>
+      <button class="btn" id="btnColorMode" onclick="toggleColorMode()">🎨 台股紅漲</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Data Source & Snapshot Status Bar -->
+  <section class="status-bar">
+    <div class="status-pills">
+      <span id="pillTW" class="pill demo">🟡 台指價格：DEMO</span>
+      <span id="pillChip" class="pill demo">🟡 法人／週選OI：DEMO</span>
+      <span id="pillUS" class="pill demo">🟡 小那／美股權值：DEMO</span>
+      <span id="pillNightHint" class="pill night clickable" style="display:none" onclick="setSession('full')"></span>
+    </div>
+    <div class="status-note" id="pillUpdated">
+      GitHub Actions 雲端自動排程更新（開啟網頁自動載入最新資料）
+    </div>
+  </section>
+
+  <!-- Live Sync Log Console -->
+  <section id="syncConsole" class="sync-console" aria-live="polite"></section>
+
+  <!-- 5-Column KPI Summary Strip -->
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- Row 1: Module 01 (Daily Range) + Module 02 (Weekly Range) -->
+  <section class="grid-2-eq">
+    <!-- Module 01: Daily Range -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><span class="mod-tag">模組 01</span> 日振幅條件分群均值 ＆ 動態「壘包停利」</div>
+          <div class="card-sub">近 20 交易日拆解小波動（盤整）與大波動（趨勢）均值，推算當日／隔日多空關卡</div>
+        </div>
+        <span id="m1RegimeBadge" class="badge badge-accent">計算中</span>
+      </div>
+
+      <div class="stat-row" id="m1Stats"></div>
+
+      <div class="chart-box">
+        <div class="chart-legend">
+          <span class="leg-item"><i class="leg-dot" style="background:#38bdf8"></i>小波動日</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#f59e0b"></i>大波動日</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#f43f5e"></i>最新交易日</span>
+          <span class="leg-item">--- 小波均 / 20日均 / 大波均</span>
+        </div>
+        <div id="chartRangeSvg"></div>
+      </div>
+
+      <div>
+        <div class="calc-bar">
+          <label>測距基準價
+            <input type="number" step="1" id="baseAnchorInput" oninput="renderBaseTable()">
+          </label>
+          <label>劇本
+            <select id="baseScenarioSelect" onchange="renderBaseTable()">
+              <option value="small">盤整盤（小波均）</option>
+              <option value="avg" selected>常態盤（20日均）</option>
+              <option value="big">趨勢盤（大波均）</option>
+            </select>
+          </label>
+          <button class="btn btn-sm" onclick="resetAnchorToClose()">最新價</button>
+          <span class="status-note num" id="baseScenarioPts"></span>
+        </div>
+        <div class="tbl-wrap" style="margin-top:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>壘包關卡</th>
+                <th>係數</th>
+                <th>預估點數</th>
+                <th>上方壓力 (+Δ)</th>
+                <th>下方支撐 (−Δ)</th>
+              </tr>
+            </thead>
+            <tbody id="baseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 02: Weekly Range -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><span class="mod-tag">模組 02</span> 週振幅條件分群 ＆ 本週剩餘空間測距</div>
+          <div class="card-sub" id="m2wSub">以近 20 週拆解盤整週／趨勢週均值，檢核本週波動是否耗盡</div>
+        </div>
+        <div class="head-right">
+          <div class="seg seg-sm" role="group" aria-label="週期定義切換">
+            <button id="btnWkNat" class="active" onclick="setWeekMode('natural')">自然週 (一~五)</button>
+            <button id="btnWkSet" onclick="setWeekMode('settle')">週選週 (四~三)</button>
+          </div>
+          <span id="m2wRegimeBadge" class="badge badge-accent">計算中</span>
+        </div>
+      </div>
+
+      <div class="stat-row" id="m2wStats"></div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);">
+          <span>本週低點 <strong id="m2wLowLbl" class="num" style="color:var(--text)"></strong></span>
+          <span>本週位階 <strong id="m2wPosLbl" class="num accent"></strong></span>
+          <span>本週高點 <strong id="m2wHighLbl" class="num" style="color:var(--text)"></strong></span>
+        </div>
+        <div class="pos-track">
+          <div class="pos-fill" id="m2wPosFill" style="width:50%"></div>
+          <div class="pos-pin" id="m2wPosPin" style="left:50%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:3px;">
+          <span id="m2wWindowLbl"></span>
+          <span id="m2wVwapLbl" class="num"></span>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-legend">
+          <span class="leg-item"><i class="leg-dot" style="background:#38bdf8"></i>小波動週</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#f59e0b"></i>大波動週</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#a78bfa"></i>本週已實現</span>
+          <span class="leg-item">--- 小波週均 / 週均 / 大波週均</span>
+        </div>
+        <div id="chartWeeklySvg"></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>週波動劇本</th>
+              <th>週均空間</th>
+              <th>本週極限壓 (週低+Δ)</th>
+              <th>剩餘可漲</th>
+              <th>本週極限撐 (週高−Δ)</th>
+              <th>剩餘可跌</th>
+            </tr>
+          </thead>
+          <tbody id="weekTargetBody"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 2: Module 02B (NEW! Weekly Option OI Wall — Full-Width Dedicated Tactical Panel for TX) -->
+  <section class="card" id="optWallCard" style="margin-bottom:16px;">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><span class="mod-tag">模組 02B</span> 週選未平倉大量區（莊家防線）× 週振幅共振診斷</div>
+        <div class="card-sub" id="optSub">追蹤近週／近月台指選擇權 Call 壓力牆與 Put 支撐牆、單日增減量（ΔOI），疊加本週剩餘空間判讀雙重鐵板或破防軋空</div>
+      </div>
+      <div class="head-right">
+        <span id="optContractBadge" class="badge badge-purple num">TXO</span>
+        <span id="optSynergyBadge" class="badge badge-accent">共振判讀中</span>
+      </div>
+    </div>
+
+    <div class="opt-banner" id="optSynergyBox"></div>
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="chart-box">
+        <div class="chart-legend">
+          <span class="leg-item"><i class="leg-dot" style="background:var(--down)"></i>左側：Put 支撐牆 (未平倉口數)</span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--up)"></i>右側：Call 壓力牆 (未平倉口數)</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#38bdf8"></i>虛線：目前台指價位</span>
+        </div>
+        <div id="chartOptWallSvg"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="stat-row-2" id="optTopCards"></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>防線順位</th>
+                <th>Call 壓 (履約)</th>
+                <th>Call OI (ΔOI)</th>
+                <th>Put 撐 (履約)</th>
+                <th>Put OI (ΔOI)</th>
+              </tr>
+            </thead>
+            <tbody id="optTopTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 3: Module 03 (Contract Monthly K) + Module 04 (Basis) -->
+  <section class="grid-2-eq">
+    <!-- Module 03 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><span class="mod-tag">模組 03</span> 期貨合約月 K（結算週期重構）</div>
+          <div class="card-sub" id="m3mSub">依每月第三個星期三結算日切分，消除跨月換倉跳空失真</div>
+        </div>
+        <span id="m3mContractBadge" class="badge badge-amber num">TX</span>
+      </div>
+
+      <div class="stat-row-3" id="m3mStats"></div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);">
+          <span>合約月低點 <strong id="m3mLowLbl" class="num" style="color:var(--text)"></strong></span>
+          <span>目前位階 <strong id="m3mPosLbl" class="num accent"></strong></span>
+          <span>合約月高點 <strong id="m3mHighLbl" class="num" style="color:var(--text)"></strong></span>
+        </div>
+        <div class="pos-track">
+          <div class="pos-fill" id="m3mPosFill" style="width:50%"></div>
+          <div class="pos-pin" id="m3mPosPin" style="left:50%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+          <span id="m3mWindowLbl"></span>
+          <span id="m3mVwapDiffLbl" class="num"></span>
+        </div>
+      </div>
+
+      <div class="chart-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <div class="chart-legend">
+          <span class="leg-item"><i class="leg-dot" style="background:var(--up)"></i>合約收紅</span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--down)"></i>合約收黑</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#f59e0b"></i>合約累積均價 (VWAP)</span>
+        </div>
+        <div id="chartMonthlySvg"></div>
+      </div>
+    </article>
+
+    <!-- Module 04 -->
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><span class="mod-tag">模組 04</span> <span id="m4Title">台指期正逆價差動態（Basis ＆ ΔBasis）</span></div>
+          <div class="card-sub" id="m4Sub">追蹤 TX − TAIEX 盤中相對變化，捕捉期貨領先卡位或避險背離</div>
+        </div>
+        <span id="m4SignalBadge" class="badge badge-accent">診斷中</span>
+      </div>
+
+      <div class="stat-row" id="m4Stats"></div>
+
+      <div class="chart-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <div class="chart-legend">
+          <span class="leg-item"><i class="leg-dot" style="background:var(--up)"></i>正價差 (Contango)</span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--down)"></i>逆價差 (Backwardation)</span>
+          <span class="leg-item">--- 20日平均價差</span>
+        </div>
+        <div id="chartBasisSvg"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 4: Module 05 (VWAP + Net Delta & Institutional OI) -->
+  <section class="card" style="margin-bottom:16px;">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><span class="mod-tag">模組 05</span> 籌碼動能、主力成本線（VWAP）與法人結構</div>
+        <div class="card-sub">分時段重置量價加權成本線 ＋ 內外盤累積淨額（CLV 量能拆解）與三大法人籌碼</div>
+      </div>
+      <span id="m5DivergeBadge" class="badge badge-accent">量價同步</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="chart-box">
+        <div class="chart-legend">
+          <span class="leg-item"><i class="leg-dot" style="background:#38bdf8"></i>盤中價格路徑</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#f59e0b"></i>主力成本線 (VWAP)</span>
+          <span class="leg-item"><i class="leg-dot" style="background:#a78bfa"></i>下圖：累積籌碼差額 (Net Delta)</span>
+        </div>
+        <div id="chartVwapSvg"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+        <div class="stat-row-2" id="m5InstStats"></div>
+        <div id="m5DiagBox" style="background:var(--bg-elev);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--text-dim);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Row 5: Module 06 (US Mega-Cap Multi-Period Ranking) -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title"><span class="mod-tag">模組 06</span> 美股 10 大權值股多週期共振排序（跨市場領先指標）</div>
+        <div class="card-sub">點選欄位標題可即時排序，辨識隔夜美股屬「權值全面共振」或「單一個股拉抬」，輔助研判台指早盤缺口延續性</div>
+      </div>
+      <span id="m6BreadthBadge" class="badge badge-accent">共振分析中</span>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" onclick="sortLeaders('symbol')">代號 / 名稱</th>
+              <th class="sortable" onclick="sortLeaders('sector')">板塊</th>
+              <th class="sortable" onclick="sortLeaders('price')">最新價</th>
+              <th class="sortable" onclick="sortLeaders('chg1d')">當日 1D%</th>
+              <th class="sortable" onclick="sortLeaders('chg5d')">近 5 日%</th>
+              <th class="sortable" onclick="sortLeaders('chg20d')">近 20 日%</th>
+              <th class="sortable" onclick="sortLeaders('rs')">相對強弱 RS</th>
+            </tr>
+          </thead>
+          <tbody id="leadersTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="stat-row-3" id="m6Stats"></div>
+        <div class="chart-box" style="flex:1;">
+          <div class="chart-legend">
+            <span class="leg-item">權值股當日漲跌幅橫截面分布（排序對比）</span>
+          </div>
+          <div id="chartLeadersSvg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    期海戰情室 v3.0｜零外部依賴單檔本機版（當下即時/夜盤快照・日週月三級振幅・週選 OI 莊家防線） ・ 僅供交易研究與作戰規劃參考。
+  </footer>
+</main>
+
+<!-- Modal: Import JSON / Download Python Script -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📂 匯入盤後／即時資料（JSON）或下載同步腳本 v3</h3>
+      <button class="close-btn" onclick="closeModal('importModal')">&times;</button>
+    </div>
+
+    <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-weight:700;margin-bottom:6px;color:var(--accent);">一鍵抓取當下最新快照（免 pip install）：</div>
+      <ol style="padding-left:18px;font-size:12.5px;color:var(--text-dim);display:flex;flex-direction:column;gap:4px;">
+        <li>將 <code>index.html</code> 與 <code>sync_qihai_data.py</code> 放在同一個資料夾。</li>
+        <li>隨時執行 <code>python sync_qihai_data.py</code>：盤前自動帶入剛收盤夜盤、盤中抓即時台指與加權指數、同步抓週選未平倉大量區與美股權值。</li>
+        <li>腳本會<strong>自動把最新資料寫入本網頁</strong>並輸出 <code>qihai_latest.json</code>；重整網頁即生效！</li>
+      </ol>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="downloadPythonScript()">⬇️ 下載 sync_qihai_data.py</button>
+        <button class="btn btn-sm" onclick="exportCurrentJson()">💾 匯出目前戰情 JSON</button>
+        <button class="btn btn-sm" onclick="resetToDemo()">♻️ 清除快取並恢復範例數據</button>
+      </div>
+    </div>
+
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('jsonFileInput').click()">
+      <div style="font-size:22px;margin-bottom:4px;">📥</div>
+      <div style="font-weight:600;">點擊選擇或拖曳 <code>qihai_latest.json</code> 至此處</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">匯入後自動儲存至瀏覽器並立即重算全部模組</div>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="handleFileSelect(event)">
+    </div>
+
+    <div class="field">
+      <label>或直接貼上 qihai_latest.json 內容：</label>
+      <textarea id="jsonPasteBox" placeholder='{"version":"3.0","tw":{...},"us":{...}}'></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('importModal')">取消</button>
+      <button class="btn btn-primary" onclick="importFromTextarea()">套用 JSON 資料</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Edit Today's Data -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="editModalTitle">✏️ 手動微調當下／今日數據</h3>
+      <button class="close-btn" onclick="closeModal('editModal')">&times;</button>
+    </div>
+    <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px;">
+      修改後將同步重算日振幅、本週振幅（自然週與週選週）、週選大量區距離與共振判讀、合約月 K 與價差。
+    </p>
+    <div class="form-grid">
+      <div class="field"><label>交易日期 (YYYY-MM-DD)</label><input id="edDate" type="text"></div>
+      <div class="field"><label>開盤價 (Open)</label><input id="edOpen" type="number" step="0.25"></div>
+      <div class="field"><label>最高價 (High)</label><input id="edHigh" type="number" step="0.25"></div>
+      <div class="field"><label>最低價 (Low)</label><input id="edLow" type="number" step="0.25"></div>
+      <div class="field"><label>最新／收盤價 (Close)</label><input id="edClose" type="number" step="0.25"></div>
+      <div class="field"><label>現貨指數 (TAIEX / NDX)</label><input id="edSpot" type="number" step="0.25"></div>
+      <div class="field"><label>開盤價差 (Basis Open)</label><input id="edBasisOpen" type="number" step="0.5"></div>
+      <div class="field"><label>主力成本線 (VWAP)</label><input id="edVwap" type="number" step="0.25"></div>
+      <div class="field"><label>累積籌碼淨額 (Net Delta)</label><input id="edNetDelta" type="number" step="100"></div>
+      <div class="field"><label>外資台指淨未平倉 (口)</label><input id="edForeignOI" type="number" step="1"></div>
+      <div class="field"><label>週選最大 Call 壓履約價</label><input id="edMaxCallStrike" type="number" step="50"></div>
+      <div class="field"><label>週選最大 Put 撐履約價</label><input id="edMaxPutStrike" type="number" step="50"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('editModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveEditedToday()">套用並重算戰情室</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================================
+// 1. Embedded Sync Script Source & Auto-Injected Data Slot
+// ============================================================================
+const PYTHON_SYNC_SCRIPT = "#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\n\"\"\"\n\u671f\u6d77\u6230\u60c5\u5ba4 v3.0\uff5c\u7576\u4e0b\u5373\u6642\u5feb\u7167 \uff0b \u9031\u9078\u672a\u5e73\u5009\u5927\u91cf\u5340\u540c\u6b65\u5f15\u64ce (sync_qihai_data.py)\n--------------------------------------------------------------------\n\u6838\u5fc3\u5347\u7d1a\uff1a\n1. \u96a8\u6642\u57f7\u884c\u7686\u6293\u53d6\u300c\u7576\u4e0b\u6700\u65b0\u5831\u50f9\u300d\uff1a\n   - \u76e4\u524d\uff0805:00\uff5e08:45\uff09\uff1a\u81ea\u52d5\u6293\u671f\u4ea4\u6240\u525b\u6536\u76e4\u4e4b\u53f0\u6307\u591c\u76e4 OHLC\uff0c\u5373\u6642\u66f4\u65b0\u5168\u76e4\u6700\u65b0\u50f9\u3001\u65e5/\u9031/\u6708\u632f\u5e45\u8207\u660e\u65e5\u58d8\u5305\u57fa\u6e96\n   - \u76e4\u4e2d\uff0808:45\uff5e13:45\uff09\uff1a\u81ea\u52d5\u6293\u671f\u4ea4\u6240\u53f0\u6307\u5373\u6642\u5feb\u7167 (mis.taifex.com.tw) \uff0b \u8b49\u4ea4\u6240\u52a0\u6b0a\u6307\u6578\u5373\u6642\u5831\u50f9 (mis.twse.com.tw)\uff0c\n     \u52d5\u614b\u91cd\u7b97\u4eca\u65e5\u5df2\u5be6\u73fe\u632f\u5e45\u3001\u5269\u9918\u7a7a\u9593\u3001\u5373\u6642\u6b63\u9006\u50f9\u5dee (Basis / \u0394Basis) \u8207\u672c\u9031/\u5408\u7d04\u6708\u4f4d\u968e\n   - \u7f8e\u80a1\u8207\u5c0f\u90a3 (NQ=F)\uff1a\u5373\u6642\u5408\u4f75 Yahoo Finance \u6700\u65b0\u96fb\u5b50\u76e4/\u76e4\u4e2d\u5831\u50f9 (regularMarketPrice)\n2. \u65b0\u589e\u300c\u9031\u9078\u672a\u5e73\u5009\u5927\u91cf\u5340 (Weekly Option OI Wall)\u300d\uff1a\n   - \u900f\u904e FinMind TaiwanOptionDaily (TXO) \u6293\u53d6\u8fd1\u9031/\u8fd1\u6708\u9078\u64c7\u6b0a\u5404\u5c65\u7d04\u50f9 Call/Put \u672a\u5e73\u5009\u91cf\u8207\u300c\u55ae\u65e5\u589e\u6e1b (\u0394OI)\u300d\n   - \u5167\u5efa\u671f\u4ea4\u6240 OpenAPI (DailyMarketReportOpt) \u81ea\u52d5\u5099\u63f4\uff0c\u514d Token \u4ea6\u53ef\u53d6\u5f97\u5b98\u65b9\u6700\u65b0\u5927\u91cf\u5340\n3. \u96f6\u7b2c\u4e09\u65b9\u5957\u4ef6\u4f9d\u8cf4\uff08\u7d14 Python \u5167\u5efa\u6a19\u6e96\u5eab\uff0c\u514d pip install\uff09\n4. \u81ea\u52d5\u8f38\u51fa qihai_latest.json\uff0c\u4e26\u76f4\u63a5\u5beb\u5165\u540c\u8cc7\u6599\u593e\u7684 index.html\n\n\u4f7f\u7528\u65b9\u5f0f\uff1a\n   python sync_qihai_data.py\n\u9078\u7528\u74b0\u5883\u8b8a\u6578\uff1a\n   FINMIND_TOKEN=\u4f60\u7684\u514d\u8cbbToken\uff08\u82e5\u9047\u5230 FinMind \u6bcf\u5c0f\u6642\u6b21\u6578\u9650\u5236\u53ef\u586b\u5165\uff09\n\"\"\"\n\nimport os\nimport re\nimport ssl\nimport json\nimport math\nimport time\nimport urllib.request\nimport urllib.parse\nfrom datetime import datetime, timedelta, date, timezone\n\nFINMIND_TOKEN = os.environ.get(\"FINMIND_TOKEN\", \"\").strip()\nTZ_TW = timezone(timedelta(hours=8))\n\nUS_LEADERS = [\n    {\"symbol\": \"NVDA\",  \"name\": \"\u8f1d\u9054\",     \"sector\": \"AI\u6676\u7247\"},\n    {\"symbol\": \"TSM\",   \"name\": \"\u53f0\u7a4d\u96fbADR\", \"sector\": \"\u6676\u5713\u4ee3\u5de5\"},\n    {\"symbol\": \"AVGO\",  \"name\": \"\u535a\u901a\",     \"sector\": \"AI\u7db2\u901a\"},\n    {\"symbol\": \"AAPL\",  \"name\": \"\u860b\u679c\",     \"sector\": \"\u6d88\u8cbb\u79d1\u6280\"},\n    {\"symbol\": \"MSFT\",  \"name\": \"\u5fae\u8edf\",     \"sector\": \"\u96f2\u7aef\u8edf\u9ad4\"},\n    {\"symbol\": \"META\",  \"name\": \"Meta\",     \"sector\": \"\u793e\u7fa4AI\"},\n    {\"symbol\": \"AMZN\",  \"name\": \"\u4e9e\u99ac\u905c\",   \"sector\": \"\u96f2\u7aef\u96fb\u5546\"},\n    {\"symbol\": \"GOOGL\", \"name\": \"Alphabet\", \"sector\": \"\u641c\u5c0bAI\"},\n    {\"symbol\": \"AMD\",   \"name\": \"\u8d85\u5fae\",     \"sector\": \"\u534a\u5c0e\u9ad4\"},\n    {\"symbol\": \"TSLA\",  \"name\": \"\u7279\u65af\u62c9\",   \"sector\": \"\u96fb\u52d5\u8eca\"},\n]\n\nBASE_HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \"\n                  \"(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36\",\n    \"Accept\": \"application/json, text/plain, */*\",\n}\n\nSSL_CTX = ssl.create_default_context()\n\n\ndef now_tw():\n    return datetime.now(TZ_TW)\n\n\ndef safe_float(val, default=None):\n    if val is None:\n        return default\n    s = str(val).strip().replace(\",\", \"\").replace(\"%\", \"\")\n    if not s or s in (\"-\", \"--\", \"N/A\", \"null\", \"None\"):\n        return default\n    try:\n        return float(s)\n    except ValueError:\n        return default\n\n\ndef safe_int(val, default=0):\n    f = safe_float(val, None)\n    return int(round(f)) if f is not None else default\n\n\ndef http_get_json(url, params=None, headers=None, timeout=20):\n    if params:\n        qs = urllib.parse.urlencode(params)\n        sep = \"&\" if \"?\" in url else \"?\"\n        url = f\"{url}{sep}{qs}\"\n    hdrs = dict(BASE_HEADERS)\n    if headers:\n        hdrs.update(headers)\n    req = urllib.request.Request(url, headers=hdrs)\n    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:\n        raw = resp.read().decode(\"utf-8\", errors=\"replace\")\n        return json.loads(raw)\n\n\ndef http_post_json(url, payload_dict, headers=None, timeout=18):\n    hdrs = dict(BASE_HEADERS)\n    hdrs[\"Content-Type\"] = \"application/json;charset=UTF-8\"\n    if headers:\n        hdrs.update(headers)\n    body = json.dumps(payload_dict).encode(\"utf-8\")\n    req = urllib.request.Request(url, data=body, headers=hdrs, method=\"POST\")\n    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:\n        raw = resp.read().decode(\"utf-8\", errors=\"replace\")\n        return json.loads(raw)\n\n\ndef third_weekday_of_month(year, month, weekday):\n    \"\"\"weekday: Monday=0 ... Wednesday=2 ... Friday=4\"\"\"\n    d = date(year, month, 1)\n    offset = (weekday - d.weekday()) % 7\n    return d + timedelta(days=offset + 14)\n\n\ndef get_tx_settlement_cycle(ref_date_str):\n    \"\"\"\u8a08\u7b97\u6307\u5b9a\u65e5\u671f\u6240\u5c6c\u7684\u53f0\u6307\u671f\u7d50\u7b97\u5408\u7d04\u6708\uff08\u6bcf\u6708\u7b2c\u4e09\u500b\u661f\u671f\u4e09\uff09\"\"\"\n    d = datetime.strptime(ref_date_str, \"%Y-%m-%d\").date()\n    settle_this = third_weekday_of_month(d.year, d.month, 2)\n    if d <= settle_this:\n        prev_y, prev_m = (d.year - 1, 12) if d.month == 1 else (d.year, d.month - 1)\n        prev_settle = third_weekday_of_month(prev_y, prev_m, 2)\n        return {\n            \"contract\": f\"TX {d.year}{d.month:02d}\",\n            \"start\": (prev_settle + timedelta(days=1)).isoformat(),\n            \"end\": settle_this.isoformat(),\n            \"daysLeft\": max(0, (settle_this - d).days),\n        }\n    else:\n        next_y, next_m = (d.year + 1, 1) if d.month == 12 else (d.year, d.month + 1)\n        next_settle = third_weekday_of_month(next_y, next_m, 2)\n        return {\n            \"contract\": f\"TX {next_y}{next_m:02d}\",\n            \"start\": (settle_this + timedelta(days=1)).isoformat(),\n            \"end\": next_settle.isoformat(),\n            \"daysLeft\": max(0, (next_settle - d).days),\n        }\n\n\ndef get_nq_contract_cycle(ref_date_str):\n    \"\"\"\u8a08\u7b97\u5c0f\u90a3\u65af\u9054\u514b\u5b63\u5408\u7d04\u9031\u671f\uff083/6/9/12 \u6708\u7b2c\u4e09\u500b\u661f\u671f\u4e94\uff09\"\"\"\n    d = datetime.strptime(ref_date_str, \"%Y-%m-%d\").date()\n    quarters = [3, 6, 9, 12]\n    candidates = []\n    for y in (d.year - 1, d.year, d.year + 1):\n        for m in quarters:\n            candidates.append((y, m, third_weekday_of_month(y, m, 4)))\n    for i, (y, m, s_date) in enumerate(candidates):\n        if d <= s_date:\n            prev_s = candidates[i - 1][2] if i > 0 else s_date - timedelta(days=90)\n            return {\n                \"contract\": f\"NQ {y}{m:02d}\",\n                \"start\": (prev_s + timedelta(days=1)).isoformat(),\n                \"end\": s_date.isoformat(),\n                \"daysLeft\": max(0, (s_date - d).days),\n            }\n    return {\"contract\": f\"NQ {d.year}12\", \"start\": ref_date_str, \"end\": ref_date_str, \"daysLeft\": 0}\n\n\ndef get_natural_week_cycle(ref_date_str):\n    \"\"\"\u81ea\u7136\u4ea4\u6613\u9031\uff1a\u9031\u4e00\u81f3\u9031\u4e94\"\"\"\n    d = datetime.strptime(ref_date_str, \"%Y-%m-%d\").date()\n    iso_y, iso_w, _ = d.isocalendar()\n    monday = d - timedelta(days=d.weekday())\n    friday = monday + timedelta(days=4)\n    return {\n        \"week\": f\"{iso_y}-W{iso_w:02d}\",\n        \"label\": monday.strftime(\"%m/%d\"),\n        \"start\": monday.isoformat(),\n        \"end\": friday.isoformat(),\n        \"daysLeft\": max(0, (friday - d).days),\n    }\n\n\ndef get_wed_settle_week_cycle(ref_date_str):\n    \"\"\"\u53f0\u6307\u9031\u9078\u7d50\u7b97\u9031\uff1a\u4e0a\u9031\u56db\u81f3\u672c\u9031\u4e09\uff08\u6bcf\u9031\u4e09\u7d50\u7b97\uff09\"\"\"\n    d = datetime.strptime(ref_date_str, \"%Y-%m-%d\").date()\n    days_to_wed = (2 - d.weekday()) % 7\n    settle_wed = d + timedelta(days=days_to_wed)\n    start_thu = settle_wed - timedelta(days=6)\n    return {\n        \"week\": f\"W\u7d50{settle_wed.strftime('%m/%d')}\",\n        \"label\": settle_wed.strftime(\"%m/%d\"),\n        \"start\": start_thu.isoformat(),\n        \"end\": settle_wed.isoformat(),\n        \"daysLeft\": max(0, (settle_wed - d).days),\n    }\n\n\ndef build_weekly_candles(daily_rows, mode=\"natural\", limit=20):\n    cyc_fn = get_wed_settle_week_cycle if mode == \"settle\" else get_natural_week_cycle\n    buckets = {}\n    order = []\n    for r in daily_rows:\n        cyc = cyc_fn(r[\"date\"])\n        key = cyc[\"week\"]\n        v = max(r.get(\"volume\", 1), 1)\n        tp = (r[\"high\"] + r[\"low\"] + r[\"close\"]) / 3.0\n        if key not in buckets:\n            buckets[key] = {\n                \"week\": key, \"label\": cyc[\"label\"],\n                \"start\": cyc[\"start\"], \"end\": cyc[\"end\"],\n                \"lastDate\": r[\"date\"], \"days\": 1, \"daysLeft\": cyc[\"daysLeft\"],\n                \"open\": r[\"open\"], \"high\": r[\"high\"], \"low\": r[\"low\"], \"close\": r[\"close\"],\n                \"volSum\": v, \"pvSum\": tp * v,\n            }\n            order.append(key)\n        else:\n            b = buckets[key]\n            b[\"high\"] = max(b[\"high\"], r[\"high\"])\n            b[\"low\"] = min(b[\"low\"], r[\"low\"])\n            b[\"close\"] = r[\"close\"]\n            b[\"lastDate\"] = r[\"date\"]\n            b[\"daysLeft\"] = cyc[\"daysLeft\"]\n            b[\"days\"] += 1\n            b[\"volSum\"] += v\n            b[\"pvSum\"] += tp * v\n\n    res = []\n    for key in order[-limit:]:\n        b = buckets[key]\n        rng = round(b[\"high\"] - b[\"low\"], 2)\n        vwap = round(b[\"pvSum\"] / b[\"volSum\"], 2) if b[\"volSum\"] > 0 else b[\"close\"]\n        pos = round(((b[\"close\"] - b[\"low\"]) / rng * 100), 1) if rng > 0 else 50.0\n        res.append({\n            \"week\": b[\"week\"], \"label\": b[\"label\"],\n            \"start\": b[\"start\"], \"end\": b[\"end\"], \"lastDate\": b[\"lastDate\"],\n            \"days\": b[\"days\"], \"daysLeft\": b[\"daysLeft\"],\n            \"open\": round(b[\"open\"], 2), \"high\": round(b[\"high\"], 2),\n            \"low\": round(b[\"low\"], 2), \"close\": round(b[\"close\"], 2),\n            \"range\": rng, \"vwap\": vwap, \"posPct\": pos,\n        })\n    return res\n\n\ndef build_monthly_candles(daily_rows, cycle_fn):\n    buckets = {}\n    order = []\n    for r in daily_rows:\n        cyc = cycle_fn(r[\"date\"])\n        key = cyc[\"contract\"]\n        v = max(r.get(\"volume\", 1), 1)\n        tp = (r[\"high\"] + r[\"low\"] + r[\"close\"]) / 3.0\n        if key not in buckets:\n            buckets[key] = {\n                \"contract\": key, \"start\": cyc[\"start\"], \"end\": cyc[\"end\"],\n                \"daysLeft\": cyc[\"daysLeft\"], \"open\": r[\"open\"], \"high\": r[\"high\"],\n                \"low\": r[\"low\"], \"close\": r[\"close\"], \"volSum\": v, \"pvSum\": tp * v, \"days\": 1,\n            }\n            order.append(key)\n        else:\n            b = buckets[key]\n            b[\"high\"] = max(b[\"high\"], r[\"high\"])\n            b[\"low\"] = min(b[\"low\"], r[\"low\"])\n            b[\"close\"] = r[\"close\"]\n            b[\"daysLeft\"] = cyc[\"daysLeft\"]\n            b[\"volSum\"] += v\n            b[\"pvSum\"] += tp * v\n            b[\"days\"] += 1\n\n    res = []\n    for key in order[-4:]:\n        b = buckets[key]\n        rng = round(b[\"high\"] - b[\"low\"], 2)\n        vwap = round(b[\"pvSum\"] / b[\"volSum\"], 2) if b[\"volSum\"] > 0 else b[\"close\"]\n        pos = round(((b[\"close\"] - b[\"low\"]) / rng * 100), 1) if rng > 0 else 50.0\n        res.append({\n            \"contract\": b[\"contract\"], \"start\": b[\"start\"], \"end\": b[\"end\"],\n            \"days\": b[\"days\"], \"daysLeft\": b[\"daysLeft\"],\n            \"open\": round(b[\"open\"], 2), \"high\": round(b[\"high\"], 2),\n            \"low\": round(b[\"low\"], 2), \"close\": round(b[\"close\"], 2),\n            \"range\": rng, \"vwap\": vwap, \"posPct\": pos,\n        })\n    return res\n\n\ndef synthesize_intraday_from_ohlc(bar, labels):\n    o, h, l, c = bar[\"open\"], bar[\"high\"], bar[\"low\"], bar[\"close\"]\n    v = max(bar.get(\"volume\", 60000), 1000)\n    rng = max(h - l, 1.0)\n    clv = ((c - l) - (h - c)) / rng\n    n = len(labels)\n    bullish = c >= o\n\n    prices = []\n    for i in range(n):\n        t = i / max(n - 1, 1)\n        if bullish:\n            if t < 0.25:\n                p = o - (o - l) * (t / 0.25)\n            elif t < 0.78:\n                p = l + (h - l) * ((t - 0.25) / 0.53)\n            else:\n                p = h - (h - c) * ((t - 0.78) / 0.22)\n        else:\n            if t < 0.25:\n                p = o + (h - o) * (t / 0.25)\n            elif t < 0.78:\n                p = h - (h - l) * ((t - 0.25) / 0.53)\n            else:\n                p = l + (c - l) * ((t - 0.78) / 0.22)\n        wave = math.sin(i * 1.35) * rng * 0.025 * (1 - abs(2 * t - 1))\n        p = max(l, min(h, p + wave))\n        prices.append(round(p, 2))\n    prices[0] = round(o, 2)\n    prices[-1] = round(c, 2)\n\n    pts = []\n    cum_pv = 0.0\n    cum_v = 0.0\n    cum_delta = 0.0\n    base_vol = v / n\n    for i, lbl in enumerate(labels):\n        u_weight = 1.45 if (i < 2 or i >= n - 2) else 0.85\n        seg_v = base_vol * u_weight\n        p = prices[i]\n        prev_p = prices[i - 1] if i > 0 else o\n        cum_pv += p * seg_v\n        cum_v += seg_v\n        vwap = cum_pv / cum_v\n        step_dir = (p - prev_p) / rng\n        seg_delta = seg_v * (step_dir * 0.65 + clv * 0.12)\n        cum_delta += seg_delta\n        pts.append({\n            \"t\": lbl, \"price\": round(p, 2),\n            \"vwap\": round(vwap, 2), \"netDelta\": int(round(cum_delta)),\n        })\n    return pts\n\n\ndef fetch_finmind(dataset, data_id, start_date):\n    params = {\"dataset\": dataset, \"data_id\": data_id, \"start_date\": start_date}\n    if FINMIND_TOKEN:\n        params[\"token\"] = FINMIND_TOKEN\n    res = http_get_json(\"https://api.finmindtrade.com/api/v4/data\", params=params)\n    if res.get(\"status\") != 200 or not res.get(\"data\"):\n        raise RuntimeError(f\"FinMind {dataset} \u56de\u50b3\u7570\u5e38: {res.get('msg', '\u7121\u8cc7\u6599')}\")\n    return res[\"data\"]\n\n\n# ==============================================================================\n# \u5373\u6642\u5feb\u7167\u5f15\u64ce\uff1a\u671f\u4ea4\u6240 MIS \u53f0\u6307\u5373\u6642/\u591c\u76e4 + \u8b49\u4ea4\u6240 MIS \u52a0\u6b0a\u6307\u6578 + \u671f\u4ea4\u6240 OpenAPI\n# ==============================================================================\ndef normalize_taifex_date(d_str):\n    if not d_str:\n        return None\n    s = re.sub(r\"[^0-9]\", \"\", str(d_str))\n    if len(s) == 8:\n        return f\"{s[:4]}-{s[4:6]}-{s[6:8]}\"\n    return None\n\n\ndef normalize_taifex_time(t_str):\n    if not t_str:\n        return \"\"\n    s = re.sub(r\"[^0-9]\", \"\", str(t_str))\n    if len(s) >= 6:\n        return f\"{s[:2]}:{s[2:4]}:{s[4:6]}\"\n    if len(s) == 4:\n        return f\"{s[:2]}:{s[2:4]}:00\"\n    return str(t_str)\n\n\ndef infer_trading_date_for_night(cdate_str, ctime_str):\n    \"\"\"\n    \u5224\u65b7\u591c\u76e4\u6b78\u5c6c\u7684\u300c\u53f0\u6307\u4ea4\u6613\u65e5\u300d\uff1a\n    - \u82e5\u6642\u9593\u5728 15:00\uff5e23:59\uff1a\u6b78\u5c6c\u4e0b\u4e00\u500b\u5e73\u65e5\uff08\u9031\u4e94\u591c\u76e4\u6b78\u5c6c\u4e0b\u9031\u4e00\uff09\n    - \u82e5\u6642\u9593\u5728 00:00\uff5e05:30\uff1a\u6b78\u5c6c\u7576\u65e5\uff08\u82e5\u70ba\u9031\u516d\u51cc\u6668 00:00~05:00\uff0c\u6b78\u5c6c\u4e0b\u9031\u4e00\uff09\n    \"\"\"\n    now = now_tw()\n    if cdate_str:\n        try:\n            d = datetime.strptime(cdate_str, \"%Y-%m-%d\").date()\n        except ValueError:\n            d = now.date()\n    else:\n        d = now.date()\n\n    hh = int(ctime_str[:2]) if (ctime_str and len(ctime_str) >= 2 and ctime_str[:2].isdigit()) else now.hour\n    if hh >= 14:\n        d = d + timedelta(days=1)\n    # \u9031\u516d\u3001\u9031\u65e5\u9806\u5ef6\u81f3\u9031\u4e00\n    while d.weekday() >= 5:\n        d = d + timedelta(days=1)\n    return d.isoformat()\n\n\ndef fetch_taifex_mis_quote(market_type=\"0\"):\n    \"\"\"\n    \u5f9e\u671f\u4ea4\u6240\u5373\u6642\u884c\u60c5\u7db2 (mis.taifex.com.tw) \u6293\u53d6\u53f0\u6307\u671f\u8fd1\u6708\u5831\u50f9\n    market_type: \"0\" = \u65e5\u76e4\u4e00\u822c\u4ea4\u6613\u6642\u6bb5, \"1\" = \u76e4\u5f8c(\u591c\u76e4)\u4ea4\u6613\u6642\u6bb5\n    \"\"\"\n    url = \"https://mis.taifex.com.tw/futures/api/getQuoteList\"\n    payload = {\n        \"MarketType\": str(market_type),\n        \"SymbolType\": \"F\",\n        \"KindID\": \"1\",\n        \"CID\": \"TXF\",\n        \"ExpireMonth\": \"\",\n        \"RowSize\": \"\u5168\u90e8\",\n        \"PageNo\": \"\",\n        \"SortColumn\": \"\",\n        \"AscDesc\": \"A\",\n    }\n    headers = {\n        \"Origin\": \"https://mis.taifex.com.tw\",\n        \"Referer\": \"https://mis.taifex.com.tw/futures/RegularSession/EquityIndices/FuturesDomestic/\",\n    }\n    try:\n        res = http_post_json(url, payload, headers=headers, timeout=14)\n        qlist = (res.get(\"RtData\") or {}).get(\"QuoteList\") or []\n        candidates = []\n        for q in qlist:\n            sid = str(q.get(\"SymbolID\", \"\")).strip()\n            cname = str(q.get(\"DispCName\", \"\")).strip()\n            # \u6392\u9664\u73fe\u8ca8\u6307\u6578 (TXF-S) \u8207\u8de8\u6708\u50f9\u5dee\u55ae (\u542b \"/\" \u6216\u9577\u5ea6\u7570\u5e38)\n            if not sid.startswith(\"TXF\") or \"-S\" in sid or \"/\" in sid or \"/\" in cname:\n                continue\n            last_p = safe_float(q.get(\"CLastPrice\"))\n            open_p = safe_float(q.get(\"COpenPrice\"))\n            high_p = safe_float(q.get(\"CHighPrice\"))\n            low_p = safe_float(q.get(\"CLowPrice\"))\n            vol = safe_int(q.get(\"CTotalVolume\"), 0)\n            if last_p is None or last_p <= 0:\n                continue\n            if open_p is None or open_p <= 0:\n                open_p = last_p\n            if high_p is None or high_p <= 0:\n                high_p = max(open_p, last_p)\n            if low_p is None or low_p <= 0:\n                low_p = min(open_p, last_p)\n            cdate = normalize_taifex_date(q.get(\"CDate\") or q.get(\"TradeDate\"))\n            ctime = normalize_taifex_time(q.get(\"CTime\"))\n            candidates.append({\n                \"symbolId\": sid,\n                \"name\": cname or sid,\n                \"open\": round(open_p, 2),\n                \"high\": round(max(high_p, open_p, last_p), 2),\n                \"low\": round(min(low_p, open_p, last_p), 2),\n                \"close\": round(last_p, 2),\n                \"volume\": vol,\n                \"cdate\": cdate,\n                \"ctime\": ctime,\n                \"marketType\": str(market_type),\n            })\n        if not candidates:\n            return None\n        # \u9078\u6210\u4ea4\u91cf\u6700\u5927\u7684\u8fd1\u6708\u4e3b\u529b\u5408\u7d04\n        candidates.sort(key=lambda x: x[\"volume\"], reverse=True)\n        return candidates[0]\n    except Exception as e:\n        print(f\"  [\u63d0\u793a] \u671f\u4ea4\u6240 MIS (MarketType={market_type}) \u5373\u6642\u67e5\u8a62\u672a\u53d6\u5f97: {e}\")\n        return None\n\n\ndef fetch_twse_mis_taiex():\n    \"\"\"\u5f9e\u8b49\u4ea4\u6240\u5373\u6642\u7cfb\u7d71 (mis.twse.com.tw) \u6293\u53d6\u52a0\u6b0a\u6307\u6578 (TAIEX) \u5373\u6642\u5831\u50f9\"\"\"\n    ts_ms = int(time.time() * 1000)\n    url = f\"https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw&json=1&delay=0&_={ts_ms}\"\n    headers = {\"Referer\": \"https://mis.twse.com.tw/stock/index.jsp\"}\n    try:\n        res = http_get_json(url, headers=headers, timeout=12)\n        arr = res.get(\"msgArray\") or []\n        if not arr:\n            return None\n        m = arr[0]\n        last_p = safe_float(m.get(\"z\"))\n        if last_p is None or last_p <= 0:\n            last_p = safe_float(m.get(\"y\"))\n        if last_p is None or last_p <= 0:\n            return None\n        open_p = safe_float(m.get(\"o\")) or last_p\n        high_p = safe_float(m.get(\"h\")) or max(open_p, last_p)\n        low_p = safe_float(m.get(\"l\")) or min(open_p, last_p)\n        dt = normalize_taifex_date(m.get(\"d\"))\n        tm = str(m.get(\"t\", \"\")).strip()\n        return {\n            \"date\": dt,\n            \"time\": tm,\n            \"open\": round(open_p, 2),\n            \"high\": round(high_p, 2),\n            \"low\": round(low_p, 2),\n            \"close\": round(last_p, 2),\n        }\n    except Exception as e:\n        print(f\"  [\u63d0\u793a] \u8b49\u4ea4\u6240 MIS \u52a0\u6b0a\u6307\u6578\u67e5\u8a62\u672a\u53d6\u5f97: {e}\")\n        return None\n\n\ndef fetch_taifex_openapi_latest_fut():\n    \"\"\"\u5099\u63f4\uff1a\u671f\u4ea4\u6240 OpenAPI \u6700\u65b0\u4ea4\u6613\u65e5\u671f\u8ca8\u884c\u60c5 (DailyMarketReportFut)\"\"\"\n    try:\n        rows = http_get_json(\"https://openapi.taifex.com.tw/v1/DailyMarketReportFut\", timeout=22)\n        if not isinstance(rows, list):\n            return None, None\n        best_day = None\n        best_night = None\n        for r in rows:\n            if str(r.get(\"Contract\", \"\")).strip() != \"TX\":\n                continue\n            cm = str(r.get(\"ContractMonth(Week)\", \"\")).strip()\n            if \"/\" in cm or len(cm) != 6 or not cm.isdigit():\n                continue\n            vol = safe_int(r.get(\"Volume\"), 0)\n            if vol <= 0:\n                continue\n            dt = normalize_taifex_date(r.get(\"Date\"))\n            o = safe_float(r.get(\"Open\"))\n            h = safe_float(r.get(\"High\"))\n            l = safe_float(r.get(\"Low\"))\n            c = safe_float(r.get(\"Last\")) or safe_float(r.get(\"SettlementPrice\"))\n            if None in (dt, o, h, l, c):\n                continue\n            sess = str(r.get(\"TradingSession\", \"\")).strip()\n            item = {\n                \"date\": dt, \"contract\": cm,\n                \"open\": round(o, 2), \"high\": round(h, 2),\n                \"low\": round(l, 2), \"close\": round(c, 2), \"volume\": vol,\n            }\n            if \"\u76e4\u5f8c\" in sess or \"After\" in sess:\n                if not best_night or vol > best_night[\"volume\"]:\n                    best_night = item\n            else:\n                if not best_day or vol > best_day[\"volume\"]:\n                    best_day = item\n        return best_day, best_night\n    except Exception as e:\n        print(f\"  [\u63d0\u793a] \u671f\u4ea4\u6240 OpenAPI \u671f\u8ca8\u5099\u63f4\u672a\u53d6\u5f97: {e}\")\n        return None, None\n\n\ndef fetch_taifex_pc_ratio():\n    try:\n        rows = http_get_json(\"https://openapi.taifex.com.tw/v1/PutCallRatio\", timeout=15)\n        if isinstance(rows, list) and rows:\n            latest = rows[-1]\n            for k in (\"PutCallRatio\", \"\u8cb7\u8ce3\u6b0a\u672a\u5e73\u5009\u91cf\u6bd4\u7387%\", \"PutCallOIRatio\"):\n                val = safe_float(latest.get(k))\n                if val is not None:\n                    return round(val, 2)\n    except Exception as e:\n        print(f\"  [\u8b66\u544a] \u671f\u4ea4\u6240 Put/Call Ratio \u6293\u53d6\u5931\u6557: {e}\")\n    return None\n\n\n# ==============================================================================\n# \u9031\u9078\u672a\u5e73\u5009\u5927\u91cf\u5340\u5f15\u64ce (Weekly Option OI Wall)\n# ==============================================================================\ndef select_front_option_contract(contract_totals):\n    \"\"\"\n    \u512a\u5148\u9396\u5b9a\u300c\u6700\u8fd1\u5230\u671f\u300d\u7684\u9031\u9078/\u6708\u9078\u5408\u7d04\uff08\u4f8b\u5982 202612W1 \u6216 202612\uff09\u3002\n    \u6392\u5e8f\u898f\u5247\uff1a\u4f9d YYYYMM \u8207\u9031\u6b21 (W1 < W2 < \u6708\u9078(W3) < W4 < W5) \u6392\u6700\u524d\u4e14 OI > 10000\u3002\n    \"\"\"\n    def sort_key(code):\n        c = str(code).strip().upper()\n        m = re.match(r\"^(\\d{6})(?:W(\\d))?$\", c)\n        if not m:\n            return (999999, 9, c)\n        ym = int(m.group(1))\n        w = int(m.group(2)) if m.group(2) else 3  # \u6708\u9078\u843d\u5728\u7b2c 3 \u9031\n        return (ym, w, c)\n\n    valid = [k for k, tot in contract_totals.items() if tot >= 5000 and re.match(r\"^\\d{6}(W\\d)?$\", str(k).strip().upper())]\n    if not valid:\n        valid = list(contract_totals.keys())\n    if not valid:\n        return None\n    valid.sort(key=sort_key)\n    return valid[0]\n\n\ndef format_option_wall(contract_code, data_date, cur_map, prev_map, ref_price, source_label):\n    \"\"\"\u6574\u7406 Call/Put \u524d\u4e09\u5927\u672a\u5e73\u5009\u3001\u55ae\u65e5\u6700\u5927\u589e\u6e1b\u3001\u8207\u8fd1\u50f9\u4f4d\u5206\u5e03\u5716\u8cc7\u6599\"\"\"\n    calls = []\n    puts = []\n    tot_c = 0\n    tot_p = 0\n\n    for (strike, cp), oi in cur_map.items():\n        prev_oi = prev_map.get((strike, cp), None)\n        chg = (oi - prev_oi) if prev_oi is not None else 0\n        item = {\n            \"strike\": int(round(strike)),\n            \"oi\": int(oi),\n            \"chg\": int(chg),\n            \"dist\": int(round(strike - ref_price)),\n        }\n        if cp == \"call\":\n            calls.append(item)\n            tot_c += oi\n        else:\n            puts.append(item)\n            tot_p += oi\n\n    # \u8fd1\u50f9\u5916\u6838\u5fc3\u904e\u6ffe\uff08\u8ddd\u96e2\u73fe\u50f9 \u00b11200 \u9ede\u5167\u512a\u5148\uff0c\u907f\u514d 2000 \u9ede\u5916\u6df1\u50f9\u5916\u6a02\u900f\u55ae\u5e72\u64fe\uff09\n    near_calls = [x for x in calls if -300 <= x[\"dist\"] <= 1200] or calls\n    near_puts = [x for x in puts if -1200 <= x[\"dist\"] <= 300] or puts\n\n    top_calls = sorted(near_calls, key=lambda x: x[\"oi\"], reverse=True)[:3]\n    top_puts = sorted(near_puts, key=lambda x: x[\"oi\"], reverse=True)[:3]\n\n    max_call_add = max(near_calls, key=lambda x: x[\"chg\"]) if near_calls else None\n    max_put_add = max(near_puts, key=lambda x: x[\"chg\"]) if near_puts else None\n\n    # \u5efa\u69cb\u8fd1\u50f9\u4f4d\u5c65\u7d04\u50f9\u96d9\u5411\u5206\u5e03\uff08\u6db5\u84cb\u4e0a\u4e0b\u5404\u7d04 700 \u9ede\uff0c\u6700\u591a 13 \u500b\u95dc\u9375\u5c65\u7d04\u50f9\uff09\n    all_strikes = sorted({k[0] for k in cur_map.keys()})\n    near_strikes = [s for s in all_strikes if abs(s - ref_price) <= 800]\n    if len(near_strikes) > 13:\n        # \u6311\u51fa\u6700\u9760\u8fd1\u73fe\u50f9\u7684 13 \u500b\u5c65\u7d04\u50f9\n        near_strikes = sorted(sorted(near_strikes, key=lambda s: abs(s - ref_price))[:13])\n\n    profile = []\n    for s in near_strikes:\n        c_oi = cur_map.get((s, \"call\"), 0)\n        p_oi = cur_map.get((s, \"put\"), 0)\n        c_prev = prev_map.get((s, \"call\"), None)\n        p_prev = prev_map.get((s, \"put\"), None)\n        profile.append({\n            \"strike\": int(round(s)),\n            \"callOI\": int(c_oi),\n            \"putOI\": int(p_oi),\n            \"callChg\": int(c_oi - c_prev) if c_prev is not None else 0,\n            \"putChg\": int(p_oi - p_prev) if p_prev is not None else 0,\n        })\n\n    return {\n        \"contract\": f\"TXO {contract_code}\",\n        \"asOf\": data_date,\n        \"source\": source_label,\n        \"hasDelta\": bool(prev_map),\n        \"totalCallOI\": int(tot_c),\n        \"totalPutOI\": int(tot_p),\n        \"pcRatioContract\": round((tot_p / tot_c * 100), 1) if tot_c > 0 else None,\n        \"topCalls\": top_calls,\n        \"topPuts\": top_puts,\n        \"maxCallAdd\": max_call_add,\n        \"maxPutAdd\": max_put_add,\n        \"profile\": profile,\n    }\n\n\ndef fetch_weekly_option_oi(ref_price):\n    \"\"\"\u6293\u53d6\u53f0\u6307\u9031\u9078/\u8fd1\u6708\u9078\u64c7\u6b0a\u672a\u5e73\u5009\u5927\u91cf\u5340\uff08\u512a\u5148 FinMind \u7b97\u55ae\u65e5 \u0394OI\uff0c\u5099\u63f4\u671f\u4ea4\u6240 OpenAPI\uff09\"\"\"\n    print(\"[2/4] \u6293\u53d6\u9031\u9078\u672a\u5e73\u5009\u5927\u91cf\u5340\uff08TXO Call/Put OI \uff06 \u55ae\u65e5\u589e\u6e1b \u0394OI\uff09...\")\n\n    # \u4f86\u6e90 1\uff1aFinMind TaiwanOptionDaily\uff08\u542b\u524d\u4e00\u65e5\u53ef\u7cbe\u7b97 \u0394OI\uff09\n    try:\n        start_dt = (now_tw() - timedelta(days=12)).strftime(\"%Y-%m-%d\")\n        opt_raw = fetch_finmind(\"TaiwanOptionDaily\", \"TXO\", start_dt)\n        by_date = {}\n        for r in opt_raw:\n            sess = str(r.get(\"trading_session\", \"position\")).strip()\n            if sess == \"after_market\":\n                continue\n            dt = r.get(\"date\")\n            cd = str(r.get(\"contract_date\", \"\")).strip().upper()\n            strike = safe_float(r.get(\"strike_price\"))\n            oi = safe_int(r.get(\"open_interest\"), 0)\n            cp_raw = str(r.get(\"call_put\", \"\")).strip().lower()\n            cp = \"call\" if cp_raw in (\"call\", \"c\", \"\u8cb7\u6b0a\") else (\"put\" if cp_raw in (\"put\", \"p\", \"\u8ce3\u6b0a\") else None)\n            if not dt or not cd or strike is None or cp is None:\n                continue\n            by_date.setdefault(dt, {}).setdefault(cd, {})[(strike, cp)] = oi\n\n        dates = sorted(by_date.keys())\n        if dates:\n            latest_dt = dates[-1]\n            prev_dt = dates[-2] if len(dates) >= 2 else None\n            contract_totals = {cd: sum(m.values()) for cd, m in by_date[latest_dt].items()}\n            front_cd = select_front_option_contract(contract_totals)\n            if front_cd:\n                cur_map = by_date[latest_dt][front_cd]\n                prev_map = (by_date.get(prev_dt, {}) or {}).get(front_cd, {}) if prev_dt else {}\n                wall = format_option_wall(front_cd, latest_dt, cur_map, prev_map, ref_price, \"FinMind TXO (\u542b \u0394OI)\")\n                c1 = wall[\"topCalls\"][0] if wall[\"topCalls\"] else {}\n                p1 = wall[\"topPuts\"][0] if wall[\"topPuts\"] else {}\n                print(f\"  -> \u9031\u9078\u5927\u91cf\u5340\u5b8c\u6210 ({wall['contract']}\uff5c{latest_dt})\uff1a\"\n                      f\"\u6700\u5927\u58d3 Call {c1.get('strike')} ({c1.get('oi',0):,}\u53e3, {c1.get('chg',0):+,}) / \"\n                      f\"\u6700\u5927\u6490 Put {p1.get('strike')} ({p1.get('oi',0):,}\u53e3, {p1.get('chg',0):+,})\")\n                return wall\n    except Exception as e:\n        print(f\"  [\u63d0\u793a] FinMind TXO \u672a\u5e73\u5009\u672a\u53d6\u5f97 ({e})\uff0c\u6539\u7528\u671f\u4ea4\u6240 OpenAPI \u5099\u63f4...\")\n\n    # \u4f86\u6e90 2\uff1a\u671f\u4ea4\u6240\u5b98\u65b9 OpenAPI DailyMarketReportOpt\uff08\u55ae\u65e5\u5feb\u7167\uff0c\u514d Token\uff09\n    try:\n        rows = http_get_json(\"https://openapi.taifex.com.tw/v1/DailyMarketReportOpt\", timeout=28)\n        if isinstance(rows, list) and rows:\n            by_cd = {}\n            latest_dt = None\n            for r in rows:\n                if str(r.get(\"Contract\", \"\")).strip() != \"TXO\":\n                    continue\n                sess = str(r.get(\"TradingSession\", \"\")).strip()\n                if \"\u76e4\u5f8c\" in sess or \"After\" in sess:\n                    continue\n                cd = str(r.get(\"ContractMonth(Week)\", \"\")).strip().upper()\n                strike = safe_float(r.get(\"StrikePrice\"))\n                oi = safe_int(r.get(\"OpenInterest\"), 0)\n                cp_raw = str(r.get(\"CallPut\", \"\")).strip().lower()\n                cp = \"call\" if cp_raw in (\"call\", \"c\", \"\u8cb7\u6b0a\") else (\"put\" if cp_raw in (\"put\", \"p\", \"\u8ce3\u6b0a\") else None)\n                dt = normalize_taifex_date(r.get(\"Date\"))\n                if dt:\n                    latest_dt = dt\n                if not cd or strike is None or cp is None:\n                    continue\n                by_cd.setdefault(cd, {})[(strike, cp)] = oi\n\n            contract_totals = {cd: sum(m.values()) for cd, m in by_cd.items()}\n            front_cd = select_front_option_contract(contract_totals)\n            if front_cd:\n                wall = format_option_wall(\n                    front_cd, latest_dt or now_tw().strftime(\"%Y-%m-%d\"),\n                    by_cd[front_cd], {}, ref_price, \"TAIFEX OpenAPI (\u5b98\u65b9\u6700\u65b0\u76e4\u5f8c)\"\n                )\n                print(f\"  -> \u671f\u4ea4\u6240 OpenAPI \u9031\u9078\u5927\u91cf\u5340\u5b8c\u6210 ({wall['contract']}\uff5c{wall['asOf']})\")\n                return wall\n    except Exception as e:\n        print(f\"  [\u8b66\u544a] \u671f\u4ea4\u6240 OpenAPI \u9031\u9078\u5099\u63f4\u4ea6\u5931\u6557: {e}\")\n\n    return None\n\n\ndef upsert_daily_row(rows, new_row):\n    \"\"\"\u4f9d\u65e5\u671f\u66f4\u65b0\u6216\u9644\u52a0\u6700\u65b0\u4ea4\u6613\u65e5 K \u68d2\uff0c\u78ba\u4fdd\u6309\u65e5\u671f\u6392\u5e8f\"\"\"\n    out = [dict(r) for r in rows]\n    for i, r in enumerate(out):\n        if r[\"date\"] == new_row[\"date\"]:\n            out[i] = new_row\n            return out\n    out.append(new_row)\n    out.sort(key=lambda x: x[\"date\"])\n    return out\n\n\ndef fetch_taiwan_data():\n    print(\"[1/4] \u6293\u53d6\u53f0\u6307\u671f (TX) \u6b77\u53f2\u57fa\u6e96\uff08\u8fd1 200 \u5929\uff09\uff0b \u7576\u4e0b\u6700\u65b0\u5373\u6642/\u591c\u76e4\u5feb\u7167...\")\n    start_date = (now_tw() - timedelta(days=200)).strftime(\"%Y-%m-%d\")\n\n    tx_raw = fetch_finmind(\"TaiwanFuturesDaily\", \"TX\", start_date)\n    taiex_raw = fetch_finmind(\"TaiwanStockPrice\", \"TAIEX\", start_date)\n\n    taiex_map = {}\n    for r in taiex_raw:\n        taiex_map[r[\"date\"]] = {\n            \"open\": float(r[\"open\"]), \"high\": float(r[\"max\"]),\n            \"low\": float(r[\"min\"]), \"close\": float(r[\"close\"]),\n        }\n\n    by_date_day = {}\n    by_date_night = {}\n    for r in tx_raw:\n        cd = str(r.get(\"contract_date\", \"\")).strip()\n        if \"/\" in cd or len(cd) != 6 or not cd.isdigit():\n            continue\n        vol = safe_int(r.get(\"volume\"), 0)\n        if vol <= 0:\n            continue\n        dt = r[\"date\"]\n        sess = r.get(\"trading_session\", \"position\")\n        target = by_date_night if sess == \"after_market\" else by_date_day\n        if dt not in target or vol > target[dt][\"volume\"]:\n            target[dt] = {\n                \"date\": dt, \"contract\": cd,\n                \"open\": float(r[\"open\"]), \"high\": float(r[\"max\"]),\n                \"low\": float(r[\"min\"]), \"close\": float(r[\"close\"]),\n                \"volume\": vol, \"oi\": safe_int(r.get(\"open_interest\"), 0),\n            }\n\n    sorted_dates = sorted(by_date_day.keys())\n    if len(sorted_dates) < 20:\n        raise RuntimeError(f\"\u53f0\u6307\u671f\u6709\u6548\u4ea4\u6613\u65e5\u4e0d\u8db3 ({len(sorted_dates)} \u65e5)\")\n\n    day_rows = []\n    full_rows = []\n    for idx, dt in enumerate(sorted_dates):\n        dbar = by_date_day[dt]\n        spot = taiex_map.get(dt)\n        b_close = round(dbar[\"close\"] - spot[\"close\"], 2) if spot else 0.0\n        b_open = round(dbar[\"open\"] - spot[\"open\"], 2) if spot else 0.0\n\n        day_rows.append({\n            \"date\": dt, \"open\": dbar[\"open\"], \"high\": dbar[\"high\"],\n            \"low\": dbar[\"low\"], \"close\": dbar[\"close\"],\n            \"range\": round(dbar[\"high\"] - dbar[\"low\"], 2), \"volume\": dbar[\"volume\"],\n            \"spotClose\": spot[\"close\"] if spot else dbar[\"close\"],\n            \"basisOpen\": b_open, \"basisClose\": b_close, \"basisDelta\": round(b_close - b_open, 2),\n        })\n\n        nbar = by_date_night.get(dt)\n        if not nbar and idx > 0:\n            nbar = by_date_night.get(sorted_dates[idx - 1])\n        if nbar:\n            f_open = nbar[\"open\"]\n            f_high = max(nbar[\"high\"], dbar[\"high\"])\n            f_low = min(nbar[\"low\"], dbar[\"low\"])\n            f_vol = nbar[\"volume\"] + dbar[\"volume\"]\n        else:\n            f_open, f_high, f_low, f_vol = dbar[\"open\"], dbar[\"high\"], dbar[\"low\"], dbar[\"volume\"]\n\n        full_rows.append({\n            \"date\": dt, \"open\": f_open, \"high\": f_high, \"low\": f_low, \"close\": dbar[\"close\"],\n            \"range\": round(f_high - f_low, 2), \"volume\": f_vol,\n            \"spotClose\": spot[\"close\"] if spot else dbar[\"close\"],\n            \"basisOpen\": b_open, \"basisClose\": b_close, \"basisDelta\": round(b_close - b_open, 2),\n        })\n\n    # ---- \u758a\u52a0\u300c\u7576\u4e0b\u6700\u65b0\u5feb\u7167\u300d\uff08\u671f\u4ea4\u6240 MIS \u65e5\u76e4 / \u591c\u76e4 \uff0b \u8b49\u4ea4\u6240\u5373\u6642\u52a0\u6b0a\uff09----\n    now = now_tw()\n    today_str = now.strftime(\"%Y-%m-%d\")\n    last_hist_date = day_rows[-1][\"date\"]\n\n    mis_day = fetch_taifex_mis_quote(\"0\")\n    mis_night = fetch_taifex_mis_quote(\"1\")\n    mis_spot = fetch_twse_mis_taiex()\n\n    # \u82e5 MIS \u6c92\u62ff\u5230\uff0c\u5617\u8a66\u671f\u4ea4\u6240 OpenAPI \u88dc\u9f4a\u6700\u65b0\u4e00\u500b\u76e4\u5f8c\u65e5\n    if not mis_day and not mis_night:\n        oa_day, oa_night = fetch_taifex_openapi_latest_fut()\n        if oa_day and oa_day[\"date\"] > last_hist_date:\n            mis_day = {**oa_day, \"cdate\": oa_day[\"date\"], \"ctime\": \"13:45:00\", \"marketType\": \"0\"}\n        if oa_night:\n            mis_night = {**oa_night, \"cdate\": oa_night[\"date\"], \"ctime\": \"05:00:00\", \"marketType\": \"1\"}\n\n    day_snapshot_mode = \"EOD\"\n    day_snapshot_label = f\"\u76e4\u5f8c\u5b9a\u76e4 ({last_hist_date})\"\n    full_snapshot_mode = \"EOD\"\n    full_snapshot_label = f\"\u76e4\u5f8c\u5b9a\u76e4 ({last_hist_date})\"\n\n    # 1) \u6aa2\u67e5\u65e5\u76e4\u5373\u6642\u5feb\u7167\uff08\u65e5\u671f >= FinMind \u6700\u5f8c\u4e00\u65e5\uff09\n    latest_spot_close = day_rows[-1][\"spotClose\"]\n    latest_spot_open = day_rows[-1][\"spotClose\"]\n    if mis_spot and mis_spot[\"close\"] > 0:\n        latest_spot_close = mis_spot[\"close\"]\n        latest_spot_open = mis_spot[\"open\"]\n\n    day_mis_date = (mis_day.get(\"cdate\") or today_str) if mis_day else None\n    if mis_day and day_mis_date >= last_hist_date:\n        # \u53ea\u6709\u5728\u53f0\u7063\u6642\u9593 08:45 \u4ee5\u5f8c\uff0c\u6216 MIS \u65e5\u671f\u78ba\u5be6\u6bd4 FinMind \u65b0\uff0c\u624d\u8986\u5beb/\u65b0\u589e\u65e5\u76e4\n        if day_mis_date > last_hist_date or (now.hour > 8 or (now.hour == 8 and now.minute >= 45)):\n            use_spot_c = mis_spot[\"close\"] if (mis_spot and (mis_spot.get(\"date\") == day_mis_date or day_mis_date == today_str)) else latest_spot_close\n            use_spot_o = mis_spot[\"open\"] if (mis_spot and (mis_spot.get(\"date\") == day_mis_date or day_mis_date == today_str)) else latest_spot_open\n            b_close = round(mis_day[\"close\"] - use_spot_c, 2)\n            b_open = round(mis_day[\"open\"] - use_spot_o, 2)\n            new_day = {\n                \"date\": day_mis_date,\n                \"open\": mis_day[\"open\"], \"high\": mis_day[\"high\"],\n                \"low\": mis_day[\"low\"], \"close\": mis_day[\"close\"],\n                \"range\": round(mis_day[\"high\"] - mis_day[\"low\"], 2),\n                \"volume\": mis_day[\"volume\"],\n                \"spotClose\": use_spot_c,\n                \"basisOpen\": b_open, \"basisClose\": b_close, \"basisDelta\": round(b_close - b_open, 2),\n            }\n            day_rows = upsert_daily_row(day_rows, new_day)\n            in_session = (day_mis_date == today_str) and ((8, 45) <= (now.hour, now.minute) < (13, 46))\n            day_snapshot_mode = \"REALTIME\" if in_session else \"EOD_LATEST\"\n            tm_short = (mis_day.get(\"ctime\") or now.strftime(\"%H:%M\"))[:5]\n            day_snapshot_label = f\"\u5373\u6642\u76e4\u4e2d ({day_mis_date} {tm_short})\" if in_session else f\"\u6700\u65b0\u5b9a\u76e4 ({day_mis_date} {tm_short})\"\n            print(f\"  -> [\u5373\u6642\u5feb\u7167] \u53f0\u6307\u65e5\u76e4\u66f4\u65b0\uff1a{day_mis_date} {tm_short}\uff5c\u6536/\u73fe {new_day['close']:.0f}\uff5c\u632f\u5e45 {new_day['range']:.0f}\uff5c\u50f9\u5dee {b_close:+.1f}\")\n\n    # 2) \u6aa2\u67e5\u591c\u76e4\u5feb\u7167\uff08\u76e4\u524d 05:00~08:45 \u525b\u6536\u76e4\uff0c\u6216\u591c\u9593 15:00~05:00 \u4ea4\u6613\u4e2d\uff0c\u6216\u8207\u4eca\u65e5\u65e5\u76e4\u5408\u4f75\u70ba\u5373\u6642\u5168\u76e4\uff09\n    if mis_night:\n        night_trade_date = infer_trading_date_for_night(mis_night.get(\"cdate\"), mis_night.get(\"ctime\"))\n        tm_n = (mis_night.get(\"ctime\") or now.strftime(\"%H:%M\"))[:5]\n        # \u60c5\u5883 A\uff1a\u7576\u65e5\u65e5\u76e4\u5df2\u6709\uff08\u4f8b\u5982\u76e4\u4e2d 10:30\uff09\uff0c\u5c07\u5c0d\u61c9\u591c\u76e4\u8207\u4eca\u65e5\u5373\u6642\u65e5\u76e4\u5408\u4f75\u6210\u4eca\u65e5\u5b8c\u6574\u5168\u76e4\n        if day_rows[-1][\"date\"] == night_trade_date:\n            dbar = day_rows[-1]\n            f_h = max(mis_night[\"high\"], dbar[\"high\"])\n            f_l = min(mis_night[\"low\"], dbar[\"low\"])\n            new_full = {\n                \"date\": night_trade_date,\n                \"open\": mis_night[\"open\"], \"high\": f_h, \"low\": f_l, \"close\": dbar[\"close\"],\n                \"range\": round(f_h - f_l, 2), \"volume\": mis_night[\"volume\"] + dbar[\"volume\"],\n                \"spotClose\": dbar[\"spotClose\"], \"basisOpen\": dbar[\"basisOpen\"],\n                \"basisClose\": dbar[\"basisClose\"], \"basisDelta\": dbar[\"basisDelta\"],\n            }\n            full_rows = upsert_daily_row(full_rows, new_full)\n            full_snapshot_mode = day_snapshot_mode\n            full_snapshot_label = f\"\u5168\u76e4\u5373\u6642 ({night_trade_date} {now.strftime('%H:%M')})\" if day_snapshot_mode == \"REALTIME\" else f\"\u5168\u76e4\u6700\u65b0 ({night_trade_date})\"\n            print(f\"  -> [\u5373\u6642\u5feb\u7167] \u53f0\u6307\u5168\u76e4\u5408\u4f75\uff1a{night_trade_date}\uff5c\u73fe\u50f9 {new_full['close']:.0f}\uff5c\u5168\u76e4\u632f\u5e45 {new_full['range']:.0f}\")\n        # \u60c5\u5883 B\uff1a\u65e5\u76e4\u5c1a\u672a\u958b\u76e4\uff08\u4f8b\u5982 12/3 08:28 \u76e4\u524d\uff0c\u525b\u6536\u5b8c\u591c\u76e4\uff09\uff0c\u5c07\u591c\u76e4\u4f5c\u70ba\u65b0\u4ea4\u6613\u65e5 (12/3) \u5168\u76e4\u6700\u65b0\u5feb\u7167\uff01\n        elif night_trade_date > full_rows[-1][\"date\"]:\n            prev_spot = day_rows[-1][\"spotClose\"]\n            b_close = round(mis_night[\"close\"] - prev_spot, 2)\n            b_open = round(mis_night[\"open\"] - prev_spot, 2)\n            new_full = {\n                \"date\": night_trade_date,\n                \"open\": mis_night[\"open\"], \"high\": mis_night[\"high\"],\n                \"low\": mis_night[\"low\"], \"close\": mis_night[\"close\"],\n                \"range\": round(mis_night[\"high\"] - mis_night[\"low\"], 2),\n                \"volume\": mis_night[\"volume\"],\n                \"spotClose\": prev_spot,\n                \"basisOpen\": b_open, \"basisClose\": b_close, \"basisDelta\": round(b_close - b_open, 2),\n            }\n            full_rows = upsert_daily_row(full_rows, new_full)\n            full_snapshot_mode = \"NIGHT_SNAPSHOT\"\n            full_snapshot_label = f\"\u591c\u76e4\u5feb\u7167 ({night_trade_date} \u622a {tm_n})\"\n            print(f\"  -> [\u591c\u76e4\u5feb\u7167] \u7d0d\u5165\u6700\u65b0\u591c\u76e4\u70ba {night_trade_date} \u5168\u76e4\uff1a\u6536 {new_full['close']:.0f}\uff5c\u591c\u76e4\u632f\u5e45 {new_full['range']:.0f} \u9ede\")\n\n    # 3) \u4e09\u5927\u6cd5\u4eba\u672a\u5e73\u5009 & Put/Call Ratio\uff08\u56fa\u5b9a\u70ba\u6700\u65b0\u76e4\u5f8c\u7d50\u7b97\u65e5\uff09\n    inst_info = {\n        \"date\": last_hist_date,\n        \"foreignOI\": 0, \"foreignChg\": 0,\n        \"trustOI\": 0,   \"trustChg\": 0,\n        \"dealerOI\": 0,  \"dealerChg\": 0,\n        \"pcRatio\": fetch_taifex_pc_ratio(),\n    }\n    try:\n        inst_start = (now_tw() - timedelta(days=25)).strftime(\"%Y-%m-%d\")\n        inst_raw = fetch_finmind(\"TaiwanFuturesInstitutionalInvestors\", \"TX\", inst_start)\n        by_dt_inst = {}\n        for r in inst_raw:\n            dt = r[\"date\"]\n            name = r.get(\"institutional_investors\", \"\")\n            net_oi = safe_int(\n                r.get(\"open_interest_balance_net_volume\")\n                if r.get(\"open_interest_balance_net_volume\") is not None\n                else (safe_float(r.get(\"long_open_interest_balance_volume\"), 0) -\n                      safe_float(r.get(\"short_open_interest_balance_volume\"), 0)),\n                0,\n            )\n            by_dt_inst.setdefault(dt, {})[name] = net_oi\n\n        inst_dates = sorted(by_dt_inst.keys())\n        if inst_dates:\n            cur = by_dt_inst[inst_dates[-1]]\n            prev = by_dt_inst[inst_dates[-2]] if len(inst_dates) >= 2 else {}\n\n            def pick(d_map, keywords):\n                for k, v in d_map.items():\n                    if any(w in k for w in keywords):\n                        return v\n                return 0\n\n            f_now, f_prv = pick(cur, [\"\u5916\u8cc7\", \"Foreign\"]), pick(prev, [\"\u5916\u8cc7\", \"Foreign\"])\n            t_now, t_prv = pick(cur, [\"\u6295\u4fe1\", \"Investment_Trust\"]), pick(prev, [\"\u6295\u4fe1\", \"Investment_Trust\"])\n            d_now, d_prv = pick(cur, [\"\u81ea\u71df\u5546\", \"Dealer\"]), pick(prev, [\"\u81ea\u71df\u5546\", \"Dealer\"])\n\n            inst_info.update({\n                \"date\": inst_dates[-1],\n                \"foreignOI\": f_now, \"foreignChg\": f_now - f_prv,\n                \"trustOI\": t_now,   \"trustChg\": t_now - t_prv,\n                \"dealerOI\": d_now,  \"dealerChg\": d_now - d_prv,\n            })\n    except Exception as e:\n        print(f\"  [\u8b66\u544a] \u4e09\u5927\u6cd5\u4eba\u672a\u5e73\u5009\u6293\u53d6\u5931\u6557: {e}\")\n\n    # 4) \u9031\u9078\u672a\u5e73\u5009\u5927\u91cf\u5340\uff08\u4f7f\u7528\u6700\u65b0\u53f0\u6307\u50f9\u683c\u4f5c\u70ba\u53c3\u8003\u8ef8\u5fc3\uff09\n    ref_price_for_opt = full_rows[-1][\"close\"] if full_rows else day_rows[-1][\"close\"]\n    option_wall = fetch_weekly_option_oi(ref_price_for_opt)\n\n    day_labels = [\"08:45\", \"09:15\", \"09:45\", \"10:15\", \"10:45\", \"11:15\", \"11:45\", \"12:15\", \"12:45\", \"13:15\", \"13:45\"]\n    full_labels = [\"15:00\", \"18:00\", \"21:30\", \"00:00\", \"03:00\", \"05:00\", \"08:45\", \"10:00\", \"11:30\", \"12:45\", \"13:45\"]\n\n    return {\n        \"asOf\": full_rows[-1][\"date\"],\n        \"dayAsOf\": day_rows[-1][\"date\"],\n        \"status\": \"LIVE\",\n        \"priceMode\": full_snapshot_mode if full_rows[-1][\"date\"] > day_rows[-1][\"date\"] else day_snapshot_mode,\n        \"daySnapshotLabel\": day_snapshot_label,\n        \"fullSnapshotLabel\": full_snapshot_label,\n        \"source\": \"FinMind v4 + TAIFEX/TWSE MIS \u5373\u6642\u5feb\u7167\",\n        \"day\": {\n            \"history\": day_rows[-25:],\n            \"weekly\": build_weekly_candles(day_rows, mode=\"natural\", limit=20),\n            \"weeklySettle\": build_weekly_candles(day_rows, mode=\"settle\", limit=20),\n            \"monthly\": build_monthly_candles(day_rows, get_tx_settlement_cycle),\n            \"intraday\": synthesize_intraday_from_ohlc(day_rows[-1], day_labels),\n        },\n        \"full\": {\n            \"history\": full_rows[-25:],\n            \"weekly\": build_weekly_candles(full_rows, mode=\"natural\", limit=20),\n            \"weeklySettle\": build_weekly_candles(full_rows, mode=\"settle\", limit=20),\n            \"monthly\": build_monthly_candles(full_rows, get_tx_settlement_cycle),\n            \"intraday\": synthesize_intraday_from_ohlc(full_rows[-1], full_labels),\n        },\n        \"institutional\": inst_info,\n        \"optionWall\": option_wall,\n    }\n\n\ndef fetch_yahoo_chart(symbol, range_str=\"9mo\", interval=\"1d\"):\n    enc = urllib.parse.quote(symbol, safe=\"\")\n    url = f\"https://query1.finance.yahoo.com/v8/finance/chart/{enc}?range={range_str}&interval={interval}\"\n    data = http_get_json(url, timeout=18)\n    result = data.get(\"chart\", {}).get(\"result\")\n    if not result:\n        raise RuntimeError(f\"Yahoo Finance \u7121\u8cc7\u6599: {symbol}\")\n    r0 = result[0]\n    meta = r0.get(\"meta\", {})\n    ts = r0.get(\"timestamp\", [])\n    quote = r0.get(\"indicators\", {}).get(\"quote\", [{}])[0]\n    opens = quote.get(\"open\", [])\n    highs = quote.get(\"high\", [])\n    lows = quote.get(\"low\", [])\n    closes = quote.get(\"close\", [])\n    vols = quote.get(\"volume\", [])\n\n    rows = []\n    for i, t in enumerate(ts):\n        o, h, l, c = opens[i], highs[i], lows[i], closes[i]\n        v = vols[i] if i < len(vols) and vols[i] is not None else 0\n        if None in (o, h, l, c):\n            continue\n        dt_str = datetime.fromtimestamp(t, tz=timezone.utc).strftime(\"%Y-%m-%d\")\n        rows.append({\n            \"ts\": t, \"date\": dt_str,\n            \"open\": round(float(o), 2), \"high\": round(float(h), 2),\n            \"low\": round(float(l), 2), \"close\": round(float(c), 2),\n            \"range\": round(float(h) - float(l), 2), \"volume\": int(v),\n        })\n\n    # \u82e5\u70ba\u65e5\u7dda\uff0c\u5229\u7528 meta.regularMarketPrice \u88dc\u9f4a\u6700\u65b0\u96fb\u5b50\u76e4/\u76e4\u4e2d\u5373\u6642\u50f9\n    if interval == \"1d\" and rows and meta.get(\"regularMarketPrice\") is not None:\n        rmp = round(float(meta[\"regularMarketPrice\"]), 2)\n        rmh = safe_float(meta.get(\"regularMarketDayHigh\"))\n        rml = safe_float(meta.get(\"regularMarketDayLow\"))\n        rmt = meta.get(\"regularMarketTime\")\n        rm_date = datetime.fromtimestamp(rmt, tz=timezone.utc).strftime(\"%Y-%m-%d\") if rmt else rows[-1][\"date\"]\n        if rm_date == rows[-1][\"date\"]:\n            rows[-1][\"close\"] = rmp\n            if rmh is not None:\n                rows[-1][\"high\"] = round(max(rows[-1][\"high\"], rmh, rmp), 2)\n            if rml is not None and rml > 0:\n                rows[-1][\"low\"] = round(min(rows[-1][\"low\"], rml, rmp), 2)\n            rows[-1][\"range\"] = round(rows[-1][\"high\"] - rows[-1][\"low\"], 2)\n        elif rm_date > rows[-1][\"date\"]:\n            o_est = rows[-1][\"close\"]\n            h_est = round(max(rmh or rmp, o_est, rmp), 2)\n            l_est = round(min(rml or rmp, o_est, rmp), 2)\n            rows.append({\n                \"ts\": int(rmt or time.time()), \"date\": rm_date,\n                \"open\": o_est, \"high\": h_est, \"low\": l_est, \"close\": rmp,\n                \"range\": round(h_est - l_est, 2),\n                \"volume\": safe_int(meta.get(\"regularMarketVolume\"), 0),\n            })\n\n    return rows, meta\n\n\ndef fetch_us_data():\n    print(\"[3/4] \u6293\u53d6\u5c0f\u90a3\u65af\u9054\u514b (NQ=F \u5373\u6642\u96fb\u5b50\u76e4) \u8207\u90a3\u65af\u9054\u514b100 (^NDX)...\")\n    nq_rows, nq_meta = fetch_yahoo_chart(\"NQ=F\", range_str=\"9mo\", interval=\"1d\")\n    ndx_rows, _ = fetch_yahoo_chart(\"^NDX\", range_str=\"9mo\", interval=\"1d\")\n    ndx_map = {r[\"date\"]: r for r in ndx_rows}\n    last_ndx = ndx_rows[-1] if ndx_rows else None\n\n    if len(nq_rows) < 20:\n        raise RuntimeError(\"NQ=F \u6b77\u53f2\u65e5\u7dda\u4e0d\u8db3 20 \u65e5\")\n\n    enriched_nq = []\n    for r in nq_rows:\n        sp = ndx_map.get(r[\"date\"]) or last_ndx\n        b_close = round(r[\"close\"] - sp[\"close\"], 2) if sp else 0.0\n        b_open = round(r[\"open\"] - sp[\"open\"], 2) if sp else 0.0\n        enriched_nq.append({\n            **r,\n            \"spotClose\": sp[\"close\"] if sp else r[\"close\"],\n            \"basisOpen\": b_open, \"basisClose\": b_close, \"basisDelta\": round(b_close - b_open, 2),\n        })\n\n    nq_intraday = []\n    try:\n        intra_raw, _ = fetch_yahoo_chart(\"NQ=F\", range_str=\"2d\", interval=\"15m\")\n        if intra_raw:\n            last_bars = intra_raw[-16:]\n            cum_pv = 0.0\n            cum_v = 0.0\n            cum_delta = 0.0\n            for b in last_bars:\n                tp = (b[\"high\"] + b[\"low\"] + b[\"close\"]) / 3.0\n                v = max(b[\"volume\"], 100)\n                cum_pv += tp * v\n                cum_v += v\n                rng = max(b[\"high\"] - b[\"low\"], 0.25)\n                clv = ((b[\"close\"] - b[\"low\"]) - (b[\"high\"] - b[\"close\"])) / rng\n                cum_delta += clv * v\n                lbl = datetime.fromtimestamp(b[\"ts\"], tz=TZ_TW).strftime(\"%H:%M\")\n                nq_intraday.append({\n                    \"t\": lbl, \"price\": b[\"close\"],\n                    \"vwap\": round(cum_pv / cum_v, 2), \"netDelta\": int(round(cum_delta)),\n                })\n    except Exception:\n        pass\n\n    if not nq_intraday:\n        nq_labels = [\"21:30\", \"22:30\", \"23:30\", \"00:30\", \"01:30\", \"02:30\", \"03:30\", \"04:00\", \"05:00\"]\n        nq_intraday = synthesize_intraday_from_ohlc(enriched_nq[-1], nq_labels)\n\n    print(\"[4/4] \u6293\u53d6\u7f8e\u80a1 10 \u5927\u6b0a\u503c\u80a1\u591a\u9031\u671f\u8868\u73fe...\")\n    leaders = []\n    nq_1d = ((enriched_nq[-1][\"close\"] / enriched_nq[-2][\"close\"]) - 1) * 100 if len(enriched_nq) >= 2 else 0.0\n    nq_5d = ((enriched_nq[-1][\"close\"] / enriched_nq[-6][\"close\"]) - 1) * 100 if len(enriched_nq) >= 6 else 0.0\n    nq_20d = ((enriched_nq[-1][\"close\"] / enriched_nq[-21][\"close\"]) - 1) * 100 if len(enriched_nq) >= 21 else 0.0\n\n    for item in US_LEADERS:\n        sym = item[\"symbol\"]\n        try:\n            rows, _ = fetch_yahoo_chart(sym, range_str=\"3mo\", interval=\"1d\")\n            if len(rows) < 21:\n                continue\n            c0, c1, c5, c20 = rows[-1][\"close\"], rows[-2][\"close\"], rows[-6][\"close\"], rows[-21][\"close\"]\n            chg1 = round(((c0 / c1) - 1) * 100, 2)\n            chg5 = round(((c0 / c5) - 1) * 100, 2)\n            chg20 = round(((c0 / c20) - 1) * 100, 2)\n            rs = round((chg1 - nq_1d) * 0.4 + (chg5 - nq_5d) * 0.35 + (chg20 - nq_20d) * 0.25, 2)\n            leaders.append({\n                \"symbol\": sym, \"name\": item[\"name\"], \"sector\": item[\"sector\"],\n                \"price\": round(c0, 2), \"chg1d\": chg1, \"chg5d\": chg5, \"chg20d\": chg20,\n                \"rs\": rs, \"asOf\": rows[-1][\"date\"],\n            })\n            time.sleep(0.12)\n        except Exception as e:\n            print(f\"  [\u8b66\u544a] {sym} \u6293\u53d6\u5931\u6557: {e}\")\n\n    nq_weekly = build_weekly_candles(enriched_nq, mode=\"natural\", limit=20)\n    rmt = nq_meta.get(\"regularMarketTime\")\n    snap_tw = datetime.fromtimestamp(rmt, tz=TZ_TW).strftime(\"%m/%d %H:%M\") if rmt else now_tw().strftime(\"%m/%d %H:%M\")\n    latest_us = enriched_nq[-1][\"date\"]\n    print(f\"  -> \u7f8e\u80a1\u5b8c\u6210\uff01NQ \u6700\u65b0\uff1a{enriched_nq[-1]['close']:.2f} (\u53f0\u7063\u6642\u9593 {snap_tw})\uff5c\u6b0a\u503c\u80a1\uff1a{len(leaders)}/10\")\n\n    return {\n        \"asOf\": latest_us,\n        \"snapshotLabel\": f\"\u5373\u6642/\u6700\u65b0 ({snap_tw})\",\n        \"status\": \"LIVE\",\n        \"source\": \"Yahoo Finance Chart API v8 (\u542b\u5373\u6642\u5831\u50f9)\",\n        \"nq\": {\n            \"history\": enriched_nq[-25:],\n            \"weekly\": nq_weekly,\n            \"monthly\": build_monthly_candles(enriched_nq, get_nq_contract_cycle),\n            \"intraday\": nq_intraday,\n        },\n        \"leaders\": leaders,\n    }\n\n\ndef inject_into_html(html_path, payload):\n    if not os.path.exists(html_path):\n        return False\n    with open(html_path, \"r\", encoding=\"utf-8\") as f:\n        content = f.read()\n\n    start_marker = \"/*__QIHAI_EMBEDDED_DATA_START__*/\"\n    end_marker = \"/*__QIHAI_EMBEDDED_DATA_END__*/\"\n    pattern = re.compile(re.escape(start_marker) + r\".*?\" + re.escape(end_marker), re.DOTALL)\n    if not pattern.search(content):\n        return False\n\n    json_str = json.dumps(payload, ensure_ascii=False)\n    replacement = f\"{start_marker}\\nconst EMBEDDED_DATA = {json_str};\\n{end_marker}\"\n    updated = pattern.sub(lambda _: replacement, content, count=1)\n\n    with open(html_path, \"w\", encoding=\"utf-8\") as f:\n        f.write(updated)\n    return True\n\n\ndef main():\n    print(\"=\" * 68)\n    print(f\"  \u671f\u6d77\u6230\u60c5\u5ba4 v3.0\uff5c\u7576\u4e0b\u5373\u6642\u5feb\u7167 \uff0b \u9031\u9078\u5927\u91cf\u5340\u540c\u6b65 ({now_tw().strftime('%Y-%m-%d %H:%M:%S')})\")\n    print(\"=\" * 68)\n\n    payload = {\n        \"version\": \"3.0\",\n        \"generatedAt\": now_tw().strftime(\"%Y-%m-%d %H:%M:%S\"),\n        \"tw\": None,\n        \"us\": None,\n    }\n\n    try:\n        payload[\"tw\"] = fetch_taiwan_data()\n    except Exception as e:\n        print(f\"  [\u932f\u8aa4] \u53f0\u80a1\u8cc7\u6599\u6293\u53d6\u5931\u6557\uff1a{e}\")\n\n    try:\n        payload[\"us\"] = fetch_us_data()\n    except Exception as e:\n        print(f\"  [\u932f\u8aa4] \u7f8e\u80a1\u8cc7\u6599\u6293\u53d6\u5931\u6557\uff1a{e}\")\n\n    if not payload[\"tw\"] and not payload[\"us\"]:\n        print(\"\\n[\u5931\u6557] \u53f0\u7f8e\u80a1\u7686\u672a\u6210\u529f\u6293\u53d6\uff0c\u8acb\u78ba\u8a8d\u7db2\u8def\u9023\u7dda\u5f8c\u518d\u8a66\u3002\")\n        return\n\n    base_dir = os.path.dirname(os.path.abspath(__file__))\n    json_path = os.path.join(base_dir, \"qihai_latest.json\")\n    with open(json_path, \"w\", encoding=\"utf-8\") as f:\n        json.dump(payload, f, ensure_ascii=False, indent=2)\n    print(f\"\\n[\u5b8c\u6210] \u5df2\u7522\u51fa\u8cc7\u6599\u6a94\uff1a{json_path}\")\n\n    injected_any = False\n    for fname in (\"index.html\", \"index.html\", \"qihai_war_room-v2.html\", \"qihai_war_room.html\"):\n        html_path = os.path.join(base_dir, fname)\n        if inject_into_html(html_path, payload):\n            print(f\"[\u5b8c\u6210] \u5df2\u76f4\u63a5\u5c07\u6700\u65b0\u6578\u64da\u5beb\u5165\uff1a{html_path}\")\n            injected_any = True\n\n    if injected_any:\n        print(\"       \u73fe\u5728\u91cd\u65b0\u6574\u7406\uff08\u6216\u96d9\u64ca\u6253\u958b\uff09index.html \u5373\u53ef\u6aa2\u8996\u7576\u4e0b\u6700\u65b0\u6230\u60c5\uff01\")\n    else:\n        print(\"[\u63d0\u793a] \u540c\u8cc7\u6599\u593e\u672a\u5075\u6e2c\u5230 index.html\uff0c\u8acb\u6253\u958b\u7db2\u9801\u4e26\u532f\u5165 qihai_latest.json\u3002\")\n\n\nif __name__ == \"__main__\":\n    main()\n";
+
+/*__QIHAI_EMBEDDED_DATA_START__*/
+const EMBEDDED_DATA = null;
+/*__QIHAI_EMBEDDED_DATA_END__*/
+
+const STORAGE_KEY = "qihai_war_room_v30_data";
+const PREF_KEY = "qihai_war_room_v30_prefs";
+
+// ============================================================================
+// 2. Weekly & Monthly Cycle Helpers
+// ============================================================================
+function getISOWeekInfo(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const dayNum = dt.getUTCDay() || 7;
+  const monday = new Date(dt.getTime() - (dayNum - 1) * 86400000);
+  const friday = new Date(monday.getTime() + 4 * 86400000);
+  const thu = new Date(monday.getTime() + 3 * 86400000);
+  const yearStart = new Date(Date.UTC(thu.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((thu - yearStart) / 86400000) + 1) / 7);
+  return {
+    week: `${thu.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`,
+    label: monday.toISOString().slice(5, 10).replace("-", "/"),
+    start: monday.toISOString().slice(0, 10),
+    end: friday.toISOString().slice(0, 10),
+    daysLeft: Math.max(0, Math.round((friday - dt) / 86400000))
+  };
+}
+
+function getWedSettleWeekInfo(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const wd = (dt.getUTCDay() + 6) % 7;
+  const daysToWed = (2 - wd + 7) % 7;
+  const settleWed = new Date(dt.getTime() + daysToWed * 86400000);
+  const startThu = new Date(settleWed.getTime() - 6 * 86400000);
+  const lbl = settleWed.toISOString().slice(5, 10).replace("-", "/");
+  return {
+    week: `W結${lbl}`,
+    label: lbl,
+    start: startThu.toISOString().slice(0, 10),
+    end: settleWed.toISOString().slice(0, 10),
+    daysLeft: Math.max(0, Math.round((settleWed - dt) / 86400000))
+  };
+}
+
+function buildWeeklyJS(rows, mode = "natural", limit = 20) {
+  const fn = mode === "settle" ? getWedSettleWeekInfo : getISOWeekInfo;
+  const map = new Map();
+  rows.forEach(r => {
+    const cyc = fn(r.date), v = Math.max(r.volume || 1, 1);
+    const tp = (r.high + r.low + r.close) / 3;
+    if (!map.has(cyc.week)) {
+      map.set(cyc.week, { ...cyc, lastDate: r.date, days: 1, open: r.open, high: r.high, low: r.low, close: r.close, volSum: v, pvSum: tp * v });
+    } else {
+      const b = map.get(cyc.week);
+      b.high = Math.max(b.high, r.high); b.low = Math.min(b.low, r.low); b.close = r.close;
+      b.lastDate = r.date; b.daysLeft = cyc.daysLeft; b.days += 1;
+      b.volSum += v; b.pvSum += tp * v;
+    }
+  });
+  return Array.from(map.values()).slice(-limit).map(b => {
+    const range = Number((b.high - b.low).toFixed(2));
+    return {
+      week: b.week, label: b.label, start: b.start, end: b.end, lastDate: b.lastDate,
+      days: b.days, daysLeft: b.daysLeft,
+      open: Number(b.open.toFixed(2)), high: Number(b.high.toFixed(2)),
+      low: Number(b.low.toFixed(2)), close: Number(b.close.toFixed(2)),
+      range, vwap: Number((b.pvSum / b.volSum).toFixed(2)),
+      posPct: range > 0 ? Number((((b.close - b.low) / range) * 100).toFixed(1)) : 50
+    };
+  });
+}
+
+// ============================================================================
+// 3. Realistic Fallback DEMO Dataset (With Option OI Wall & Snapshot Metadata)
+// ============================================================================
+function buildDemoWeekly(baseClose, baseRanges, mode, startMondayStr) {
+  const startDt = new Date(startMondayStr + "T00:00:00Z");
+  const out = [];
+  let price = baseClose - 1250;
+  baseRanges.forEach((r, idx) => {
+    const wStart = new Date(startDt.getTime() + idx * 7 * 86400000);
+    const wEnd = new Date(wStart.getTime() + (mode === "settle" ? 6 : 4) * 86400000);
+    const isLast = idx === baseRanges.length - 1;
+    const o = Math.round(price);
+    const drift = ((idx % 3 === 0) ? -0.18 : 0.28) * r;
+    const c = isLast ? baseClose : Math.round(o + drift);
+    const low = Math.round(Math.min(o, c) - r * 0.32);
+    const finalHigh = Math.max(low + r, o, c);
+    const finalLow = Math.min(low, o, c);
+    const finalRange = finalHigh - finalLow;
+    const sStr = wStart.toISOString().slice(0, 10);
+    const eStr = wEnd.toISOString().slice(0, 10);
+    const cyc = mode === "settle" ? getWedSettleWeekInfo(eStr) : getISOWeekInfo(sStr);
+    out.push({
+      week: cyc.week, label: cyc.label, start: sStr, end: eStr,
+      lastDate: isLast ? "2026-12-02" : eStr,
+      days: isLast ? (mode === "settle" ? 5 : 3) : 5,
+      daysLeft: isLast ? (mode === "settle" ? 0 : 2) : 0,
+      open: o, high: finalHigh, low: finalLow, close: c,
+      range: finalRange, vwap: Math.round((finalHigh + finalLow + c) / 3),
+      posPct: finalRange > 0 ? Number((((c - finalLow) / finalRange) * 100).toFixed(1)) : 50
+    });
+    price = c;
+  });
+  return out;
+}
+
+function buildDemoOptionWall(refPrice = 24215) {
+  const strikes = [23600, 23700, 23800, 23900, 24000, 24100, 24200, 24300, 24400, 24500, 24600, 24700, 24800];
+  const callsMap = {23600:420,23700:680,23800:1150,23900:1940,24000:3620,24100:5480,24200:8950,24300:14280,24400:18640,24500:24820,24600:16950,24700:11420,24800:8150};
+  const putsMap  = {23600:9850,23700:13420,23800:19640,23900:16180,24000:26450,24100:14890,24200:9120,24300:4650,24400:2280,24500:1120,24600:580,24700:310,24800:180};
+  const cChgMap  = {23600:-80,23700:-120,23800:-210,23900:-340,24000:-520,24100:-890,24200:-1140,24300:1820,24400:2460,24500:3180,24600:4250,24700:1940,24800:1120};
+  const pChgMap  = {23600:620,23700:1150,23800:2480,23900:1920,24000:3840,24100:4620,24200:2950,24300:840,24400:310,24500:120,24600:40,24700:10,24800:0};
+  const profile = strikes.map(s => ({ strike: s, callOI: callsMap[s], putOI: putsMap[s], callChg: cChgMap[s], putChg: pChgMap[s] }));
+  const topCalls = [
+    { strike: 24500, oi: 24820, chg: 3180, dist: 24500 - refPrice },
+    { strike: 24400, oi: 18640, chg: 2460, dist: 24400 - refPrice },
+    { strike: 24600, oi: 16950, chg: 4250, dist: 24600 - refPrice }
+  ];
+  const topPuts = [
+    { strike: 24000, oi: 26450, chg: 3840, dist: 24000 - refPrice },
+    { strike: 23800, oi: 19640, chg: 2480, dist: 23800 - refPrice },
+    { strike: 23900, oi: 16180, chg: 1920, dist: 23900 - refPrice }
+  ];
+  return {
+    contract: "TXO 202612W2",
+    asOf: "2026-12-02",
+    source: "內建範例數據",
+    hasDelta: true,
+    totalCallOI: 116530,
+    totalPutOI: 128810,
+    pcRatioContract: 110.5,
+    topCalls,
+    topPuts,
+    maxCallAdd: { strike: 24600, oi: 16950, chg: 4250, dist: 24600 - refPrice },
+    maxPutAdd:  { strike: 24100, oi: 14890, chg: 4620, dist: 24100 - refPrice },
+    profile
+  };
+}
+
+function buildDemoData() {
+  const txDayHist = [
+    {date:"2026-11-05",open:23260,high:23480,low:23210,close:23430,range:270,volume:81500,spotClose:23390,basisOpen:20,basisClose:40,basisDelta:20},
+    {date:"2026-11-06",open:23410,high:23520,low:23330,close:23380,range:190,volume:68900,spotClose:23365,basisOpen:25,basisClose:15,basisDelta:-10},
+    {date:"2026-11-09",open:23350,high:23440,low:23110,close:23160,range:330,volume:96400,spotClose:23185,basisOpen:10,basisClose:-25,basisDelta:-35},
+    {date:"2026-11-10",open:23140,high:23265,low:23060,close:23220,range:205,volume:71100,spotClose:23230,basisOpen:-20,basisClose:-10,basisDelta:10},
+    {date:"2026-11-11",open:23250,high:23410,low:23230,close:23370,range:180,volume:66300,spotClose:23355,basisOpen:-5,basisClose:15,basisDelta:20},
+    {date:"2026-11-12",open:23390,high:23690,low:23340,close:23640,range:350,volume:105200,spotClose:23595,basisOpen:18,basisClose:45,basisDelta:27},
+    {date:"2026-11-13",open:23620,high:23710,low:23520,close:23580,range:190,volume:72400,spotClose:23560,basisOpen:35,basisClose:20,basisDelta:-15},
+    {date:"2026-11-16",open:23540,high:23630,low:23240,close:23280,range:390,volume:112800,spotClose:23315,basisOpen:12,basisClose:-35,basisDelta:-47},
+    {date:"2026-11-17",open:23290,high:23450,low:23225,close:23410,range:225,volume:78300,spotClose:23420,basisOpen:-28,basisClose:-10,basisDelta:18},
+    {date:"2026-11-18",open:23430,high:23585,low:23395,close:23540,range:190,volume:84100,spotClose:23535,basisOpen:-5,basisClose:5,basisDelta:10},
+    {date:"2026-11-19",open:23560,high:23790,low:23510,close:23745,range:280,volume:89600,spotClose:23710,basisOpen:10,basisClose:35,basisDelta:25},
+    {date:"2026-11-20",open:23720,high:23830,low:23660,close:23710,range:170,volume:64800,spotClose:23695,basisOpen:28,basisClose:15,basisDelta:-13},
+    {date:"2026-11-23",open:23680,high:23750,low:23390,close:23440,range:360,volume:101400,spotClose:23470,basisOpen:8,basisClose:-30,basisDelta:-38},
+    {date:"2026-11-24",open:23450,high:23615,low:23415,close:23590,range:200,volume:70500,spotClose:23595,basisOpen:-22,basisClose:-5,basisDelta:17},
+    {date:"2026-11-25",open:23610,high:23760,low:23575,close:23720,range:185,volume:69200,spotClose:23705,basisOpen:0,basisClose:15,basisDelta:15},
+    {date:"2026-11-26",open:23740,high:24050,low:23700,close:23990,range:350,volume:108900,spotClose:23945,basisOpen:15,basisClose:45,basisDelta:30},
+    {date:"2026-11-27",open:23970,high:24090,low:23870,close:23930,range:220,volume:76400,spotClose:23910,basisOpen:35,basisClose:20,basisDelta:-15},
+    {date:"2026-11-30",open:23890,high:24030,low:23795,close:23985,range:235,volume:82100,spotClose:23965,basisOpen:5,basisClose:20,basisDelta:15},
+    {date:"2026-12-01",open:24010,high:24265,low:23960,close:24215,range:305,volume:94800,spotClose:24172,basisOpen:14,basisClose:43,basisDelta:29},
+    {date:"2026-12-02",open:24230,high:24390,low:24145,close:24320,range:245,volume:88400,spotClose:24285,basisOpen:22,basisClose:35,basisDelta:13}
+  ];
+
+  const txFullHist = txDayHist.map((r, i) => {
+    const extraUp = 35 + (i % 4) * 18, extraDn = 30 + ((i + 1) % 3) * 22;
+    const h = r.high + extraUp, l = r.low - extraDn;
+    return { ...r, open: r.open - ((i % 2 === 0) ? 25 : -20), high: h, low: l, range: h - l, volume: Math.round(r.volume * 1.48) };
+  });
+
+  const txWkRanges = [520, 790, 460, 880, 610, 495, 940, 560, 720, 485, 830, 540, 650, 590, 700, 595];
+  const txDayWeekly = buildDemoWeekly(24320, txWkRanges, "natural", "2026-08-17");
+  Object.assign(txDayWeekly[txDayWeekly.length - 1], { open: 23890, high: 24390, low: 23795, close: 24320, range: 595, vwap: 24115, posPct: 88.2, days: 3, daysLeft: 2 });
+  const txFullWeekly = buildDemoWeekly(24320, txWkRanges.map(x => x + 130), "natural", "2026-08-17");
+  Object.assign(txFullWeekly[txFullWeekly.length - 1], { open: 23865, high: 24479, low: 23743, close: 24320, range: 736, vwap: 24130, posPct: 78.4, days: 3, daysLeft: 2 });
+
+  const txSettleRanges = [560, 810, 490, 845, 625, 510, 915, 580, 745, 505, 860, 550, 635, 620, 725, 690];
+  const txDayWeeklySettle = buildDemoWeekly(24320, txSettleRanges, "settle", "2026-08-13");
+  Object.assign(txDayWeeklySettle[txDayWeeklySettle.length - 1], { open: 23740, high: 24390, low: 23700, close: 24320, range: 690, vwap: 24040, posPct: 89.9, days: 5, daysLeft: 0 });
+  const txFullWeeklySettle = buildDemoWeekly(24320, txSettleRanges.map(x => x + 135), "settle", "2026-08-13");
+  Object.assign(txFullWeeklySettle[txFullWeeklySettle.length - 1], { open: 23715, high: 24479, low: 23648, close: 24320, range: 831, vwap: 24060, posPct: 80.9, days: 5, daysLeft: 0 });
+
+  const txDayMonthly = [
+    {contract:"TX 202609",start:"2026-08-20",end:"2026-09-16",days:20,daysLeft:0,open:21950,high:22680,low:21420,close:22390,range:1260,vwap:22115,posPct:77.0},
+    {contract:"TX 202610",start:"2026-09-17",end:"2026-10-21",days:22,daysLeft:0,open:22420,high:23180,low:22150,close:22940,range:1030,vwap:22720,posPct:76.7},
+    {contract:"TX 202611",start:"2026-10-22",end:"2026-11-18",days:20,daysLeft:0,open:22960,high:23710,low:22780,close:23540,range:930,vwap:23310,posPct:81.7},
+    {contract:"TX 202612",start:"2026-11-19",end:"2026-12-16",days:10,daysLeft:14,open:23560,high:24390,low:23390,close:24320,range:1000,vwap:23845,posPct:93.0}
+  ];
+  const txFullMonthly = txDayMonthly.map((m, idx) => ({
+    ...m, high: m.high + 65, low: m.low - 75, range: (m.high + 65) - (m.low - 75), vwap: m.vwap - 10, posPct: idx === 3 ? 88.6 : m.posPct
+  }));
+
+  const txDayIntra = [
+    {t:"08:45",price:24230,vwap:24230,netDelta:380},{t:"09:15",price:24175,vwap:24204,netDelta:-740},
+    {t:"09:45",price:24245,vwap:24215,netDelta:920},{t:"10:15",price:24290,vwap:24238,netDelta:2240},
+    {t:"10:45",price:24315,vwap:24256,netDelta:3120},{t:"11:15",price:24285,vwap:24264,netDelta:2580},
+    {t:"11:45",price:24335,vwap:24279,netDelta:4050},{t:"12:15",price:24375,vwap:24297,netDelta:5340},
+    {t:"12:45",price:24385,vwap:24311,netDelta:5890},{t:"13:15",price:24310,vwap:24314,netDelta:4720},
+    {t:"13:45",price:24320,vwap:24316,netDelta:5180}
+  ];
+  const txFullIntra = [
+    {t:"15:00",price:24215,vwap:24215,netDelta:160},{t:"18:00",price:24185,vwap:24202,netDelta:-480},
+    {t:"21:30",price:24260,vwap:24224,netDelta:1510},{t:"00:00",price:24310,vwap:24248,netDelta:2620},
+    {t:"03:00",price:24295,vwap:24259,netDelta:2180},{t:"05:00",price:24275,vwap:24262,netDelta:1840},
+    {t:"08:45",price:24230,vwap:24256,netDelta:1420},{t:"10:00",price:24280,vwap:24263,netDelta:2740},
+    {t:"11:30",price:24340,vwap:24282,netDelta:4480},{t:"12:45",price:24385,vwap:24306,netDelta:6120},
+    {t:"13:45",price:24320,vwap:24312,netDelta:5420}
+  ];
+
+  const nqHist = [
+    {date:"2026-11-05",open:21015,high:21290,low:20960,close:21240,range:330,volume:521000,spotClose:21150,basisOpen:82,basisClose:90,basisDelta:8},
+    {date:"2026-11-06",open:21230,high:21340,low:21120,close:21185,range:220,volume:446000,spotClose:21105,basisOpen:88,basisClose:80,basisDelta:-8},
+    {date:"2026-11-09",open:21170,high:21230,low:20810,close:20890,range:420,volume:615000,spotClose:20825,basisOpen:78,basisClose:65,basisDelta:-13},
+    {date:"2026-11-10",open:20885,high:21080,low:20825,close:21035,range:255,volume:468000,spotClose:20960,basisOpen:68,basisClose:75,basisDelta:7},
+    {date:"2026-11-11",open:21040,high:21210,low:20990,close:21165,range:220,volume:439000,spotClose:21088,basisOpen:74,basisClose:77,basisDelta:3},
+    {date:"2026-11-12",open:21180,high:21560,low:21130,close:21495,range:430,volume:634000,spotClose:21410,basisOpen:76,basisClose:85,basisDelta:9},
+    {date:"2026-11-13",open:21490,high:21610,low:21380,close:21445,range:230,volume:471000,spotClose:21368,basisOpen:83,basisClose:77,basisDelta:-6},
+    {date:"2026-11-16",open:21420,high:21480,low:21010,close:21095,range:470,volume:672000,spotClose:21030,basisOpen:75,basisClose:65,basisDelta:-10},
+    {date:"2026-11-17",open:21105,high:21345,low:21055,close:21290,range:290,volume:508000,spotClose:21218,basisOpen:66,basisClose:72,basisDelta:6},
+    {date:"2026-11-18",open:21295,high:21480,low:21245,close:21430,range:235,volume:462000,spotClose:21355,basisOpen:70,basisClose:75,basisDelta:5},
+    {date:"2026-11-19",open:21440,high:21750,low:21390,close:21695,range:360,volume:559000,spotClose:21612,basisOpen:74,basisClose:83,basisDelta:9},
+    {date:"2026-11-20",open:21685,high:21790,low:21580,close:21640,range:210,volume:428000,spotClose:21564,basisOpen:81,basisClose:76,basisDelta:-5},
+    {date:"2026-11-23",open:21620,high:21690,low:21245,close:21330,range:445,volume:641000,spotClose:21265,basisOpen:74,basisClose:65,basisDelta:-9},
+    {date:"2026-11-24",open:21340,high:21555,low:21290,close:21510,range:265,volume:489000,spotClose:21438,basisOpen:66,basisClose:72,basisDelta:6},
+    {date:"2026-11-25",open:21520,high:21710,low:21475,close:21665,range:235,volume:451000,spotClose:21590,basisOpen:71,basisClose:75,basisDelta:4},
+    {date:"2026-11-26",open:21675,high:22040,low:21620,close:21980,range:420,volume:598000,spotClose:21895,basisOpen:76,basisClose:85,basisDelta:9},
+    {date:"2026-11-27",open:21970,high:22085,low:21840,close:21925,range:245,volume:392000,spotClose:21847,basisOpen:83,basisClose:78,basisDelta:-5},
+    {date:"2026-11-30",open:21910,high:22110,low:21830,close:22055,range:280,volume:512000,spotClose:21976,basisOpen:76,basisClose:79,basisDelta:3},
+    {date:"2026-12-01",open:22065,high:22385,low:22005,close:22325,range:380,volume:584000,spotClose:22238,basisOpen:78,basisClose:87,basisDelta:9},
+    {date:"2026-12-02",open:22330,high:22510,low:22220,close:22460,range:290,volume:542000,spotClose:22378,basisOpen:84,basisClose:82,basisDelta:-2}
+  ];
+
+  const nqWkRanges = [640, 920, 580, 1080, 740, 610, 1140, 690, 880, 600, 990, 665, 810, 780, 840, 680];
+  const nqWeekly = buildDemoWeekly(22460, nqWkRanges, "natural", "2026-08-17");
+  Object.assign(nqWeekly[nqWeekly.length - 1], { open: 21910, high: 22510, low: 21830, close: 22460, range: 680, vwap: 22210, posPct: 92.6, days: 3, daysLeft: 2 });
+
+  const nqMonthly = [
+    {contract:"NQ 202603",start:"2025-12-20",end:"2026-03-20",days:61,daysLeft:0,open:19680,high:20920,low:18950,close:20440,range:1970,vwap:20080,posPct:75.6},
+    {contract:"NQ 202606",start:"2026-03-21",end:"2026-06-19",days:62,daysLeft:0,open:20460,high:21480,low:19720,close:21120,range:1760,vwap:20695,posPct:79.5},
+    {contract:"NQ 202609",start:"2026-06-20",end:"2026-09-18",days:63,daysLeft:0,open:21150,high:21890,low:20110,close:21380,range:1780,vwap:21040,posPct:71.3},
+    {contract:"NQ 202612",start:"2026-09-19",end:"2026-12-18",days:52,daysLeft:16,open:21400,high:22510,low:20640,close:22460,range:1870,vwap:21615,posPct:97.3}
+  ];
+
+  const nqIntra = [
+    {t:"21:30",price:22330,vwap:22330,netDelta:1100},{t:"22:30",price:22255,vwap:22296,netDelta:-2100},
+    {t:"23:30",price:22360,vwap:22320,netDelta:3400},{t:"00:30",price:22410,vwap:22346,netDelta:6800},
+    {t:"01:30",price:22445,vwap:22372,netDelta:9400},{t:"02:30",price:22420,vwap:22384,netDelta:8200},
+    {t:"03:30",price:22485,vwap:22405,netDelta:12600},{t:"04:00",price:22505,vwap:22424,netDelta:14900},
+    {t:"05:00",price:22460,vwap:22432,netDelta:13200}
+  ];
+
+  const leaders = [
+    {symbol:"NVDA", name:"輝達",     sector:"AI晶片",   price:160.25, chg1d:2.45, chg5d:6.82, chg20d:13.40, rs:2.85, asOf:"2026-12-02"},
+    {symbol:"TSM",  name:"台積電ADR", sector:"晶圓代工", price:215.40, chg1d:1.98, chg5d:5.45, chg20d:10.12, rs:2.04, asOf:"2026-12-02"},
+    {symbol:"AVGO", name:"博通",     sector:"AI網通",   price:198.60, chg1d:1.72, chg5d:4.92, chg20d:9.25,  rs:1.71, asOf:"2026-12-02"},
+    {symbol:"META", name:"Meta",     sector:"社群AI",   price:634.50, chg1d:1.35, chg5d:3.40, chg20d:6.80,  rs:0.96, asOf:"2026-12-02"},
+    {symbol:"AMZN", name:"亞馬遜",   sector:"雲端電商", price:226.90, chg1d:1.12, chg5d:3.10, chg20d:7.45,  rs:0.84, asOf:"2026-12-02"},
+    {symbol:"MSFT", name:"微軟",     sector:"雲端軟體", price:451.80, chg1d:0.86, chg5d:2.05, chg20d:4.60,  rs:0.22, asOf:"2026-12-02"},
+    {symbol:"GOOGL",name:"Alphabet", sector:"搜尋AI",   price:187.90, chg1d:0.72, chg5d:2.25, chg20d:5.60,  rs:0.35, asOf:"2026-12-02"},
+    {symbol:"AAPL", name:"蘋果",     sector:"消費科技", price:240.10, chg1d:0.50, chg5d:1.58, chg20d:3.40,  rs:-0.21,asOf:"2026-12-02"},
+    {symbol:"AMD",  name:"超微",     sector:"半導體",   price:151.40, chg1d:-0.49,chg5d:0.42, chg20d:-2.10, rs:-1.72,asOf:"2026-12-02"},
+    {symbol:"TSLA", name:"特斯拉",   sector:"電動車",   price:343.80, chg1d:-0.84,chg5d:-1.65,chg20d:7.80,  rs:-0.88,asOf:"2026-12-02"}
+  ];
+
+  return {
+    version: "3.0",
+    generatedAt: "2026-12-02 16:00:00 (範例)",
+    tw: {
+      asOf: "2026-12-02",
+      dayAsOf: "2026-12-02",
+      status: "DEMO",
+      priceMode: "DEMO",
+      daySnapshotLabel: "範例數據 (12/02)",
+      fullSnapshotLabel: "範例數據 (12/02)",
+      source: "內建範例數據",
+      day:  { history: txDayHist,  weekly: txDayWeekly,  weeklySettle: txDayWeeklySettle,  monthly: txDayMonthly,  intraday: txDayIntra },
+      full: { history: txFullHist, weekly: txFullWeekly, weeklySettle: txFullWeeklySettle, monthly: txFullMonthly, intraday: txFullIntra },
+      institutional: {
+        date: "2026-12-02",
+        foreignOI: -27340, foreignChg: 1110,
+        trustOI: 25120, trustChg: 310,
+        dealerOI: -1420, dealerChg: 440,
+        pcRatio: 115.8
+      },
+      optionWall: buildDemoOptionWall(24320)
+    },
+    us: {
+      asOf: "2026-12-02",
+      snapshotLabel: "範例數據 (12/02)",
+      status: "DEMO",
+      source: "內建範例數據",
+      nq: { history: nqHist, weekly: nqWeekly, monthly: nqMonthly, intraday: nqIntra },
+      leaders
+    }
+  };
+}
+
+// ============================================================================
+// 4. State Management
+// ============================================================================
+let APP_DATA = buildDemoData();
+let STATE = {
+  instrument: "TX",
+  session: "day",
+  weekMode: "settle",    // 台指預設「週選週 (四~三)」直接對齊週選大量區
+  usColors: false,
+  sortKey: "chg1d",
+  sortDir: "desc",
+  customAnchor: null
+};
+
+function ensureWeeklyPresent(slot, isTW) {
+  if (!slot || !slot.history || !slot.history.length) return;
+  if (!Array.isArray(slot.weekly) || !slot.weekly.length) slot.weekly = buildWeeklyJS(slot.history, "natural", 20);
+  if (isTW && (!Array.isArray(slot.weeklySettle) || !slot.weeklySettle.length)) slot.weeklySettle = buildWeeklyJS(slot.history, "settle", 20);
+}
+
+function mergePayload(base, incoming) {
+  if (!incoming || typeof incoming !== "object") return base;
+  const out = JSON.parse(JSON.stringify(base));
+  if (incoming.generatedAt) out.generatedAt = incoming.generatedAt;
+  if (incoming.tw && incoming.tw.day && incoming.tw.day.history && incoming.tw.day.history.length >= 5) {
+    out.tw = { ...out.tw, ...incoming.tw };
+    ensureWeeklyPresent(out.tw.day, true);
+    ensureWeeklyPresent(out.tw.full, true);
+    if (!out.tw.optionWall) out.tw.optionWall = base.tw.optionWall;
+  }
+  if (incoming.us && incoming.us.nq && incoming.us.nq.history && incoming.us.nq.history.length >= 5) {
+    out.us = { ...out.us, ...incoming.us };
+    ensureWeeklyPresent(out.us.nq, false);
+  }
+  return out;
+}
+
+function loadInitialState() {
+  try {
+    const prefs = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
+    if (prefs) {
+      STATE.instrument = prefs.instrument || "TX";
+      STATE.session = prefs.session || "day";
+      STATE.weekMode = prefs.weekMode || "settle";
+      STATE.usColors = !!prefs.usColors;
+    }
+  } catch (e) {}
+
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
+
+  const embTs = EMBEDDED_DATA && EMBEDDED_DATA.generatedAt ? EMBEDDED_DATA.generatedAt : "";
+  const stTs = stored && stored.generatedAt ? stored.generatedAt : "";
+
+  if (EMBEDDED_DATA && (!stored || embTs >= stTs)) {
+    APP_DATA = mergePayload(buildDemoData(), EMBEDDED_DATA);
+    // 若注入的資料是盤前剛抓完的夜盤最新快照，自動切到「全盤 (含夜盤)」讓使用者第一眼就看到當日夜盤最新價
+    if (APP_DATA.tw.priceMode === "NIGHT_SNAPSHOT") {
+      STATE.session = "full";
+    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_DATA)); } catch (e) {}
+  } else if (stored) {
+    APP_DATA = mergePayload(buildDemoData(), stored);
+  }
+
+  document.body.classList.toggle("us-colors", STATE.usColors);
+  document.getElementById("btnColorMode").textContent = STATE.usColors ? "🎨 美股綠漲" : "🎨 台股紅漲";
+}
+
+function savePrefs() {
+  try {
+    localStorage.setItem(PREF_KEY, JSON.stringify({
+      instrument: STATE.instrument, session: STATE.session,
+      weekMode: STATE.weekMode, usColors: STATE.usColors
+    }));
+  } catch (e) {}
+}
+
+function saveData() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_DATA)); } catch (e) {}
+}
+
+function getActiveBundle() {
+  if (STATE.instrument === "TX") {
+    const s = STATE.session === "full" ? APP_DATA.tw.full : APP_DATA.tw.day;
+    ensureWeeklyPresent(s, true);
+    const wkList = STATE.weekMode === "settle" ? s.weeklySettle : s.weekly;
+    return {
+      code: "TX1!",
+      name: STATE.session === "full" ? "台指近月 (全盤)" : "台指近月 (日盤)",
+      spotName: "TAIEX 加權",
+      decimals: 0,
+      history: s.history,
+      weekly: wkList,
+      weeklyNat: s.weekly,
+      weeklySet: s.weeklySettle,
+      monthly: s.monthly,
+      intraday: s.intraday,
+      inst: APP_DATA.tw.institutional,
+      optWall: APP_DATA.tw.optionWall,
+      meta: APP_DATA.tw
+    };
+  } else {
+    const s = APP_DATA.us.nq;
+    ensureWeeklyPresent(s, false);
+    return {
+      code: "NQ1!",
+      name: "小那斯達克 (NQ=F)",
+      spotName: "NDX 那指100",
+      decimals: 2,
+      history: s.history,
+      weekly: s.weekly,
+      weeklyNat: s.weekly,
+      weeklySet: null,
+      monthly: s.monthly,
+      intraday: s.intraday,
+      inst: null,
+      optWall: null,
+      meta: APP_DATA.us
+    };
+  }
+}
+
+// ============================================================================
+// 5. Quantitative Calculations
+// ============================================================================
+function calcRangeStats(history) {
+  const recent20 = history.slice(-20);
+  const ranges = recent20.map(d => Number(d.range || (d.high - d.low)));
+  const avg20 = ranges.reduce((a, b) => a + b, 0) / Math.max(ranges.length, 1);
+  const smallDays = ranges.filter(r => r < avg20);
+  const bigDays = ranges.filter(r => r >= avg20);
+  const smallAvg = smallDays.length ? smallDays.reduce((a, b) => a + b, 0) / smallDays.length : avg20 * 0.78;
+  const bigAvg = bigDays.length ? bigDays.reduce((a, b) => a + b, 0) / bigDays.length : avg20 * 1.28;
+
+  const today = recent20[recent20.length - 1];
+  const prev = recent20.length >= 2 ? recent20[recent20.length - 2] : today;
+  const todayRange = Number(today.range || (today.high - today.low));
+  const pctRank = Math.round((ranges.filter(r => r <= todayRange).length / Math.max(ranges.length, 1)) * 100);
+
+  let regime = "常態波動", regimeTone = "badge-accent";
+  if (todayRange <= smallAvg * 1.03) { regime = "盤整收斂"; regimeTone = "badge-accent"; }
+  else if (todayRange >= bigAvg * 1.05) { regime = "趨勢擴張"; regimeTone = "badge-up"; }
+  else if (todayRange >= avg20) { regime = "偏趨勢波動"; regimeTone = "badge-amber"; }
+
+  return {
+    recent20, today, prev, todayRange, avg20, smallAvg, bigAvg,
+    smallCount: smallDays.length, bigCount: bigDays.length,
+    pctRank, regime, regimeTone,
+    consumeSmall: (todayRange / Math.max(smallAvg, 1)) * 100,
+    consumeBig: (todayRange / Math.max(bigAvg, 1)) * 100
+  };
+}
+
+function calcWeeklyStats(weeklyList) {
+  const rows = weeklyList.slice(-20);
+  const current = rows[rows.length - 1];
+  const completed = (rows.length > 4 && current.days < 3) ? rows.slice(0, -1) : rows;
+  const ranges = completed.map(w => Number(w.range || (w.high - w.low)));
+  const avgW = ranges.reduce((a, b) => a + b, 0) / Math.max(ranges.length, 1);
+  const smallW = ranges.filter(r => r < avgW);
+  const bigW = ranges.filter(r => r >= avgW);
+  const smallAvg = smallW.length ? smallW.reduce((a, b) => a + b, 0) / smallW.length : avgW * 0.78;
+  const bigAvg = bigW.length ? bigW.reduce((a, b) => a + b, 0) / bigW.length : avgW * 1.26;
+
+  const curRange = Number(current.range || (current.high - current.low));
+  const allRanges = rows.map(w => Number(w.range || (w.high - w.low)));
+  const pctRank = Math.round((allRanges.filter(r => r <= curRange).length / Math.max(allRanges.length, 1)) * 100);
+
+  const consumeSmall = (curRange / Math.max(smallAvg, 1)) * 100;
+  const consumeAvg = (curRange / Math.max(avgW, 1)) * 100;
+  const consumeBig = (curRange / Math.max(bigAvg, 1)) * 100;
+
+  let regime = "週內空間充足", regimeTone = "badge-accent";
+  if (consumeBig >= 95) { regime = "大波動週滿足｜防過熱"; regimeTone = "badge-up"; }
+  else if (consumeAvg >= 92) { regime = "常態週滿足｜留意震盪"; regimeTone = "badge-amber"; }
+  else if (consumeSmall >= 92) { regime = "已達小波週均｜檢驗突破"; regimeTone = "badge-amber"; }
+
+  return {
+    rows, current, sampleCount: completed.length,
+    curRange, avgW, smallAvg, bigAvg,
+    smallCount: smallW.length, bigCount: bigW.length,
+    pctRank, consumeSmall, consumeAvg, consumeBig, regime, regimeTone
+  };
+}
+
+function fmt(n, dec = 0, sign = false) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+  const v = Number(n);
+  const s = v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  if (sign && v > 0) return "+" + s;
+  return s;
+}
+
+function clsSign(v) { return v > 0 ? "up" : (v < 0 ? "down" : "flat"); }
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+// ============================================================================
+// 6. Render Functions
+// ============================================================================
+function renderAll() {
+  const isTX = STATE.instrument === "TX";
+  document.getElementById("btnInstTX").classList.toggle("active", isTX);
+  document.getElementById("btnInstNQ").classList.toggle("active", !isTX);
+  document.getElementById("btnSessDay").disabled = !isTX;
+  document.getElementById("btnSessFull").disabled = !isTX;
+  document.getElementById("btnSessDay").classList.toggle("active", isTX && STATE.session === "day");
+  document.getElementById("btnSessFull").classList.toggle("active", !isTX || STATE.session === "full");
+
+  document.getElementById("btnWkNat").classList.toggle("active", !isTX || STATE.weekMode === "natural");
+  document.getElementById("btnWkSet").classList.toggle("active", isTX && STATE.weekMode === "settle");
+  document.getElementById("btnWkSet").disabled = !isTX;
+
+  renderStatusBar();
+  const bundle = getActiveBundle();
+  const rStats = calcRangeStats(bundle.history);
+  const wStats = calcWeeklyStats(bundle.weekly);
+
+  renderKPIs(bundle, rStats, wStats);
+  renderModule1(bundle, rStats);
+  renderModule2Weekly(bundle, wStats);
+  renderModule2BOptionWall(bundle, rStats, wStats);
+  renderModule3Monthly(bundle);
+  renderModule4Basis(bundle, rStats);
+  renderModule5Chip(bundle, rStats);
+  renderModule6Leaders();
+}
+
+function renderStatusBar() {
+  const tw = APP_DATA.tw, us = APP_DATA.us;
+  const pTW = document.getElementById("pillTW");
+  const pChip = document.getElementById("pillChip");
+  const pUS = document.getElementById("pillUS");
+  const pHint = document.getElementById("pillNightHint");
+
+  const twLive = tw.status === "LIVE";
+  const lbl = STATE.session === "full" ? (tw.fullSnapshotLabel || tw.asOf) : (tw.daySnapshotLabel || tw.dayAsOf || tw.asOf);
+  if (!twLive) {
+    pTW.className = "pill demo";
+    pTW.textContent = `🟡 台指價格：DEMO 範例 (${tw.asOf})`;
+  } else if (tw.priceMode === "REALTIME") {
+    pTW.className = "pill realtime";
+    pTW.textContent = `⚡ 台指價格：${lbl}`;
+  } else if (STATE.session === "full" && tw.priceMode === "NIGHT_SNAPSHOT") {
+    pTW.className = "pill night";
+    pTW.textContent = `🌙 台指全盤：${lbl}`;
+  } else {
+    pTW.className = "pill live";
+    pTW.textContent = `🟢 台指價格：${lbl}`;
+  }
+
+  // 籌碼與週選 OI 結算日誠實標註
+  const chipDt = (tw.optionWall && tw.optionWall.asOf) || (tw.institutional && tw.institutional.date) || tw.asOf;
+  pChip.className = "pill " + (twLive ? "live" : "demo");
+  pChip.textContent = `${twLive ? "📊" : "🟡"} 法人／週選OI：${twLive ? "盤後結算" : "DEMO"} (${chipDt})`;
+
+  const usLive = us.status === "LIVE";
+  pUS.className = "pill " + (usLive ? "realtime" : "demo");
+  pUS.textContent = `${usLive ? "⚡" : "🟡"} 小那／美股：${usLive ? (us.snapshotLabel || us.asOf) : "DEMO (" + us.asOf + ")"}`;
+
+  // 若全盤已有比日盤更新的夜盤快照，而使用者目前停在日盤，給予一鍵切換提示
+  const fullLast = tw.full && tw.full.history && tw.full.history[tw.full.history.length - 1];
+  const dayLast = tw.day && tw.day.history && tw.day.history[tw.day.history.length - 1];
+  if (STATE.instrument === "TX" && STATE.session === "day" && fullLast && dayLast && fullLast.date > dayLast.date) {
+    pHint.style.display = "inline-flex";
+    pHint.textContent = `🌙 已有 ${fullLast.date} 最新夜盤 (${fmt(fullLast.close, 0)}) → 點我切至全盤`;
+  } else {
+    pHint.style.display = "none";
+  }
+
+  document.getElementById("pillUpdated").textContent = APP_DATA.generatedAt ? `最後同步：${APP_DATA.generatedAt}` : "";
+}
+
+function renderKPIs(bundle, rStats, wStats) {
+  const { today, prev } = rStats;
+  const dec = bundle.decimals;
+  const chg = today.close - prev.close;
+  const chgPct = prev.close ? (chg / prev.close) * 100 : 0;
+  const intraLast = bundle.intraday[bundle.intraday.length - 1] || { vwap: today.close, netDelta: 0 };
+  const vwapDiff = today.close - intraLast.vwap;
+  const wkTag = (STATE.instrument === "TX" && STATE.weekMode === "settle") ? "週選週" : "自然週";
+  const opt = bundle.optWall;
+  const c1 = opt && opt.topCalls && opt.topCalls[0];
+  const p1 = opt && opt.topPuts && opt.topPuts[0];
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label"><span>${bundle.name}</span><span class="num">${today.date}</span></div>
+      <div class="kpi-val num ${clsSign(chg)}">${fmt(today.close, dec)} <span style="font-size:13px">${fmt(chg, dec, true)} (${fmt(chgPct, 2, true)}%)</span></div>
+      <div class="kpi-sub num"><span>開 ${fmt(today.open, dec)}</span><span>高 ${fmt(today.high, dec)}</span><span>低 ${fmt(today.low, dec)}</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span>已實現日振幅</span><span class="badge ${rStats.regimeTone}">${rStats.regime}</span></div>
+      <div class="kpi-val num">${fmt(rStats.todayRange, dec)} <span style="font-size:12.5px;color:var(--text-dim)">點</span></div>
+      <div class="kpi-sub num"><span>PR ${rStats.pctRank}%</span><span>小波 ${fmt(rStats.smallAvg, 0)}</span><span>大波 ${fmt(rStats.bigAvg, 0)}</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span>本週振幅 (${wkTag})</span><span class="badge ${wStats.regimeTone}">${fmt(wStats.consumeAvg, 0)}% 週均</span></div>
+      <div class="kpi-val num purple">${fmt(wStats.curRange, dec)} <span style="font-size:12.5px;color:var(--text-dim)">點</span></div>
+      <div class="kpi-sub num"><span>小波週 ${fmt(wStats.smallAvg, 0)}</span><span>大波週 ${fmt(wStats.bigAvg, 0)}</span><span>剩 ${wStats.current.daysLeft} 天</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span>${opt ? '週選 OI 莊家區間' : '收盤價差 (NQ−NDX)'}</span><span class="num">${opt ? opt.contract : 'Δ ' + fmt(today.basisDelta, 1, true)}</span></div>
+      ${opt && c1 && p1
+        ? `<div class="kpi-val num" style="font-size:19px"><span class="down">${fmt(p1.strike,0)}</span> <span style="color:var(--text-muted);font-size:14px">~</span> <span class="up">${fmt(c1.strike,0)}</span></div>
+           <div class="kpi-sub num"><span>距壓 ${fmt(c1.strike - today.close, 0, true)}</span><span>距撐 ${fmt(p1.strike - today.close, 0, true)}</span></div>`
+        : `<div class="kpi-val num ${clsSign(today.basisClose)}">${fmt(today.basisClose, 1, true)} <span style="font-size:12.5px;color:var(--text-dim)">點</span></div>
+           <div class="kpi-sub num"><span>現貨 ${fmt(today.spotClose, dec)}</span><span>開盤差 ${fmt(today.basisOpen, 1, true)}</span></div>`
+      }
+    </div>
+    <div class="kpi">
+      <div class="kpi-label"><span>主力成本 / 正逆價差</span><span class="num ${clsSign(today.basisClose)}">差 ${fmt(today.basisClose, 1, true)}</span></div>
+      <div class="kpi-val num ${clsSign(vwapDiff)}">${fmt(vwapDiff, dec, true)} <span style="font-size:12px;color:var(--text-dim)">vs ${fmt(intraLast.vwap, dec)}</span></div>
+      <div class="kpi-sub num">
+        ${bundle.inst
+          ? `<span>外資OI <strong class="${clsSign(bundle.inst.foreignOI)}">${fmt(bundle.inst.foreignOI,0,true)}</strong> (${fmt(bundle.inst.foreignChg,0,true)})</span>`
+          : `<span>淨籌碼 <strong class="${clsSign(intraLast.netDelta)}">${fmt(intraLast.netDelta,0,true)}</strong></span>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+// -------- Module 01: Daily Range & Base-Running --------
+function renderModule1(bundle, rStats) {
+  const dec = bundle.decimals;
+  const b = document.getElementById("m1RegimeBadge");
+  b.className = "badge " + rStats.regimeTone;
+  b.textContent = `${rStats.regime} (PR ${rStats.pctRank})`;
+
+  document.getElementById("m1Stats").innerHTML = `
+    <div class="stat-box"><div class="lbl">小波動日均 (盤整)</div><div class="val num accent">${fmt(rStats.smallAvg, dec)}</div><div class="hint">樣本 ${rStats.smallCount} 日</div></div>
+    <div class="stat-box"><div class="lbl">近 20 日平均振幅</div><div class="val num">${fmt(rStats.avg20, dec)}</div><div class="hint">分群門檻基準</div></div>
+    <div class="stat-box"><div class="lbl">大波動日均 (趨勢)</div><div class="val num amber">${fmt(rStats.bigAvg, dec)}</div><div class="hint">樣本 ${rStats.bigCount} 日</div></div>
+    <div class="stat-box"><div class="lbl">今日日幅消耗率</div><div class="val num ${rStats.consumeBig >= 95 ? 'up' : 'accent'}">${fmt(rStats.consumeSmall, 0)}%</div><div class="hint">占大波均 ${fmt(rStats.consumeBig, 0)}%</div></div>
+  `;
+
+  const anchorEl = document.getElementById("baseAnchorInput");
+  if (STATE.customAnchor === null || anchorEl.dataset.inst !== bundle.code + STATE.session) {
+    anchorEl.value = rStats.today.close;
+    anchorEl.dataset.inst = bundle.code + STATE.session;
+    STATE.customAnchor = null;
+  }
+
+  const W = 620, H = 195, padL = 44, padR = 12, padT = 16, padB = 26;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const rows = rStats.recent20;
+  const maxVal = Math.max(...rows.map(r => r.range), rStats.bigAvg * 1.12, 10);
+  const yOf = v => padT + innerH * (1 - v / maxVal);
+  const barStep = innerW / rows.length, barW = Math.max(8, barStep * 0.62);
+
+  const barsSvg = rows.map((r, i) => {
+    const x = padL + i * barStep + (barStep - barW) / 2, y = yOf(r.range), h = Math.max(2, padT + innerH - y);
+    const isLast = i === rows.length - 1;
+    const fill = isLast ? "#f43f5e" : (r.range >= rStats.avg20 ? "#f59e0b" : "#38bdf8");
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}" fill-opacity="${isLast ? 0.95 : 0.72}">
+        <title>${r.date}｜日振幅 ${fmt(r.range, dec)} 點 (高 ${fmt(r.high,dec)} / 低 ${fmt(r.low,dec)})</title>
+      </rect>
+      ${(i % 4 === 0 || isLast) ? `<text x="${(x + barW/2).toFixed(1)}" y="${H - 8}" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="monospace">${r.date.slice(5)}</text>` : ""}
+    </g>`;
+  }).join("");
+
+  const refLines = [
+    { val: rStats.smallAvg, col: "#38bdf8", lbl: `小波 ${fmt(rStats.smallAvg,0)}` },
+    { val: rStats.avg20,    col: "#cbd5e1", lbl: `20均 ${fmt(rStats.avg20,0)}` },
+    { val: rStats.bigAvg,   col: "#f59e0b", lbl: `大波 ${fmt(rStats.bigAvg,0)}` }
+  ].map(l => {
+    const y = yOf(l.val).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${l.col}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>
+            <text x="${W - padR - 2}" y="${Number(y) - 3}" fill="${l.col}" font-size="9.5" text-anchor="end" font-family="monospace">${l.lbl}</text>`;
+  }).join("");
+
+  const yTicks = [0, 0.5, 1].map(k => {
+    const v = maxVal * k, y = yOf(v).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b"/>
+            <text x="${padL - 6}" y="${Number(y) + 3}" fill="#64748b" font-size="9.5" text-anchor="end" font-family="monospace">${fmt(v,0)}</text>`;
+  }).join("");
+
+  document.getElementById("chartRangeSvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${yTicks}${barsSvg}${refLines}</svg>`;
+  renderBaseTable();
+}
+
+function resetAnchorToClose() {
+  const b = getActiveBundle();
+  document.getElementById("baseAnchorInput").value = b.history[b.history.length - 1].close;
+  STATE.customAnchor = null;
+  renderBaseTable();
+}
+
+function renderBaseTable() {
+  const bundle = getActiveBundle(), rStats = calcRangeStats(bundle.history), dec = bundle.decimals;
+  const anchor = parseFloat(document.getElementById("baseAnchorInput").value) || rStats.today.close;
+  const scen = document.getElementById("baseScenarioSelect").value;
+  const baseRange = scen === "small" ? rStats.smallAvg : (scen === "big" ? rStats.bigAvg : rStats.avg20);
+  document.getElementById("baseScenarioPts").textContent = `基準 ${fmt(baseRange, dec)} 點`;
+
+  const levels = [
+    { name: "一壘停利（保本減碼）", k: 0.60 },
+    { name: "二壘停利（常態滿足）", k: 0.85 },
+    { name: "三壘停利（完整振幅）", k: 1.00 },
+    { name: "全壘打（極端延伸）",   k: 1.25 }
+  ];
+  document.getElementById("baseTableBody").innerHTML = levels.map(lv => {
+    const pts = baseRange * lv.k;
+    return `<tr>
+      <td><strong>${lv.name}</strong></td>
+      <td class="num">${Math.round(lv.k * 100)}%</td>
+      <td class="num accent">±${fmt(pts, dec)}</td>
+      <td class="num up"><strong>${fmt(anchor + pts, dec)}</strong></td>
+      <td class="num down"><strong>${fmt(anchor - pts, dec)}</strong></td>
+    </tr>`;
+  }).join("");
+}
+
+// -------- Module 02: Weekly Range --------
+function setWeekMode(mode) {
+  if (STATE.instrument !== "TX" && mode === "settle") return;
+  STATE.weekMode = mode; savePrefs(); renderAll();
+}
+
+function renderModule2Weekly(bundle, wStats) {
+  const dec = bundle.decimals, cur = wStats.current;
+  const isSettle = STATE.instrument === "TX" && STATE.weekMode === "settle";
+
+  document.getElementById("m2wSub").textContent = isSettle
+    ? "依台指週選擇權結算週期（上週四開盤 → 本週三結算）統計週振幅與莊家剩餘空間"
+    : `以近 ${wStats.sampleCount} 個自然交易週（週一至週五）拆解盤整週／趨勢週均值，檢核本週空間是否耗盡`;
+
+  const rb = document.getElementById("m2wRegimeBadge");
+  rb.className = "badge " + wStats.regimeTone;
+  rb.textContent = `${wStats.regime} (PR ${wStats.pctRank})`;
+
+  document.getElementById("m2wStats").innerHTML = `
+    <div class="stat-box"><div class="lbl">小波動週均 (盤整週)</div><div class="val num accent">${fmt(wStats.smallAvg, dec)}</div><div class="hint">樣本 ${wStats.smallCount} 週</div></div>
+    <div class="stat-box"><div class="lbl">近 ${wStats.sampleCount} 週平均振幅</div><div class="val num">${fmt(wStats.avgW, dec)}</div><div class="hint">週級別分群基準</div></div>
+    <div class="stat-box"><div class="lbl">大波動週均 (趨勢週)</div><div class="val num amber">${fmt(wStats.bigAvg, dec)}</div><div class="hint">樣本 ${wStats.bigCount} 週</div></div>
+    <div class="stat-box"><div class="lbl">本週空間消耗率</div><div class="val num ${wStats.consumeBig >= 95 ? 'up' : 'accent'}">${fmt(wStats.consumeAvg, 0)}%</div><div class="hint">占大波週 ${fmt(wStats.consumeBig, 0)}%</div></div>
+  `;
+
+  document.getElementById("m2wLowLbl").textContent = fmt(cur.low, dec);
+  document.getElementById("m2wHighLbl").textContent = fmt(cur.high, dec);
+  document.getElementById("m2wPosLbl").textContent = `${fmt(cur.posPct, 1)}%`;
+  const pct = Math.max(0, Math.min(100, cur.posPct));
+  document.getElementById("m2wPosFill").style.width = pct + "%";
+  document.getElementById("m2wPosPin").style.left = pct + "%";
+  document.getElementById("m2wWindowLbl").textContent = `${cur.week}（${cur.start} → ${cur.end}，已交易 ${cur.days} 日 / 剩 ${cur.daysLeft} 天）`;
+  document.getElementById("m2wVwapLbl").textContent = `週均價 VWAP ${fmt(cur.vwap, dec)}（乖離 ${fmt(cur.close - cur.vwap, dec, true)}）`;
+
+  const W = 620, H = 178, padL = 46, padR = 12, padT = 16, padB = 26;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const rows = wStats.rows, maxVal = Math.max(...rows.map(r => r.range), wStats.bigAvg * 1.12, 10);
+  const yOf = v => padT + innerH * (1 - v / maxVal);
+  const barStep = innerW / Math.max(rows.length, 1), barW = Math.max(9, barStep * 0.62);
+
+  const barsSvg = rows.map((w, i) => {
+    const x = padL + i * barStep + (barStep - barW) / 2, y = yOf(w.range), h = Math.max(2, padT + innerH - y);
+    const isLast = i === rows.length - 1;
+    const fill = isLast ? "#a78bfa" : (w.range >= wStats.avgW ? "#f59e0b" : "#38bdf8");
+    const stepLbl = rows.length > 14 ? 3 : 2;
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}" fill-opacity="${isLast ? 0.96 : 0.72}" stroke="${isLast ? '#e9d5ff' : 'none'}">
+        <title>${w.week} (${w.start}~${w.end})｜週振幅 ${fmt(w.range, dec)} 點｜高 ${fmt(w.high,dec)} / 低 ${fmt(w.low,dec)} / 收 ${fmt(w.close,dec)}</title>
+      </rect>
+      ${(i % stepLbl === 0 || isLast) ? `<text x="${(x + barW/2).toFixed(1)}" y="${H - 8}" fill="${isLast ? '#c4b5fd' : '#94a3b8'}" font-size="9.5" text-anchor="middle" font-family="monospace">${w.label}</text>` : ""}
+    </g>`;
+  }).join("");
+
+  const refLines = [
+    { val: wStats.smallAvg, col: "#38bdf8", lbl: `小波週 ${fmt(wStats.smallAvg,0)}` },
+    { val: wStats.avgW,     col: "#cbd5e1", lbl: `週均 ${fmt(wStats.avgW,0)}` },
+    { val: wStats.bigAvg,   col: "#f59e0b", lbl: `大波週 ${fmt(wStats.bigAvg,0)}` }
+  ].map(l => {
+    const y = yOf(l.val).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${l.col}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>
+            <text x="${W - padR - 2}" y="${Number(y) - 3}" fill="${l.col}" font-size="9.5" text-anchor="end" font-family="monospace">${l.lbl}</text>`;
+  }).join("");
+
+  const yTicks = [0, 0.5, 1].map(k => {
+    const v = maxVal * k, y = yOf(v).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b"/>
+            <text x="${padL - 6}" y="${Number(y) + 3}" fill="#64748b" font-size="9.5" text-anchor="end" font-family="monospace">${fmt(v,0)}</text>`;
+  }).join("");
+
+  document.getElementById("chartWeeklySvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${yTicks}${barsSvg}${refLines}</svg>`;
+
+  const scenarios = [
+    { name: "盤整週（小波動週均）", rng: wStats.smallAvg },
+    { name: "常態週（歷史週均值）", rng: wStats.avgW },
+    { name: "趨勢週（大波動週均）", rng: wStats.bigAvg }
+  ];
+  document.getElementById("weekTargetBody").innerHTML = scenarios.map(sc => {
+    const upLim = cur.low + sc.rng, dnLim = cur.high - sc.rng;
+    const remUp = upLim - cur.close, remDn = cur.close - dnLim;
+    return `<tr>
+      <td><strong>${sc.name}</strong></td>
+      <td class="num accent">${fmt(sc.rng, dec)}</td>
+      <td class="num up"><strong>${fmt(upLim, dec)}</strong></td>
+      <td class="num ${remUp <= 0 ? 'amber' : 'up'}">${remUp <= 0 ? '已達標 (' + fmt(remUp, dec) + ')' : '+' + fmt(remUp, dec)}</td>
+      <td class="num down"><strong>${fmt(dnLim, dec)}</strong></td>
+      <td class="num ${remDn <= 0 ? 'amber' : 'down'}">${remDn <= 0 ? '已達標 (' + fmt(-remDn, dec) + ')' : '−' + fmt(remDn, dec)}</td>
+    </tr>`;
+  }).join("");
+}
+
+// -------- Module 02B: Weekly Option OI Wall (NEW!) --------
+function renderModule2BOptionWall(bundle, rStats, wStats) {
+  const card = document.getElementById("optWallCard");
+  if (STATE.instrument !== "TX" || !bundle.optWall) {
+    card.style.display = "none";
+    return;
+  }
+  card.style.display = "flex";
+
+  const opt = bundle.optWall;
+  const price = rStats.today.close;
+  const c1 = (opt.topCalls && opt.topCalls[0]) || { strike: 0, oi: 0, chg: 0 };
+  const p1 = (opt.topPuts && opt.topPuts[0]) || { strike: 0, oi: 0, chg: 0 };
+  const distToCall = c1.strike - price;
+  const distToPut = price - p1.strike;
+
+  document.getElementById("optContractBadge").textContent = `${opt.contract} ｜ 結算日資料 ${opt.asOf}`;
+  document.getElementById("optSub").textContent = `資料來源：${opt.source} ｜ 合約 Call/Put 總 OI：${fmt(opt.totalCallOI,0)} / ${fmt(opt.totalPutOI,0)} 口（合約 P/C Ratio ${opt.pcRatioContract ? fmt(opt.pcRatioContract,1) + '%' : '—'}）`;
+
+  // Synergy Diagnosis: Weekly Range Consumption x Option OI Wall
+  let synTag = "莊家區間控盤", synCls = "badge-accent";
+  let synText = `目前台指（${fmt(price,0)}）位於週選最大支撐（${fmt(p1.strike,0)}）與最大壓力（${fmt(c1.strike,0)}）之間，莊家防守寬度 ${fmt(c1.strike - p1.strike, 0)} 點。`;
+
+  if (price >= c1.strike && wStats.consumeAvg < 80) {
+    synTag = "突破最大壓｜防 Gamma 軋空"; synCls = "badge-up";
+    synText = `現價（${fmt(price,0)}）已站上最大 Call 未平倉牆（${fmt(c1.strike,0)}）且本週振幅僅消耗 ${fmt(wStats.consumeAvg,0)}%，賣方避險買盤恐將防線轉化為助漲燃料，切忌逆勢摸頭。`;
+  } else if (price <= p1.strike && wStats.consumeAvg < 80) {
+    synTag = "跌破最大撐｜防加速殺多"; synCls = "badge-down";
+    synText = `現價（${fmt(price,0)}）已跌破最大 Put 未平倉牆（${fmt(p1.strike,0)}）且本週振幅尚未滿足（${fmt(wStats.consumeAvg,0)}%），慎防賣方停損避險引發大波動週單邊下殺。`;
+  } else if (wStats.consumeAvg >= 85 && (Math.abs(distToCall) <= 150 || Math.abs(distToPut) <= 150)) {
+    synTag = "雙重鐵板｜最佳分批停利區"; synCls = "badge-amber";
+    const nearSide = Math.abs(distToCall) <= Math.abs(distToPut) ? `上方 Call 牆 ${fmt(c1.strike,0)}` : `下方 Put 牆 ${fmt(p1.strike,0)}`;
+    synText = `本週振幅已消耗 ${fmt(wStats.consumeAvg,0)}%（接近滿足），同時價格逼近 ${nearSide}（距 ${fmt(Math.min(Math.abs(distToCall), Math.abs(distToPut)),0)} 點），屬「空間耗盡＋莊家死守」高機率震盪反轉區。`;
+  } else if (c1.chg < -1000 || p1.chg < -1000) {
+    synTag = "莊家減碼退守｜留意趨勢延伸"; synCls = "badge-purple";
+    synText = `偵測到主力大量區出現明顯減碼（Call ${fmt(c1.chg,0,true)} / Put ${fmt(p1.chg,0,true)} 口），賣方防守意願鬆動，留意隔日向價外擴展。`;
+  }
+
+  const sb = document.getElementById("optSynergyBadge");
+  sb.className = "badge " + synCls;
+  sb.textContent = synTag;
+
+  const wkUpLim = wStats.current.low + wStats.avgW;
+  const wkDnLim = wStats.current.high - wStats.avgW;
+  document.getElementById("optSynergyBox").innerHTML = `
+    <div><strong style="color:var(--text)">實戰疊加判讀：</strong>${synText}</div>
+    <div class="num" style="font-size:11.5px;color:var(--accent)">對照常態週極限：上壓 ${fmt(wkUpLim,0)} ／ 下撐 ${fmt(wkDnLim,0)}</div>
+  `;
+
+  // Top 4 Mini Cards
+  const maxCAdd = opt.maxCallAdd || c1;
+  const maxPAdd = opt.maxPutAdd || p1;
+  document.getElementById("optTopCards").innerHTML = `
+    <div class="stat-box">
+      <div class="lbl">最大 Call 壓力牆 (#1)</div>
+      <div class="val num up">${fmt(c1.strike, 0)} <span style="font-size:12px">(${fmt(distToCall,0,true)}點)</span></div>
+      <div class="hint num">${fmt(c1.oi,0)} 口 ${opt.hasDelta ? '｜日變 ' + fmt(c1.chg,0,true) : ''}</div>
+    </div>
+    <div class="stat-box">
+      <div class="lbl">最大 Put 支撐牆 (#1)</div>
+      <div class="val num down">${fmt(p1.strike, 0)} <span style="font-size:12px">(${fmt(-distToPut,0,true)}點)</span></div>
+      <div class="hint num">${fmt(p1.oi,0)} 口 ${opt.hasDelta ? '｜日變 ' + fmt(p1.chg,0,true) : ''}</div>
+    </div>
+    <div class="stat-box">
+      <div class="lbl">單日新增最多 Call（新壓）</div>
+      <div class="val num amber">${maxCAdd ? fmt(maxCAdd.strike,0) : '—'}</div>
+      <div class="hint num">${opt.hasDelta && maxCAdd ? '單日 ' + fmt(maxCAdd.chg,0,true) + ' 口' : '期交所單日快照無 ΔOI'}</div>
+    </div>
+    <div class="stat-box">
+      <div class="lbl">單日新增最多 Put（新撐）</div>
+      <div class="val num accent">${maxPAdd ? fmt(maxPAdd.strike,0) : '—'}</div>
+      <div class="hint num">${opt.hasDelta && maxPAdd ? '單日 ' + fmt(maxPAdd.chg,0,true) + ' 口' : '期交所單日快照無 ΔOI'}</div>
+    </div>
+  `;
+
+  // Top 3 Table
+  const rowsHtml = [0, 1, 2].map(i => {
+    const c = (opt.topCalls || [])[i];
+    const p = (opt.topPuts || [])[i];
+    return `<tr>
+      <td><strong>第 ${i + 1} 大量區</strong></td>
+      <td class="num up"><strong>${c ? fmt(c.strike,0) : '—'}</strong> <span style="font-size:11px;color:var(--text-muted)">(${c ? fmt(c.strike - price,0,true) : ''})</span></td>
+      <td class="num">${c ? fmt(c.oi,0) : '—'} ${c && opt.hasDelta ? `<span class="${clsSign(c.chg)}" style="font-size:11px">(${fmt(c.chg,0,true)})</span>` : ''}</td>
+      <td class="num down"><strong>${p ? fmt(p.strike,0) : '—'}</strong> <span style="font-size:11px;color:var(--text-muted)">(${p ? fmt(p.strike - price,0,true) : ''})</span></td>
+      <td class="num">${p ? fmt(p.oi,0) : '—'} ${p && opt.hasDelta ? `<span class="${clsSign(p.chg)}" style="font-size:11px">(${fmt(p.chg,0,true)})</span>` : ''}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("optTopTableBody").innerHTML = rowsHtml;
+
+  // Pure SVG Horizontal Butterfly Chart (Descending Strikes: Higher Strikes on Top!)
+  const prof = [...(opt.profile || [])].sort((a, b) => b.strike - a.strike);
+  if (!prof.length) {
+    document.getElementById("chartOptWallSvg").innerHTML = `<div style="padding:36px;text-align:center;color:var(--text-muted)">暫無選擇權各履約價分布資料</div>`;
+    return;
+  }
+  const W = 640, rowH = 21, padT = 14, padB = 10;
+  const H = padT + padB + prof.length * rowH;
+  const centerX = W / 2, strikeW = 68, maxBarW = (W - strikeW) / 2 - 58;
+  const maxOI = Math.max(...prof.flatMap(r => [r.callOI, r.putOI]), 100);
+
+  // Locate current price Y position
+  let spotLineY = null;
+  for (let i = 0; i < prof.length - 1; i++) {
+    if (price <= prof[i].strike && price >= prof[i + 1].strike) {
+      const ratio = (prof[i].strike - price) / Math.max(prof[i].strike - prof[i + 1].strike, 1);
+      spotLineY = padT + (i + ratio + 0.5) * rowH;
+      break;
+    }
+  }
+  if (spotLineY === null) {
+    spotLineY = price > prof[0].strike ? padT + 4 : H - padB - 4;
+  }
+
+  const rowsSvg = prof.map((r, i) => {
+    const y = padT + i * rowH;
+    const pW = (r.putOI / maxOI) * maxBarW;
+    const cW = (r.callOI / maxOI) * maxBarW;
+    const pX = centerX - strikeW / 2 - pW;
+    const cX = centerX + strikeW / 2;
+    const isMaxC = r.strike === c1.strike;
+    const isMaxP = r.strike === p1.strike;
+    return `<g>
+      <rect x="${pX.toFixed(1)}" y="${y + 3}" width="${Math.max(1, pW).toFixed(1)}" height="14" rx="2.5"
+        fill="var(--down)" fill-opacity="${isMaxP ? 0.96 : 0.62}" stroke="${isMaxP ? '#fff' : 'none'}" stroke-width="1">
+        <title>Put ${r.strike}｜未平倉 ${fmt(r.putOI,0)} 口 ${opt.hasDelta ? '(日變 ' + fmt(r.putChg,0,true) + ')' : ''}</title>
+      </rect>
+      <text x="${(pX - 5).toFixed(1)}" y="${y + 13.5}" fill="${isMaxP ? '#fff' : '#94a3b8'}" font-size="9.5" font-weight="${isMaxP ? '700' : '400'}" text-anchor="end" font-family="monospace">${r.putOI > 0 ? fmt(r.putOI,0) : ''}</text>
+
+      <text x="${centerX}" y="${y + 13.5}" fill="${(isMaxC || isMaxP) ? '#f8fafc' : '#cbd5e1'}" font-size="10.5" font-weight="${(isMaxC || isMaxP) ? '700' : '600'}" text-anchor="middle" font-family="monospace">${r.strike}</text>
+
+      <rect x="${cX.toFixed(1)}" y="${y + 3}" width="${Math.max(1, cW).toFixed(1)}" height="14" rx="2.5"
+        fill="var(--up)" fill-opacity="${isMaxC ? 0.96 : 0.62}" stroke="${isMaxC ? '#fff' : 'none'}" stroke-width="1">
+        <title>Call ${r.strike}｜未平倉 ${fmt(r.callOI,0)} 口 ${opt.hasDelta ? '(日變 ' + fmt(r.callChg,0,true) + ')' : ''}</title>
+      </rect>
+      <text x="${(cX + cW + 5).toFixed(1)}" y="${y + 13.5}" fill="${isMaxC ? '#fff' : '#94a3b8'}" font-size="9.5" font-weight="${isMaxC ? '700' : '400'}" text-anchor="start" font-family="monospace">${r.callOI > 0 ? fmt(r.callOI,0) : ''}</text>
+    </g>`;
+  }).join("");
+
+  document.getElementById("chartOptWallSvg").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <line x1="${(centerX - strikeW/2).toFixed(1)}" y1="${padT}" x2="${(centerX - strikeW/2).toFixed(1)}" y2="${H - padB}" stroke="#23304a"/>
+      <line x1="${(centerX + strikeW/2).toFixed(1)}" y1="${padT}" x2="${(centerX + strikeW/2).toFixed(1)}" y2="${H - padB}" stroke="#23304a"/>
+      ${rowsSvg}
+      <line x1="12" y1="${spotLineY.toFixed(1)}" x2="${W - 12}" y2="${spotLineY.toFixed(1)}" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="5 3"/>
+      <rect x="${W - 96}" y="${Math.max(2, spotLineY - 14).toFixed(1)}" width="86" height="15" rx="4" fill="#0284c7"/>
+      <text x="${W - 53}" y="${Math.max(12, spotLineY - 3.5).toFixed(1)}" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle" font-family="monospace">現 ${fmt(price,0)}</text>
+    </svg>`;
+}
+
+// -------- Module 03: Settlement-Cycle Monthly K --------
+function renderModule3Monthly(bundle) {
+  const dec = bundle.decimals, monthly = bundle.monthly || [], cur = monthly[monthly.length - 1];
+  if (!cur) return;
+
+  document.getElementById("m3mSub").textContent = STATE.instrument === "TX"
+    ? "依每月第三個星期三結算日切分（前結算夜盤開 → 當月結算日盤收），消除換倉跳空"
+    : "依季月第三個星期五結算週期重構（IMM 3/6/9/12 月合約），追蹤季度莊家成本邊界";
+  document.getElementById("m3mContractBadge").textContent = `${cur.contract} ｜ 距結算 ${cur.daysLeft} 天`;
+
+  const vwapDiff = cur.close - cur.vwap;
+  document.getElementById("m3mStats").innerHTML = `
+    <div class="stat-box"><div class="lbl">合約開盤 / 累積均價</div><div class="val num">${fmt(cur.open, dec)}</div><div class="hint num amber">VWAP ${fmt(cur.vwap, dec)}</div></div>
+    <div class="stat-box"><div class="lbl">合約月振幅</div><div class="val num accent">${fmt(cur.range, dec)}</div><div class="hint">已交易 ${cur.days} 日</div></div>
+    <div class="stat-box"><div class="lbl">現價 vs 合約均價</div><div class="val num ${clsSign(vwapDiff)}">${fmt(vwapDiff, dec, true)}</div><div class="hint">${vwapDiff >= 0 ? "多方莊家占優" : "空方莊家占優"}</div></div>
+  `;
+
+  document.getElementById("m3mLowLbl").textContent = fmt(cur.low, dec);
+  document.getElementById("m3mHighLbl").textContent = fmt(cur.high, dec);
+  document.getElementById("m3mPosLbl").textContent = `${fmt(cur.posPct, 1)}%`;
+  const pct = Math.max(0, Math.min(100, cur.posPct));
+  document.getElementById("m3mPosFill").style.width = pct + "%";
+  document.getElementById("m3mPosPin").style.left = pct + "%";
+  document.getElementById("m3mWindowLbl").textContent = `合約週期：${cur.start} → ${cur.end}`;
+  document.getElementById("m3mVwapDiffLbl").textContent = `距上緣 ${fmt(cur.high - cur.close, dec)} 點 / 距下緣 ${fmt(cur.close - cur.low, dec)} 點`;
+
+  const W = 560, H = 220, padL = 58, padR = 24, padT = 16, padB = 34;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const minP = Math.min(...monthly.map(m => m.low)) * 0.996, maxP = Math.max(...monthly.map(m => m.high)) * 1.004;
+  const span = Math.max(maxP - minP, 1), yOf = p => padT + innerH * (1 - (p - minP) / span);
+  const step = innerW / Math.max(monthly.length, 1);
+
+  const gridLines = [0, 0.33, 0.67, 1].map(k => {
+    const p = minP + span * k, y = yOf(p).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#1e293b"/>
+            <text x="${padL - 8}" y="${Number(y) + 3}" fill="#64748b" font-size="10" text-anchor="end" font-family="monospace">${fmt(p, dec)}</text>`;
+  }).join("");
+  const curLine = `<line x1="${padL}" y1="${yOf(cur.close).toFixed(1)}" x2="${W - padR}" y2="${yOf(cur.close).toFixed(1)}" stroke="#38bdf8" stroke-dasharray="4 3" opacity="0.8"/>`;
+
+  const candles = monthly.map((m, i) => {
+    const cx = padL + i * step + step / 2, col = m.close >= m.open ? "var(--up)" : "var(--down)";
+    const yH = yOf(m.high), yL = yOf(m.low), yTop = yOf(Math.max(m.open, m.close)), yBot = yOf(Math.min(m.open, m.close));
+    const bodyH = Math.max(4, yBot - yTop), bodyW = Math.min(46, step * 0.44), yVwap = yOf(m.vwap), isCur = i === monthly.length - 1;
+    return `<g>
+      ${isCur ? `<rect x="${(cx - bodyW*0.8).toFixed(1)}" y="${padT}" width="${(bodyW*1.6).toFixed(1)}" height="${innerH}" rx="6" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.22)" stroke-dasharray="3 3"/>` : ""}
+      <line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="2"/>
+      <rect x="${(cx - bodyW/2).toFixed(1)}" y="${yTop.toFixed(1)}" width="${bodyW.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="3" fill="${col}" fill-opacity="0.88">
+        <title>${m.contract}｜開 ${fmt(m.open,dec)} 高 ${fmt(m.high,dec)} 低 ${fmt(m.low,dec)} 收 ${fmt(m.close,dec)}｜月振幅 ${fmt(m.range,dec)}｜均價 ${fmt(m.vwap,dec)}</title>
+      </rect>
+      <line x1="${(cx - bodyW/2 - 5).toFixed(1)}" y1="${yVwap.toFixed(1)}" x2="${(cx + bodyW/2 + 5).toFixed(1)}" y2="${yVwap.toFixed(1)}" stroke="#f59e0b" stroke-width="2.2"/>
+      <text x="${cx.toFixed(1)}" y="${H - 14}" fill="${isCur ? '#38bdf8' : '#94a3b8'}" font-size="11" font-weight="${isCur ? '700' : '500'}" text-anchor="middle" font-family="monospace">${m.contract}</text>
+      <text x="${cx.toFixed(1)}" y="${H - 2}" fill="#64748b" font-size="9.5" text-anchor="middle" font-family="monospace">幅 ${fmt(m.range,0)}</text>
+    </g>`;
+  }).join("");
+
+  document.getElementById("chartMonthlySvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${gridLines}${curLine}${candles}</svg>`;
+}
+
+// -------- Module 04: Basis & ΔBasis --------
+function renderModule4Basis(bundle, rStats) {
+  const rows = rStats.recent20, today = rStats.today;
+  const avgBasis = rows.reduce((a, b) => a + (b.basisClose || 0), 0) / Math.max(rows.length, 1);
+
+  document.getElementById("m4Title").textContent = STATE.instrument === "TX"
+    ? "台指期正逆價差動態（Basis ＆ ΔBasis）" : "小那期現貨基差動態（NQ1! − NDX）";
+  document.getElementById("m4Sub").textContent = STATE.instrument === "TX"
+    ? "追蹤 TX − TAIEX 盤中相對變化，捕捉期貨領先現貨卡位或逢高避險"
+    : "追蹤 NQ 期貨相對那斯達克 100 現貨之溢價收斂與擴大";
+
+  let verdict = "價差中性整理", vCls = "badge-accent";
+  if (today.basisClose >= 0 && today.basisDelta > 5) { verdict = "正價差擴大｜多方主動卡位"; vCls = "badge-up"; }
+  else if (today.basisClose < 0 && today.basisDelta > 5) { verdict = "逆價差收斂｜期貨領先偏多"; vCls = "badge-up"; }
+  else if (today.basisClose >= 0 && today.basisDelta < -5) { verdict = "正價差收斂｜逢高避險警訊"; vCls = "badge-amber"; }
+  else if (today.basisClose < 0 && today.basisDelta < -5) { verdict = "逆價差擴大｜空方壓盤避險"; vCls = "badge-down"; }
+  const sb = document.getElementById("m4SignalBadge");
+  sb.className = "badge " + vCls;
+  sb.textContent = verdict;
+
+  document.getElementById("m4Stats").innerHTML = `
+    <div class="stat-box"><div class="lbl">最新價差</div><div class="val num ${clsSign(today.basisClose)}">${fmt(today.basisClose, 1, true)}</div><div class="hint">${today.basisClose >= 0 ? "正價差" : "逆價差"}</div></div>
+    <div class="stat-box"><div class="lbl">開盤價差</div><div class="val num">${fmt(today.basisOpen, 1, true)}</div><div class="hint">09:00 基準</div></div>
+    <div class="stat-box"><div class="lbl">盤中變動 ΔBasis</div><div class="val num ${clsSign(today.basisDelta)}">${fmt(today.basisDelta, 1, true)}</div><div class="hint">最新 − 開盤</div></div>
+    <div class="stat-box"><div class="lbl">20日均價差</div><div class="val num">${fmt(avgBasis, 1, true)}</div><div class="hint num">乖離 ${fmt(today.basisClose - avgBasis, 1, true)}</div></div>
+  `;
+
+  const W = 580, H = 225, padL = 44, padR = 14, padT = 16, padB = 26;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const vals = rows.map(r => r.basisClose || 0);
+  const maxAbs = Math.max(...vals.map(Math.abs), Math.abs(avgBasis), 15) * 1.15;
+  const minV = Math.min(0, ...vals) < 0 ? -maxAbs : 0;
+  const maxV = Math.max(0, ...vals) > 0 ? maxAbs : Math.max(10, maxAbs * 0.2);
+  const span = Math.max(maxV - minV, 1), yOf = v => padT + innerH * (1 - (v - minV) / span);
+  const y0 = yOf(0), step = innerW / rows.length, bw = Math.max(8, step * 0.6);
+
+  const bars = rows.map((r, i) => {
+    const v = r.basisClose || 0, x = padL + i * step + (step - bw) / 2;
+    const yv = yOf(v), y = Math.min(yv, y0), h = Math.max(2, Math.abs(yv - y0));
+    const isLast = i === rows.length - 1, col = v >= 0 ? "var(--up)" : "var(--down)";
+    return `<g>
+      <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="${col}" fill-opacity="${isLast ? 0.96 : 0.68}" stroke="${isLast ? '#fff' : 'none'}">
+        <title>${r.date}｜價差 ${fmt(v,1,true)} (Δ ${fmt(r.basisDelta,1,true)})</title>
+      </rect>
+      ${(i % 4 === 0 || isLast) ? `<text x="${(x + bw/2).toFixed(1)}" y="${H - 8}" fill="#94a3b8" font-size="10" text-anchor="middle" font-family="monospace">${r.date.slice(5)}</text>` : ""}
+    </g>`;
+  }).join("");
+
+  document.getElementById("chartBasisSvg").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <line x1="${padL}" y1="${yOf(maxV).toFixed(1)}" x2="${W - padR}" y2="${yOf(maxV).toFixed(1)}" stroke="#1e293b"/>
+      <line x1="${padL}" y1="${yOf(minV).toFixed(1)}" x2="${W - padR}" y2="${yOf(minV).toFixed(1)}" stroke="#1e293b"/>
+      <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#475569" stroke-width="1.3"/>
+      <line x1="${padL}" y1="${yOf(avgBasis).toFixed(1)}" x2="${W - padR}" y2="${yOf(avgBasis).toFixed(1)}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${padL - 6}" y="${yOf(maxV) + 4}" fill="#64748b" font-size="10" text-anchor="end" font-family="monospace">${fmt(maxV,0,true)}</text>
+      <text x="${padL - 6}" y="${y0 + 3}" fill="#94a3b8" font-size="10" text-anchor="end" font-family="monospace">0</text>
+      ${minV < 0 ? `<text x="${padL - 6}" y="${yOf(minV) + 3}" fill="#64748b" font-size="10" text-anchor="end" font-family="monospace">${fmt(minV,0,true)}</text>` : ""}
+      ${bars}
+    </svg>`;
+}
+
+// -------- Module 05: VWAP, Net Delta & Institutional OI --------
+function renderModule5Chip(bundle, rStats) {
+  const pts = bundle.intraday || [];
+  const last = pts[pts.length - 1] || { price: rStats.today.close, vwap: rStats.today.close, netDelta: 0 };
+  const vwapDiff = last.price - last.vwap;
+  const priceUp = rStats.today.close >= rStats.today.open, deltaUp = last.netDelta >= 0;
+
+  let divText = "多空均衡整理", divCls = "badge-accent";
+  let diagNote = "目前價格與累積籌碼維持區間平衡，優先觀察關鍵時段能否站穩或跌破主力成本線（VWAP）。";
+  if (priceUp && deltaUp && vwapDiff >= 0) {
+    divText = "價漲籌碼齊揚｜多方控盤"; divCls = "badge-up";
+    diagNote = `價格站穩主力成本線（${fmt(last.vwap, bundle.decimals)}）之上 ${fmt(vwapDiff, bundle.decimals, true)} 點，且累積籌碼淨額為正（${fmt(last.netDelta,0,true)}），屬健康多方控盤；回測 VWAP 不破偏多看待。`;
+  } else if (!priceUp && !deltaUp && vwapDiff < 0) {
+    divText = "價跌籌碼同弱｜空方控盤"; divCls = "badge-down";
+    diagNote = `價格受壓於主力成本線（${fmt(last.vwap, bundle.decimals)}）下方 ${fmt(vwapDiff, bundle.decimals)} 點，反彈未站回成本線前慎防空方延續。`;
+  } else if (priceUp && !deltaUp) {
+    divText = "價漲籌碼背離｜防假突破"; divCls = "badge-amber";
+    diagNote = "價格上漲但累積籌碼未能同步轉正，追價力道偏虛或逢高調節漸增，留意假突破反轉訊號。";
+  } else if (!priceUp && deltaUp) {
+    divText = "價跌低接承接｜留意反彈"; divCls = "badge-amber";
+    diagNote = "價格拉回但低檔累積籌碼呈現正流入，顯示下檔具承接意願，觀察是否出現破底翻。";
+  }
+
+  const db = document.getElementById("m5DivergeBadge");
+  db.className = "badge " + divCls; db.textContent = divText;
+  document.getElementById("m5DiagBox").innerHTML = `<strong style="color:var(--text)">籌碼與主力成本線判讀：</strong>${diagNote}`;
+
+  if (bundle.inst) {
+    const ins = bundle.inst;
+    document.getElementById("m5InstStats").innerHTML = `
+      <div class="stat-box"><div class="lbl">外資台指淨未平倉 (${ins.date.slice(5)})</div><div class="val num ${clsSign(ins.foreignOI)}">${fmt(ins.foreignOI, 0, true)}</div><div class="hint num ${clsSign(ins.foreignChg)}">日增減 ${fmt(ins.foreignChg, 0, true)} 口</div></div>
+      <div class="stat-box"><div class="lbl">投信 / 自營淨未平倉</div><div class="val num">${fmt(ins.trustOI, 0, true)}</div><div class="hint num">自營 ${fmt(ins.dealerOI, 0, true)} 口</div></div>
+      <div class="stat-box"><div class="lbl">選擇權 P/C Ratio</div><div class="val num ${(ins.pcRatio || 100) >= 100 ? 'up' : 'down'}">${ins.pcRatio ? fmt(ins.pcRatio, 1) + "%" : "—"}</div><div class="hint">${(ins.pcRatio || 100) >= 100 ? "賣權OI占優(偏多)" : "買權OI占優(偏空)"}</div></div>
+      <div class="stat-box"><div class="lbl">累積籌碼淨額 / VWAP</div><div class="val num ${clsSign(last.netDelta)}">${fmt(last.netDelta, 0, true)}</div><div class="hint num">主力成本 ${fmt(last.vwap, 0)}</div></div>
+    `;
+  } else {
+    const t = rStats.today, clv = t.range > 0 ? (((t.close - t.low) - (t.high - t.close)) / t.range * 100) : 0;
+    document.getElementById("m5InstStats").innerHTML = `
+      <div class="stat-box"><div class="lbl">NQ 主力成本線 (VWAP)</div><div class="val num amber">${fmt(last.vwap, 2)}</div><div class="hint num ${clsSign(vwapDiff)}">乖離 ${fmt(vwapDiff, 2, true)}</div></div>
+      <div class="stat-box"><div class="lbl">CLV 位置強度</div><div class="val num ${clsSign(clv)}">${fmt(clv, 1, true)}%</div><div class="hint">${clv > 35 ? "位於高檔強勢區" : clv < -35 ? "位於低檔弱勢區" : "位於區間中軸"}</div></div>
+      <div class="stat-box"><div class="lbl">當日成交量</div><div class="val num">${fmt(t.volume, 0)}</div><div class="hint">NQ=F 日量</div></div>
+      <div class="stat-box"><div class="lbl">累積籌碼淨額 (估算)</div><div class="val num ${clsSign(last.netDelta)}">${fmt(last.netDelta, 0, true)}</div><div class="hint">CLV 量能拆解</div></div>
+    `;
+  }
+
+  const W = 680, H = 215, padL = 54, padR = 14, padT = 12;
+  const topH = 112, gapH = 14, botTop = padT + topH + gapH, botH = 54;
+  const innerW = W - padL - padR, n = Math.max(pts.length, 2), xOf = i => padL + (i / (n - 1)) * innerW;
+  const pVals = pts.flatMap(p => [p.price, p.vwap]), pMin = Math.min(...pVals), pMax = Math.max(...pVals), pSpan = Math.max(pMax - pMin, 1);
+  const yP = v => padT + topH * (1 - (v - pMin) / pSpan);
+
+  const pricePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yP(p.price).toFixed(1)}`).join(" ");
+  const vwapPath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yP(p.vwap).toFixed(1)}`).join(" ");
+  const dVals = pts.map(p => p.netDelta || 0), dMaxAbs = Math.max(...dVals.map(Math.abs), 100);
+  const yD0 = botTop + botH / 2, yD = v => yD0 - (v / dMaxAbs) * (botH / 2 - 2), bw = Math.max(7, (innerW / n) * 0.52);
+
+  const deltaBars = pts.map((p, i) => {
+    const cx = xOf(i), yv = yD(p.netDelta || 0), y = Math.min(yv, yD0), h = Math.max(1.5, Math.abs(yv - yD0));
+    const col = (p.netDelta || 0) >= 0 ? "var(--up)" : "var(--down)";
+    return `<g>
+      <rect x="${(cx - bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col}" fill-opacity="0.78">
+        <title>${p.t}｜價 ${fmt(p.price, bundle.decimals)} / VWAP ${fmt(p.vwap, bundle.decimals)} / 累積籌碼 ${fmt(p.netDelta,0,true)}</title>
+      </rect>
+      ${(i % 2 === 0 || i === pts.length - 1) ? `<text x="${cx.toFixed(1)}" y="${H - 5}" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="monospace">${p.t}</text>` : ""}
+    </g>`;
+  }).join("");
+
+  document.getElementById("chartVwapSvg").innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#1e293b"/>
+      <line x1="${padL}" y1="${padT + topH}" x2="${W - padR}" y2="${padT + topH}" stroke="#1e293b"/>
+      <text x="${padL - 6}" y="${padT + 8}" fill="#64748b" font-size="9.5" text-anchor="end" font-family="monospace">${fmt(pMax, bundle.decimals)}</text>
+      <text x="${padL - 6}" y="${padT + topH}" fill="#64748b" font-size="9.5" text-anchor="end" font-family="monospace">${fmt(pMin, bundle.decimals)}</text>
+      <path d="${vwapPath}" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3"/>
+      <path d="${pricePath}" fill="none" stroke="#38bdf8" stroke-width="2.3"/>
+      <line x1="${padL}" y1="${yD0.toFixed(1)}" x2="${W - padR}" y2="${yD0.toFixed(1)}" stroke="#334155"/>
+      <text x="${padL - 6}" y="${yD0 + 3}" fill="#64748b" font-size="9.5" text-anchor="end" font-family="monospace">Δ0</text>
+      ${deltaBars}
+    </svg>`;
+}
+
+// -------- Module 06: US Mega-Cap Leaders --------
+function sortLeaders(key) {
+  if (STATE.sortKey === key) STATE.sortDir = STATE.sortDir === "desc" ? "asc" : "desc";
+  else { STATE.sortKey = key; STATE.sortDir = (key === "symbol" || key === "sector") ? "asc" : "desc"; }
+  renderModule6Leaders();
+}
+
+function heatStyle(val) {
+  const pct = Math.round((0.08 + (Math.min(Math.abs(val), 5) / 5) * 0.24) * 100);
+  if (val > 0) return `background:color-mix(in srgb, var(--up) ${pct}%, transparent);color:var(--up);`;
+  if (val < 0) return `background:color-mix(in srgb, var(--down) ${pct}%, transparent);color:var(--down);`;
+  return `color:var(--text-dim);`;
+}
+
+function renderModule6Leaders() {
+  const list = [...(APP_DATA.us.leaders || [])];
+  const upCnt = list.filter(x => x.chg1d > 0).length, total = list.length || 1;
+  const avg1d = list.reduce((a, b) => a + b.chg1d, 0) / total;
+  const semi = list.filter(x => ["NVDA", "TSM", "AVGO", "AMD"].includes(x.symbol));
+  const semiAvg = semi.length ? semi.reduce((a, b) => a + b.chg1d, 0) / semi.length : 0;
+
+  let bText = "權值分歧震盪", bCls = "badge-amber";
+  if (upCnt >= 8 && avg1d > 0.6) { bText = `全面共振偏多 (${upCnt}/${total} 紅)`; bCls = "badge-up"; }
+  else if (upCnt <= 2 && avg1d < -0.6) { bText = `全面共振回檔 (${upCnt}/${total} 紅)`; bCls = "badge-down"; }
+  else if (semiAvg > 1.2 && upCnt >= 5) { bText = `半導體領軍上攻 (${upCnt}/${total} 紅)`; bCls = "badge-up"; }
+  else if (semiAvg < -1.2) { bText = `半導體領跌警戒 (${upCnt}/${total} 紅)`; bCls = "badge-down"; }
+
+  const mb = document.getElementById("m6BreadthBadge");
+  mb.className = "badge " + bCls; mb.textContent = bText;
+
+  document.getElementById("m6Stats").innerHTML = `
+    <div class="stat-box"><div class="lbl">上漲家數廣度</div><div class="val num ${upCnt >= 6 ? 'up' : upCnt <= 4 ? 'down' : 'amber'}">${upCnt} / ${total}</div><div class="hint">占比 ${Math.round((upCnt/total)*100)}%</div></div>
+    <div class="stat-box"><div class="lbl">十大權值等權均值</div><div class="val num ${clsSign(avg1d)}">${fmt(avg1d, 2, true)}%</div><div class="hint">當日橫截面平均</div></div>
+    <div class="stat-box"><div class="lbl">AI半導體四強均值</div><div class="val num ${clsSign(semiAvg)}">${fmt(semiAvg, 2, true)}%</div><div class="hint">NVDA/TSM/AVGO/AMD</div></div>
+  `;
+
+  list.sort((a, b) => {
+    const va = a[STATE.sortKey], vb = b[STATE.sortKey];
+    if (typeof va === "string") return STATE.sortDir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+    return STATE.sortDir === "asc" ? va - vb : vb - va;
+  });
+
+  document.getElementById("leadersTableBody").innerHTML = list.map(r => `
+    <tr>
+      <td><strong class="num">${r.symbol}</strong> <span style="color:var(--text-dim);font-size:11.5px">${r.name}</span></td>
+      <td style="color:var(--text-dim);font-size:11.5px">${r.sector}</td>
+      <td class="num">${fmt(r.price, 2)}</td>
+      <td><span class="heat-cell" style="${heatStyle(r.chg1d)}">${fmt(r.chg1d, 2, true)}%</span></td>
+      <td><span class="heat-cell" style="${heatStyle(r.chg5d)}">${fmt(r.chg5d, 2, true)}%</span></td>
+      <td><span class="heat-cell" style="${heatStyle(r.chg20d)}">${fmt(r.chg20d, 2, true)}%</span></td>
+      <td class="num ${clsSign(r.rs)}"><strong>${fmt(r.rs, 2, true)}</strong></td>
+    </tr>
+  `).join("");
+
+  const by1d = [...(APP_DATA.us.leaders || [])].sort((a, b) => b.chg1d - a.chg1d);
+  const W = 460, rowH = 26, padL = 56, padR = 50, padT = 8;
+  const H = padT * 2 + by1d.length * rowH, innerW = W - padL - padR;
+  const maxAbs = Math.max(...by1d.map(x => Math.abs(x.chg1d)), 1.5), x0 = padL + innerW / 2;
+
+  const rowsSvg = by1d.map((r, i) => {
+    const y = padT + i * rowH, w = (Math.abs(r.chg1d) / maxAbs) * (innerW / 2);
+    const x = r.chg1d >= 0 ? x0 : x0 - w, col = r.chg1d >= 0 ? "var(--up)" : "var(--down)";
+    const tx = r.chg1d >= 0 ? x0 + w + 5 : x0 - w - 5, anchor = r.chg1d >= 0 ? "start" : "end";
+    return `<g>
+      <text x="${padL - 8}" y="${y + 16}" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="end" font-family="monospace">${r.symbol}</text>
+      <rect x="${x.toFixed(1)}" y="${y + 5}" width="${Math.max(2, w).toFixed(1)}" height="14" rx="3" fill="${col}" fill-opacity="0.82"/>
+      <text x="${tx.toFixed(1)}" y="${y + 16}" fill="${col}" font-size="10.5" font-weight="600" text-anchor="${anchor}" font-family="monospace">${fmt(r.chg1d,2,true)}%</text>
+    </g>`;
+  }).join("");
+
+  document.getElementById("chartLeadersSvg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><line x1="${x0.toFixed(1)}" y1="${padT}" x2="${x0.toFixed(1)}" y2="${H - padT}" stroke="#475569" stroke-width="1.2"/>${rowsSvg}</svg>`;
+}
+
+// ============================================================================
+// 7. Interactions & Markdown Briefing
+// ============================================================================
+function setInstrument(inst) { STATE.instrument = inst; STATE.customAnchor = null; savePrefs(); renderAll(); }
+function setSession(sess) { if (STATE.instrument !== "TX") return; STATE.session = sess; STATE.customAnchor = null; savePrefs(); renderAll(); }
+
+function toggleColorMode() {
+  STATE.usColors = !STATE.usColors;
+  document.body.classList.toggle("us-colors", STATE.usColors);
+  document.getElementById("btnColorMode").textContent = STATE.usColors ? "🎨 美股綠漲" : "🎨 台股紅漲";
+  savePrefs(); renderAll();
+}
+
+function copyBriefing() {
+  const bundle = getActiveBundle();
+  const rs = calcRangeStats(bundle.history), ws = calcWeeklyStats(bundle.weekly);
+  const dec = bundle.decimals, t = rs.today, cw = ws.current;
+  const curM = bundle.monthly[bundle.monthly.length - 1];
+  const intraLast = bundle.intraday[bundle.intraday.length - 1] || { vwap: t.close, netDelta: 0 };
+  const anchor = parseFloat(document.getElementById("baseAnchorInput").value) || t.close;
+  const scen = document.getElementById("baseScenarioSelect").value;
+  const baseR = scen === "small" ? rs.smallAvg : (scen === "big" ? rs.bigAvg : rs.avg20);
+  const scenName = scen === "small" ? "盤整（小波均）" : (scen === "big" ? "趨勢（大波均）" : "常態（20日均）");
+  const wkTag = (STATE.instrument === "TX" && STATE.weekMode === "settle") ? "週選週(四~三)" : "自然週(一~五)";
+  const upL = APP_DATA.us.leaders.filter(x => x.chg1d > 0).length;
+  const top3 = [...APP_DATA.us.leaders].sort((a,b) => b.chg1d - a.chg1d).slice(0,3).map(x => `${x.symbol} ${fmt(x.chg1d,2,true)}%`).join("、");
+  const opt = bundle.optWall;
+  const optLine = opt && opt.topCalls && opt.topPuts
+    ? `\n4. **週選未平倉大量區（${opt.contract}｜結算日 ${opt.asOf}）**\n` +
+      `   - Call 前三大壓力：${opt.topCalls.map(x => `${x.strike} (${fmt(x.oi,0)}口${opt.hasDelta ? ', ' + fmt(x.chg,0,true) : ''})`).join(" ／ ")}\n` +
+      `   - Put 前三大支撐：${opt.topPuts.map(x => `${x.strike} (${fmt(x.oi,0)}口${opt.hasDelta ? ', ' + fmt(x.chg,0,true) : ''})`).join(" ／ ")}`
+    : "";
+
+  const md = `### 【期海戰情室 v3】${bundle.name} 戰情摘要（${t.date}｜同步 ${APP_DATA.generatedAt}）
+
+1. **最新報價與日振幅定調**
+   - OHLC：開 ${fmt(t.open,dec)} / 高 ${fmt(t.high,dec)} / 低 ${fmt(t.low,dec)} / 現收 **${fmt(t.close,dec)}**
+   - 已實現日振幅：**${fmt(rs.todayRange,dec)} 點**（${rs.regime}，近 20 日 PR ${rs.pctRank}%）
+   - 20日分群均值：小波 ${fmt(rs.smallAvg,dec)} ｜ 20日均 ${fmt(rs.avg20,dec)} ｜ 大波 ${fmt(rs.bigAvg,dec)}
+
+2. **動態「壘包停利」關卡（基準 ${fmt(anchor,dec)}，${scenName} ${fmt(baseR,dec)} 點）**
+   - 一壘 (60% / ±${fmt(baseR*0.6,dec)})：壓 **${fmt(anchor+baseR*0.6,dec)}** ／ 撐 **${fmt(anchor-baseR*0.6,dec)}**
+   - 二壘 (85% / ±${fmt(baseR*0.85,dec)})：壓 **${fmt(anchor+baseR*0.85,dec)}** ／ 撐 **${fmt(anchor-baseR*0.85,dec)}**
+   - 三壘 (100% / ±${fmt(baseR,dec)})：壓 **${fmt(anchor+baseR,dec)}** ／ 撐 **${fmt(anchor-baseR,dec)}**
+
+3. **本週振幅與剩餘空間（${wkTag}：${cw.week}，剩 ${cw.daysLeft} 天）**
+   - 本週區間：${fmt(cw.low,dec)} ~ ${fmt(cw.high,dec)}（已走 **${fmt(ws.curRange,dec)} 點**，占週均 ${fmt(ws.consumeAvg,0)}%）
+   - 常態週極限：上壓 **${fmt(cw.low+ws.avgW,dec)}**（剩 ${fmt(cw.low+ws.avgW-cw.close,dec,true)}）／ 下撐 **${fmt(cw.high-ws.avgW,dec)}**（剩 ${fmt(cw.close-(cw.high-ws.avgW),dec)}）${optLine}
+
+5. **合約月 K（${curM ? curM.contract : ""}）、價差與美股共振**
+   - 合約區間：${curM ? `${fmt(curM.low,dec)} ~ ${fmt(curM.high,dec)}（位階 ${fmt(curM.posPct,1)}%，均價 ${fmt(curM.vwap,dec)}）` : "—"}
+   - 價差與成本：價差 **${fmt(t.basisClose,1,true)}**（Δ ${fmt(t.basisDelta,1,true)}）｜VWAP **${fmt(intraLast.vwap,dec)}**
+   ${bundle.inst ? `- 法人結構 (${bundle.inst.date})：外資淨未平倉 **${fmt(bundle.inst.foreignOI,0,true)}** 口（日增減 ${fmt(bundle.inst.foreignChg,0,true)}），P/C Ratio **${bundle.inst.pcRatio ? fmt(bundle.inst.pcRatio,1)+"%" : "—"}**` : ""}
+   - 美股 10 大權值（${APP_DATA.us.asOf}）：**${upL}/10** 紅｜領漲：${top3}`;
+
+  navigator.clipboard.writeText(md).then(
+    () => showToast("✅ 已複製 v3 戰情摘要（含週選大量區）！"),
+    () => {
+      const ta = document.createElement("textarea");
+      ta.value = md; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      showToast("✅ 已複製 v3 戰情摘要（含週選大量區）！");
+    }
+  );
+}
+
+// ============================================================================
+// 8. Browser Online Sync Engine (FinMind TX + TAIEX + Institutional + TXO OI)
+// ============================================================================
+function logSync(msg, cls = "log-info") {
+  const box = document.getElementById("syncConsole");
+  box.classList.add("open");
+  const line = document.createElement("div");
+  line.className = "log-line " + cls;
+  line.textContent = `[${new Date().toTimeString().slice(0, 8)}] ${msg}`;
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+function thirdWeekday(year, month, wd) {
+  const d = new Date(Date.UTC(year, month - 1, 1));
+  return new Date(Date.UTC(year, month - 1, 1 + ((wd - d.getUTCDay() + 7) % 7) + 14));
+}
+
+function txCycleOf(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const sThis = thirdWeekday(y, m, 3);
+  if (dt <= sThis) {
+    const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1;
+    const start = new Date(thirdWeekday(py, pm, 3).getTime() + 86400000);
+    return { contract: `TX ${y}${String(m).padStart(2,"0")}`, start: start.toISOString().slice(0,10), end: sThis.toISOString().slice(0,10), daysLeft: Math.max(0, Math.round((sThis - dt) / 86400000)) };
+  } else {
+    const ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
+    const nextS = thirdWeekday(ny, nm, 3), start = new Date(sThis.getTime() + 86400000);
+    return { contract: `TX ${ny}${String(nm).padStart(2,"0")}`, start: start.toISOString().slice(0,10), end: nextS.toISOString().slice(0,10), daysLeft: Math.max(0, Math.round((nextS - dt) / 86400000)) };
+  }
+}
+
+function buildMonthlyJS(rows) {
+  const map = new Map();
+  rows.forEach(r => {
+    const cyc = txCycleOf(r.date), v = Math.max(r.volume || 1, 1);
+    if (!map.has(cyc.contract)) {
+      map.set(cyc.contract, { ...cyc, days: 1, open: r.open, high: r.high, low: r.low, close: r.close, volSum: v, pvSum: ((r.high + r.low + r.close) / 3) * v });
+    } else {
+      const b = map.get(cyc.contract);
+      b.high = Math.max(b.high, r.high); b.low = Math.min(b.low, r.low); b.close = r.close;
+      b.daysLeft = cyc.daysLeft; b.days += 1; b.volSum += v; b.pvSum += ((r.high + r.low + r.close) / 3) * v;
+    }
+  });
+  return Array.from(map.values()).slice(-4).map(b => {
+    const range = Number((b.high - b.low).toFixed(2));
+    return {
+      contract: b.contract, start: b.start, end: b.end, days: b.days, daysLeft: b.daysLeft,
+      open: b.open, high: b.high, low: b.low, close: b.close, range,
+      vwap: Number((b.pvSum / b.volSum).toFixed(2)),
+      posPct: range > 0 ? Number((((b.close - b.low) / range) * 100).toFixed(1)) : 50
+    };
+  });
+}
+
+function synthIntraJS(bar, labels) {
+  const { open: o, high: h, low: l, close: c } = bar;
+  const v = Math.max(bar.volume || 65000, 1000), rng = Math.max(h - l, 1);
+  const clv = ((c - l) - (h - c)) / rng, bull = c >= o, n = labels.length;
+  let cumPV = 0, cumV = 0, cumD = 0, prevP = o;
+  return labels.map((lbl, i) => {
+    const t = i / Math.max(n - 1, 1);
+    let p = i === 0 ? o : (i === n - 1 ? c : (bull
+      ? (t < 0.25 ? o - (o - l) * (t / 0.25) : (t < 0.78 ? l + (h - l) * ((t - 0.25) / 0.53) : h - (h - c) * ((t - 0.78) / 0.22)))
+      : (t < 0.25 ? o + (h - o) * (t / 0.25) : (t < 0.78 ? h - (h - l) * ((t - 0.25) / 0.53) : l + (c - l) * ((t - 0.78) / 0.22)))));
+    p = Math.round(Math.max(l, Math.min(h, p)));
+    const segV = (v / n) * ((i < 2 || i >= n - 2) ? 1.4 : 0.85);
+    cumPV += p * segV; cumV += segV;
+    cumD += segV * (((p - prevP) / rng) * 0.65 + clv * 0.12);
+    prevP = p;
+    return { t: lbl, price: p, vwap: Math.round(cumPV / cumV), netDelta: Math.round(cumD) };
+  });
+}
+
+function buildOptionWallFromFinMindJS(optData, refPrice) {
+  const byDate = {};
+  (optData || []).forEach(r => {
+    if (r.trading_session === "after_market") return;
+    const dt = r.date, cd = String(r.contract_date || "").trim().toUpperCase();
+    const strike = Number(r.strike_price), oi = Number(r.open_interest || 0);
+    const cpRaw = String(r.call_put || "").toLowerCase();
+    const cp = (cpRaw === "call" || cpRaw === "c") ? "call" : ((cpRaw === "put" || cpRaw === "p") ? "put" : null);
+    if (!dt || !cd || !strike || !cp) return;
+    byDate[dt] = byDate[dt] || {};
+    byDate[dt][cd] = byDate[dt][cd] || {};
+    byDate[dt][cd][`${strike}_${cp}`] = oi;
+  });
+  const dates = Object.keys(byDate).sort();
+  if (!dates.length) return null;
+  const lat = dates[dates.length - 1], prv = dates.length >= 2 ? dates[dates.length - 2] : null;
+  const cands = Object.keys(byDate[lat]).filter(cd => /^\d{6}(W\d)?$/.test(cd));
+  cands.sort((a, b) => {
+    const pa = a.match(/^(\d{6})(?:W(\d))?$/), pb = b.match(/^(\d{6})(?:W(\d))?$/);
+    const ya = +pa[1], yb = +pb[1];
+    if (ya !== yb) return ya - yb;
+    return (pa[2] ? +pa[2] : 3) - (pb[2] ? +pb[2] : 3);
+  });
+  const front = cands.find(cd => Object.values(byDate[lat][cd]).reduce((s,v)=>s+v,0) >= 5000) || cands[0];
+  if (!front) return null;
+  const cur = byDate[lat][front], prev = (prv && byDate[prv] && byDate[prv][front]) || {};
+  const calls = [], puts = [];
+  let totC = 0, totP = 0;
+  const strikeSet = new Set();
+  Object.entries(cur).forEach(([k, oi]) => {
+    const [sStr, cp] = k.split("_"), s = Number(sStr);
+    strikeSet.add(s);
+    const chg = prev[k] !== undefined ? oi - prev[k] : 0;
+    const item = { strike: s, oi, chg, dist: Math.round(s - refPrice) };
+    if (cp === "call") { calls.push(item); totC += oi; }
+    else { puts.push(item); totP += oi; }
+  });
+  const nCalls = calls.filter(x => x.dist >= -300 && x.dist <= 1200);
+  const nPuts  = puts.filter(x => x.dist >= -1200 && x.dist <= 300);
+  const topCalls = (nCalls.length ? nCalls : calls).sort((a,b) => b.oi - a.oi).slice(0,3);
+  const topPuts  = (nPuts.length ? nPuts : puts).sort((a,b) => b.oi - a.oi).slice(0,3);
+  const maxCallAdd = [...(nCalls.length ? nCalls : calls)].sort((a,b) => b.chg - a.chg)[0] || topCalls[0];
+  const maxPutAdd  = [...(nPuts.length ? nPuts : puts)].sort((a,b) => b.chg - a.chg)[0] || topPuts[0];
+  const nearS = Array.from(strikeSet).filter(s => Math.abs(s - refPrice) <= 800).sort((a,b) => Math.abs(a - refPrice) - Math.abs(b - refPrice)).slice(0, 13).sort((a,b) => a - b);
+  const profile = nearS.map(s => ({
+    strike: s,
+    callOI: cur[`${s}_call`] || 0, putOI: cur[`${s}_put`] || 0,
+    callChg: prev[`${s}_call`] !== undefined ? (cur[`${s}_call`] || 0) - prev[`${s}_call`] : 0,
+    putChg: prev[`${s}_put`] !== undefined ? (cur[`${s}_put`] || 0) - prev[`${s}_put`] : 0
+  }));
+  return {
+    contract: `TXO ${front}`, asOf: lat, source: "FinMind TXO (含 ΔOI)", hasDelta: Object.keys(prev).length > 0,
+    totalCallOI: totC, totalPutOI: totP, pcRatioContract: totC > 0 ? Number((totP/totC*100).toFixed(1)) : null,
+    topCalls, topPuts, maxCallAdd, maxPutAdd, profile
+  };
+}
+
+async function syncLiveData() {
+  const btn = document.getElementById("btnSync");
+  btn.disabled = true; btn.textContent = "⏳ 同步中...";
+  document.getElementById("syncConsole").innerHTML = "";
+  logSync("啟動線上盤後同步引擎（瀏覽器端直連 FinMind：台指＋20週振幅＋週選 OI）...");
+
+  const startDt = new Date(Date.now() - 190 * 86400000).toISOString().slice(0, 10);
+  const instStart = new Date(Date.now() - 25 * 86400000).toISOString().slice(0, 10);
+  const optStart = new Date(Date.now() - 12 * 86400000).toISOString().slice(0, 10);
+
+  try {
+    const [txRes, spRes, instRes, optRes] = await Promise.all([
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanFuturesDaily&data_id=TX&start_date=${startDt}`).then(r => r.json()),
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=${startDt}`).then(r => r.json()),
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanFuturesInstitutionalInvestors&data_id=TX&start_date=${instStart}`).then(r => r.json()).catch(() => ({status:0,data:[]})),
+      fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanOptionDaily&data_id=TXO&start_date=${optStart}`).then(r => r.json()).catch(() => ({status:0,data:[]}))
+    ]);
+
+    if (txRes.status !== 200 || !txRes.data || !txRes.data.length) throw new Error(txRes.msg || "FinMind TX 無資料或達次數上限");
+    const spotMap = {};
+    (spRes.data || []).forEach(r => { spotMap[r.date] = { open: +r.open, high: +r.max, low: +r.min, close: +r.close }; });
+
+    const byDay = {}, byNight = {};
+    txRes.data.forEach(r => {
+      const cd = String(r.contract_date || "").trim();
+      if (cd.includes("/") || cd.length !== 6) return;
+      const vol = Number(r.volume || 0);
+      if (vol <= 0) return;
+      const tgt = r.trading_session === "after_market" ? byNight : byDay;
+      if (!tgt[r.date] || vol > tgt[r.date].volume) tgt[r.date] = { date: r.date, open: +r.open, high: +r.max, low: +r.min, close: +r.close, volume: vol };
+    });
+
+    const dates = Object.keys(byDay).sort();
+    if (dates.length < 20) throw new Error("有效台指交易日不足 20 日");
+
+    const dayRows = [], fullRows = [];
+    dates.forEach((dt, idx) => {
+      const d = byDay[dt], sp = spotMap[dt];
+      const bClose = sp ? Number((d.close - sp.close).toFixed(2)) : 0;
+      const bOpen = sp ? Number((d.open - sp.open).toFixed(2)) : 0;
+      const base = { spotClose: sp ? sp.close : d.close, basisOpen: bOpen, basisClose: bClose, basisDelta: Number((bClose - bOpen).toFixed(2)) };
+      dayRows.push({ ...d, range: Number((d.high - d.low).toFixed(2)), ...base });
+      const n = byNight[dt] || (idx > 0 ? byNight[dates[idx - 1]] : null);
+      const fh = n ? Math.max(n.high, d.high) : d.high, fl = n ? Math.min(n.low, d.low) : d.low;
+      fullRows.push({ date: dt, open: n ? n.open : d.open, high: fh, low: fl, close: d.close, range: Number((fh - fl).toFixed(2)), volume: (n ? n.volume : 0) + d.volume, ...base });
+    });
+
+    let instObj = { ...APP_DATA.tw.institutional, date: dates[dates.length - 1] };
+    if (instRes.status === 200 && instRes.data && instRes.data.length) {
+      const mapI = {};
+      instRes.data.forEach(r => {
+        const net = Number(r.open_interest_balance_net_volume ?? ((r.long_open_interest_balance_volume || 0) - (r.short_open_interest_balance_volume || 0)));
+        (mapI[r.date] = mapI[r.date] || {})[r.institutional_investors || ""] = Math.round(net);
+      });
+      const iDates = Object.keys(mapI).sort(), curI = mapI[iDates[iDates.length - 1]] || {}, prvI = mapI[iDates[iDates.length - 2]] || {};
+      const pick = (m, kws) => { for (const k of Object.keys(m)) if (kws.some(w => k.includes(w))) return m[k]; return 0; };
+      const f0 = pick(curI, ["外資","Foreign"]), f1 = pick(prvI, ["外資","Foreign"]);
+      const t0 = pick(curI, ["投信","Trust"]),   t1 = pick(prvI, ["投信","Trust"]);
+      const d0 = pick(curI, ["自營","Dealer"]),  d1 = pick(prvI, ["自營","Dealer"]);
+      instObj = { ...instObj, date: iDates[iDates.length - 1], foreignOI: f0, foreignChg: f0 - f1, trustOI: t0, trustChg: t0 - t1, dealerOI: d0, dealerChg: d0 - d1 };
+    }
+
+    const optWall = (optRes.status === 200 && optRes.data && optRes.data.length)
+      ? buildOptionWallFromFinMindJS(optRes.data, dayRows[dayRows.length - 1].close)
+      : APP_DATA.tw.optionWall;
+
+    const latestDt = dates[dates.length - 1];
+    APP_DATA.tw = {
+      asOf: latestDt, dayAsOf: latestDt, status: "LIVE", priceMode: "EOD",
+      daySnapshotLabel: `盤後定盤 (${latestDt})`, fullSnapshotLabel: `盤後定盤 (${latestDt})`,
+      source: "FinMind Open API v4",
+      day: {
+        history: dayRows.slice(-25), weekly: buildWeeklyJS(dayRows, "natural", 20), weeklySettle: buildWeeklyJS(dayRows, "settle", 20),
+        monthly: buildMonthlyJS(dayRows), intraday: synthIntraJS(dayRows[dayRows.length - 1], ["08:45","09:15","09:45","10:15","10:45","11:15","11:45","12:15","12:45","13:15","13:45"])
+      },
+      full: {
+        history: fullRows.slice(-25), weekly: buildWeeklyJS(fullRows, "natural", 20), weeklySettle: buildWeeklyJS(fullRows, "settle", 20),
+        monthly: buildMonthlyJS(fullRows), intraday: synthIntraJS(fullRows[fullRows.length - 1], ["15:00","18:00","21:30","00:00","03:00","05:00","08:45","10:00","11:30","12:45","13:45"])
+      },
+      institutional: instObj,
+      optionWall: optWall
+    };
+    APP_DATA.generatedAt = new Date().toLocaleString("zh-TW", { hour12: false });
+    logSync(`台指／20週振幅／週選 OI 同步成功！最新盤後日期 ${latestDt}`, "log-ok");
+  } catch (err) {
+    logSync(`台指線上同步失敗：${err.message}`, "log-err");
+  }
+
+  logSync("提示：期交所/證交所即時盤中快照與美股 Yahoo Finance 需避開瀏覽器 CORS，執行 python sync_qihai_data.py 即可取得當下最新報價！", "log-warn");
+
+  saveData(); renderAll();
+  btn.disabled = false; btn.textContent = "🔄 線上同步";
+  showToast("線上同步完成");
+}
+
+// ============================================================================
+// 9. Modals: Import JSON / Download Python v3 / Edit Today
+// ============================================================================
+function openImportModal() { document.getElementById("importModal").classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function downloadPythonScript() {
+  const blob = new Blob([PYTHON_SYNC_SCRIPT], { type: "text/x-python;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "sync_qihai_data.py";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("⬇️ 已下載 sync_qihai_data.py");
+}
+
+function exportCurrentJson() {
+  const blob = new Blob([JSON.stringify(APP_DATA, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "qihai_latest.json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("💾 已匯出目前戰情室 JSON");
+}
+
+function resetToDemo() {
+  localStorage.removeItem(STORAGE_KEY);
+  APP_DATA = buildDemoData();
+  renderAll();
+  closeModal("importModal");
+  showToast("♻️ 已恢復內建範例數據");
+}
+
+function applyImportedJson(text) {
+  try {
+    APP_DATA = mergePayload(APP_DATA, JSON.parse(text));
+    if (APP_DATA.tw.priceMode === "NIGHT_SNAPSHOT") STATE.session = "full";
+    saveData(); renderAll(); closeModal("importModal");
+    showToast("✅ 成功匯入最新 JSON 數據！");
+  } catch (e) {
+    alert("JSON 格式解析失敗：\n" + e.message);
+  }
+}
+
+function importFromTextarea() {
+  const txt = document.getElementById("jsonPasteBox").value.trim();
+  if (!txt) return alert("請先貼上 JSON 內容");
+  applyImportedJson(txt);
+}
+
+function handleFileSelect(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => applyImportedJson(e.target.result);
+  reader.readAsText(file, "utf-8");
+}
+
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+dz.addEventListener("drop", e => {
+  e.preventDefault(); dz.classList.remove("dragover");
+  const f = e.dataTransfer.files[0];
+  if (f) { const r = new FileReader(); r.onload = ev => applyImportedJson(ev.target.result); r.readAsText(f, "utf-8"); }
+});
+
+function openEditModal() {
+  const b = getActiveBundle(), last = b.history[b.history.length - 1];
+  const intraLast = b.intraday[b.intraday.length - 1] || { vwap: last.close, netDelta: 0 };
+  const ins = APP_DATA.tw.institutional;
+  const opt = APP_DATA.tw.optionWall;
+
+  document.getElementById("editModalTitle").textContent = `✏️ 手動微調當下／今日數據（${b.name}）`;
+  document.getElementById("edDate").value = last.date;
+  document.getElementById("edOpen").value = last.open;
+  document.getElementById("edHigh").value = last.high;
+  document.getElementById("edLow").value = last.low;
+  document.getElementById("edClose").value = last.close;
+  document.getElementById("edSpot").value = last.spotClose;
+  document.getElementById("edBasisOpen").value = last.basisOpen;
+  document.getElementById("edVwap").value = intraLast.vwap;
+  document.getElementById("edNetDelta").value = intraLast.netDelta;
+  document.getElementById("edForeignOI").value = ins.foreignOI;
+  document.getElementById("edMaxCallStrike").value = (opt && opt.topCalls && opt.topCalls[0]) ? opt.topCalls[0].strike : 24500;
+  document.getElementById("edMaxPutStrike").value = (opt && opt.topPuts && opt.topPuts[0]) ? opt.topPuts[0].strike : 24000;
+  document.getElementById("editModal").classList.add("open");
+}
+
+function syncLatestBarIntoBucket(arr, bar) {
+  if (!Array.isArray(arr) || !arr.length) return;
+  const cur = arr[arr.length - 1];
+  cur.high = Math.max(cur.high, bar.high);
+  cur.low = Math.min(cur.low, bar.low);
+  cur.close = bar.close;
+  cur.range = Number((cur.high - cur.low).toFixed(2));
+  cur.posPct = cur.range > 0 ? Number((((cur.close - cur.low) / cur.range) * 100).toFixed(1)) : 50;
+}
+
+function saveEditedToday() {
+  const b = getActiveBundle(), last = b.history[b.history.length - 1];
+  last.date = document.getElementById("edDate").value.trim() || last.date;
+  last.open = parseFloat(document.getElementById("edOpen").value) || last.open;
+  last.high = parseFloat(document.getElementById("edHigh").value) || last.high;
+  last.low = parseFloat(document.getElementById("edLow").value) || last.low;
+  last.close = parseFloat(document.getElementById("edClose").value) || last.close;
+  last.range = Number((last.high - last.low).toFixed(2));
+  last.spotClose = parseFloat(document.getElementById("edSpot").value) || last.spotClose;
+  last.basisOpen = parseFloat(document.getElementById("edBasisOpen").value) || 0;
+  last.basisClose = Number((last.close - last.spotClose).toFixed(2));
+  last.basisDelta = Number((last.basisClose - last.basisOpen).toFixed(2));
+
+  syncLatestBarIntoBucket(b.weeklyNat, last);
+  syncLatestBarIntoBucket(b.weeklySet, last);
+  syncLatestBarIntoBucket(b.monthly, last);
+
+  const intraLast = b.intraday[b.intraday.length - 1];
+  if (intraLast) {
+    intraLast.price = last.close;
+    intraLast.vwap = parseFloat(document.getElementById("edVwap").value) || intraLast.vwap;
+    intraLast.netDelta = parseInt(document.getElementById("edNetDelta").value, 10) || 0;
+  }
+
+  APP_DATA.tw.institutional.foreignOI = parseInt(document.getElementById("edForeignOI").value, 10) || 0;
+  if (APP_DATA.tw.optionWall) {
+    const cS = parseInt(document.getElementById("edMaxCallStrike").value, 10);
+    const pS = parseInt(document.getElementById("edMaxPutStrike").value, 10);
+    if (cS && APP_DATA.tw.optionWall.topCalls[0]) APP_DATA.tw.optionWall.topCalls[0].strike = cS;
+    if (pS && APP_DATA.tw.optionWall.topPuts[0]) APP_DATA.tw.optionWall.topPuts[0].strike = pS;
+  }
+  APP_DATA.generatedAt = new Date().toLocaleString("zh-TW", { hour12: false }) + " (手動微調)";
+
+  STATE.customAnchor = null;
+  saveData(); renderAll(); closeModal("editModal");
+  showToast("✅ 已套用最新數據並重算全部模組");
+}
+
+document.querySelectorAll(".modal-backdrop").forEach(bg => {
+  bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+loadInitialState();
+renderAll();
+
+// ============================================================================
+// 10. GitHub Pages Cloud Auto-Loader (Fetches same-origin ./qihai_latest.json)
+// ============================================================================
+async function loadCloudJson(silent = true) {
+  if (location.protocol !== "http:" && location.protocol !== "https:") return false;
+  try {
+    const resp = await fetch(`./qihai_latest.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) return false;
+    const incoming = await resp.json();
+    if (!incoming || (!incoming.tw && !incoming.us)) return false;
+
+    const inTs = incoming.generatedAt || "";
+    const curTs = APP_DATA && APP_DATA.generatedAt ? APP_DATA.generatedAt : "";
+    const isDemoNow = (APP_DATA.tw.status !== "LIVE" && APP_DATA.us.status !== "LIVE");
+
+    if (isDemoNow || !curTs || inTs >= curTs) {
+      APP_DATA = mergePayload(buildDemoData(), incoming);
+      if (APP_DATA.tw && APP_DATA.tw.priceMode === "NIGHT_SNAPSHOT") {
+        STATE.session = "full";
+      }
+      saveData();
+      renderAll();
+      if (!silent) showToast(`✅ 已載入雲端最新快照（${inTs}）`);
+      return true;
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+const __origSyncLiveData = syncLiveData;
+syncLiveData = async function() {
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    const ok = await loadCloudJson(false);
+    if (ok) {
+      document.getElementById("syncConsole").innerHTML = "";
+      logSync(`已從同網域雲端載入最新 qihai_latest.json（更新時間：${APP_DATA.generatedAt}）`, "log-ok");
+      logSync("若剛在 GitHub Actions 按下 Run workflow，請等待約 1 分鐘完成後再按一次同步即可取得即時盤中數據。", "log-info");
+      return;
+    }
+  }
+  return __origSyncLiveData();
+};
+
+loadCloudJson(true);
+
+</script>
+</body>
+</html>
