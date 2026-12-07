@@ -1,29 +1,16 @@
 {
   "version": "3.0",
-  "generatedAt": "2026-12-05 00:26:30",
+  "generatedAt": "2026-12-07 12:27:41",
   "tw": {
     "asOf": "2026-12-04",
-    "dayAsOf": "2026-12-04",
+    "dayAsOf": "2026-12-07",
     "status": "LIVE",
-    "priceMode": "EOD",
-    "daySnapshotLabel": "盤後定盤 (2026-12-04)",
-    "fullSnapshotLabel": "全盤最新 (2026-12-04)",
+    "priceMode": "REALTIME",
+    "daySnapshotLabel": "即時盤中 (2026-12-07 12:27)",
+    "fullSnapshotLabel": "盤後定盤 (2026-12-04)",
     "source": "FinMind v4 + TAIFEX/TWSE MIS 即時快照",
     "day": {
       "history": [
-        {
-          "date": "2026-11-02",
-          "open": 45000.0,
-          "high": 45332.0,
-          "low": 44700.0,
-          "close": 45256.0,
-          "range": 632.0,
-          "volume": 52221,
-          "spotClose": 44920.14,
-          "basisOpen": -34.53,
-          "basisClose": 335.86,
-          "basisDelta": 370.39
-        },
         {
           "date": "2026-11-03",
           "open": 44400.0,
@@ -335,25 +322,22 @@
           "basisOpen": 31.36,
           "basisClose": -273.46,
           "basisDelta": -304.82
+        },
+        {
+          "date": "2026-12-07",
+          "open": 40223.0,
+          "high": 40508.0,
+          "low": 38992.0,
+          "close": 39109.0,
+          "range": 1516.0,
+          "volume": 55687,
+          "spotClose": 39116.79,
+          "basisOpen": -233.67,
+          "basisClose": -7.79,
+          "basisDelta": 225.88
         }
       ],
       "weekly": [
-        {
-          "week": "2026-W30",
-          "label": "07/20",
-          "start": "2026-07-20",
-          "end": "2026-07-24",
-          "lastDate": "2026-07-24",
-          "days": 5,
-          "daysLeft": 0,
-          "open": 43500.0,
-          "high": 45364.0,
-          "low": 42457.0,
-          "close": 43905.0,
-          "range": 2907.0,
-          "vwap": 44030.38,
-          "posPct": 49.8
-        },
         {
           "week": "2026-W31",
           "label": "07/27",
@@ -657,6 +641,22 @@
           "range": 2587.0,
           "vwap": 41414.03,
           "posPct": 26.7
+        },
+        {
+          "week": "2026-W50",
+          "label": "12/07",
+          "start": "2026-12-07",
+          "end": "2026-12-11",
+          "lastDate": "2026-12-07",
+          "days": 1,
+          "daysLeft": 4,
+          "open": 40223.0,
+          "high": 40508.0,
+          "low": 38992.0,
+          "close": 39109.0,
+          "range": 1516.0,
+          "vwap": 39536.33,
+          "posPct": 7.7
         }
       ],
       "weeklySettle": [
@@ -969,16 +969,16 @@
           "label": "12/09",
           "start": "2026-12-03",
           "end": "2026-12-09",
-          "lastDate": "2026-12-04",
-          "days": 2,
-          "daysLeft": 5,
+          "lastDate": "2026-12-07",
+          "days": 3,
+          "daysLeft": 2,
           "open": 41242.0,
           "high": 42587.0,
-          "low": 40608.0,
-          "close": 40690.0,
-          "range": 1979.0,
-          "vwap": 41518.66,
-          "posPct": 4.1
+          "low": 38992.0,
+          "close": 39109.0,
+          "range": 3595.0,
+          "vwap": 40933.96,
+          "posPct": 3.3
         }
       ],
       "monthly": [
@@ -1028,83 +1028,83 @@
           "contract": "TX 202612",
           "start": "2026-11-19",
           "end": "2026-12-16",
-          "days": 12,
-          "daysLeft": 12,
+          "days": 13,
+          "daysLeft": 9,
           "open": 40500.0,
           "high": 42587.0,
           "low": 34828.0,
-          "close": 40690.0,
+          "close": 39109.0,
           "range": 7759.0,
-          "vwap": 39112.64,
-          "posPct": 75.6
+          "vwap": 39135.78,
+          "posPct": 55.2
         }
       ],
       "intraday": [
         {
           "t": "08:45",
-          "price": 42380.0,
-          "vwap": 42380.0,
-          "netDelta": -1089
+          "price": 40223.0,
+          "vwap": 40223.0,
+          "netDelta": -745
         },
         {
           "t": "09:15",
-          "price": 42472.45,
-          "vwap": 42426.22,
-          "netDelta": -1878
+          "price": 40344.4,
+          "vwap": 40283.7,
+          "netDelta": -1108
         },
         {
           "t": "09:45",
-          "price": 42554.06,
-          "vwap": 42455.2,
-          "netDelta": -2361
+          "price": 40457.48,
+          "vwap": 40323.09,
+          "netDelta": -1336
         },
         {
           "t": "10:15",
-          "price": 42376.89,
-          "vwap": 42440.73,
-          "netDelta": -3337
+          "price": 40347.05,
+          "vwap": 40327.52,
+          "netDelta": -1976
         },
         {
           "t": "10:45",
-          "price": 41996.32,
-          "vwap": 42371.42,
-          "netDelta": -4701
+          "price": 40055.51,
+          "vwap": 40285.09,
+          "netDelta": -2951
         },
         {
           "t": "11:15",
-          "price": 41675.78,
-          "vwap": 42277.56,
-          "netDelta": -5950
+          "price": 39809.96,
+          "vwap": 40220.99,
+          "netDelta": -3840
         },
         {
           "t": "11:45",
-          "price": 41318.5,
-          "vwap": 42163.55,
-          "netDelta": -7269
+          "price": 39536.27,
+          "vwap": 40139.59,
+          "netDelta": -4782
         },
         {
           "t": "12:15",
-          "price": 40905.97,
-          "vwap": 42029.93,
-          "netDelta": -8694
+          "price": 39220.26,
+          "vwap": 40041.91,
+          "netDelta": -5802
         },
         {
           "t": "12:45",
-          "price": 40608.0,
-          "vwap": 41893.36,
-          "netDelta": -9900
+          "price": 38992.0,
+          "vwap": 39941.07,
+          "netDelta": -6660
         },
         {
           "t": "13:15",
-          "price": 40648.73,
-          "vwap": 41718.15,
-          "netDelta": -10857
+          "price": 39052.75,
+          "vwap": 39816.02,
+          "netDelta": -7213
         },
         {
           "t": "13:45",
-          "price": 40690.0,
-          "vwap": 41591.27,
-          "netDelta": -11812
+          "price": 39109.0,
+          "vwap": 39728.77,
+          "netDelta": -7781
         }
       ]
     },
@@ -1424,12 +1424,12 @@
         },
         {
           "date": "2026-12-04",
-          "open": 40734.0,
+          "open": 41990.0,
           "high": 42587.0,
-          "low": 40368.0,
+          "low": 40608.0,
           "close": 40690.0,
-          "range": 2219.0,
-          "volume": 115189,
+          "range": 1979.0,
+          "volume": 129476,
           "spotClose": 40963.46,
           "basisOpen": 31.36,
           "basisClose": -273.46,
@@ -1754,7 +1754,7 @@
           "low": 38465.0,
           "close": 40690.0,
           "range": 4122.0,
-          "vwap": 41262.58,
+          "vwap": 41280.21,
           "posPct": 54.0
         }
       ],
@@ -2073,11 +2073,11 @@
           "daysLeft": 5,
           "open": 41128.0,
           "high": 42587.0,
-          "low": 40368.0,
+          "low": 40608.0,
           "close": 40690.0,
-          "range": 2219.0,
-          "vwap": 41435.98,
-          "posPct": 14.5
+          "range": 1979.0,
+          "vwap": 41468.23,
+          "posPct": 4.1
         }
       ],
       "monthly": [
@@ -2134,76 +2134,76 @@
           "low": 33719.0,
           "close": 40690.0,
           "range": 8868.0,
-          "vwap": 39030.31,
+          "vwap": 39054.97,
           "posPct": 78.6
         }
       ],
       "intraday": [
         {
           "t": "15:00",
-          "price": 40734.0,
-          "vwap": 40734.0,
-          "netDelta": -1293
+          "price": 41990.0,
+          "vwap": 41990.0,
+          "netDelta": -1878
         },
         {
           "t": "18:00",
-          "price": 41486.03,
-          "vwap": 41110.01,
-          "netDelta": 758
+          "price": 42238.45,
+          "vwap": 42114.22,
+          "netDelta": -2364
         },
         {
           "t": "21:30",
-          "price": 42225.88,
-          "vwap": 41362.94,
-          "netDelta": 1929
+          "price": 42476.06,
+          "vwap": 42196.24,
+          "netDelta": -2684
         },
         {
           "t": "00:00",
-          "price": 42351.41,
-          "vwap": 41545.6,
-          "netDelta": 1498
+          "price": 42376.89,
+          "vwap": 42229.62,
+          "netDelta": -4111
         },
         {
           "t": "03:00",
-          "price": 41924.69,
-          "vwap": 41604.72,
-          "netDelta": -372
+          "price": 41996.32,
+          "vwap": 42193.24,
+          "netDelta": -6463
         },
         {
           "t": "05:00",
-          "price": 41565.27,
-          "vwap": 41599.4,
-          "netDelta": -2068
+          "price": 41675.78,
+          "vwap": 42123.42,
+          "netDelta": -8617
         },
         {
           "t": "08:45",
-          "price": 41164.67,
-          "vwap": 41547.72,
-          "netDelta": -3870
+          "price": 41318.5,
+          "vwap": 42027.73,
+          "netDelta": -10893
         },
         {
           "t": "10:00",
-          "price": 40702.1,
-          "vwap": 41457.87,
-          "netDelta": -5834
+          "price": 40905.97,
+          "vwap": 41908.54,
+          "netDelta": -13349
         },
         {
           "t": "11:30",
-          "price": 40375.51,
-          "vwap": 41353.91,
-          "netDelta": -7444
+          "price": 40608.0,
+          "vwap": 41783.63,
+          "netDelta": -15430
         },
         {
           "t": "12:45",
-          "price": 40539.15,
-          "vwap": 41239.21,
-          "netDelta": -8009
+          "price": 40648.73,
+          "vwap": 41623.86,
+          "netDelta": -17080
         },
         {
           "t": "13:45",
           "price": 40690.0,
-          "vwap": 41171.44,
-          "netDelta": -8632
+          "vwap": 41508.62,
+          "netDelta": -18727
         }
       ]
     },
@@ -2373,26 +2373,12 @@
     }
   },
   "us": {
-    "asOf": "2026-12-04",
-    "snapshotLabel": "即時/最新 (12/05 00:16)",
+    "asOf": "2026-12-07",
+    "snapshotLabel": "即時/最新 (12/07 12:17)",
     "status": "LIVE",
     "source": "Yahoo Finance Chart API v8 (含即時報價)",
     "nq": {
       "history": [
-        {
-          "ts": 1793332800,
-          "date": "2026-10-30",
-          "open": 29180.0,
-          "high": 29180.0,
-          "low": 28232.75,
-          "close": 28534.0,
-          "range": 947.25,
-          "volume": 1049656,
-          "spotClose": 28384.85,
-          "basisOpen": 575.09,
-          "basisClose": 149.15,
-          "basisDelta": -425.94
-        },
         {
           "ts": 1793595600,
           "date": "2026-11-02",
@@ -2709,7 +2695,7 @@
           "low": 27012.0,
           "close": 27656.5,
           "range": 780.75,
-          "volume": 627911,
+          "volume": 831437,
           "spotClose": 27610.99,
           "basisOpen": 65.52,
           "basisClose": 45.51,
@@ -2720,33 +2706,31 @@
           "date": "2026-12-04",
           "open": 27676.5,
           "high": 27737.0,
-          "low": 26883.0,
-          "close": 27007.5,
-          "range": 854.0,
-          "volume": 535560,
-          "spotClose": 27005.49,
+          "low": 26818.75,
+          "close": 26937.75,
+          "range": 918.25,
+          "volume": 831437,
+          "spotClose": 26895.39,
           "basisOpen": 556.92,
-          "basisClose": 2.01,
-          "basisDelta": -554.91
+          "basisClose": 42.36,
+          "basisDelta": -514.56
+        },
+        {
+          "ts": 1796617061,
+          "date": "2026-12-07",
+          "open": 26923.75,
+          "high": 27119.5,
+          "low": 26621.5,
+          "close": 26773.5,
+          "range": 498.0,
+          "volume": 87280,
+          "spotClose": 26895.39,
+          "basisOpen": -195.83,
+          "basisClose": -121.89,
+          "basisDelta": 73.94
         }
       ],
       "weekly": [
-        {
-          "week": "2026-W30",
-          "label": "07/20",
-          "start": "2026-07-20",
-          "end": "2026-07-24",
-          "lastDate": "2026-07-24",
-          "days": 5,
-          "daysLeft": 0,
-          "open": 28747.75,
-          "high": 29364.75,
-          "low": 28212.5,
-          "close": 28282.25,
-          "range": 1152.25,
-          "vwap": 28841.99,
-          "posPct": 6.1
-        },
         {
           "week": "2026-W31",
           "label": "07/27",
@@ -3046,10 +3030,26 @@
           "open": 26824.75,
           "high": 27792.75,
           "low": 26768.25,
-          "close": 27007.5,
+          "close": 26937.75,
           "range": 1024.5,
-          "vwap": 27304.79,
-          "posPct": 23.4
+          "vwap": 27297.21,
+          "posPct": 16.5
+        },
+        {
+          "week": "2026-W50",
+          "label": "12/07",
+          "start": "2026-12-07",
+          "end": "2026-12-11",
+          "lastDate": "2026-12-07",
+          "days": 1,
+          "daysLeft": 4,
+          "open": 26923.75,
+          "high": 27119.5,
+          "low": 26621.5,
+          "close": 26773.5,
+          "range": 498.0,
+          "vwap": 26838.17,
+          "posPct": 30.5
         }
       ],
       "monthly": [
@@ -3057,15 +3057,15 @@
           "contract": "NQ 202603",
           "start": "2025-12-20",
           "end": "2026-03-20",
-          "days": 13,
+          "days": 11,
           "daysLeft": 0,
-          "open": 24710.75,
-          "high": 25250.0,
+          "open": 25019.75,
+          "high": 25217.5,
           "low": 24000.0,
           "close": 24291.78,
-          "range": 1250.0,
-          "vwap": 24745.84,
-          "posPct": 23.3
+          "range": 1217.5,
+          "vwap": 24683.29,
+          "posPct": 24.0
         },
         {
           "contract": "NQ 202606",
@@ -3099,113 +3099,113 @@
           "contract": "NQ 202612",
           "start": "2026-09-19",
           "end": "2026-12-18",
-          "days": 54,
-          "daysLeft": 14,
+          "days": 55,
+          "daysLeft": 11,
           "open": 29938.0,
           "high": 31616.5,
           "low": 24976.5,
-          "close": 27007.5,
+          "close": 26773.5,
           "range": 6640.0,
-          "vwap": 28688.64,
-          "posPct": 30.6
+          "vwap": 28666.78,
+          "posPct": 27.1
         }
       ],
       "intraday": [
         {
-          "t": "20:45",
-          "price": 27221.0,
-          "vwap": 27230.08,
-          "netDelta": -2161
+          "t": "08:45",
+          "price": 26813.25,
+          "vwap": 26844.17,
+          "netDelta": -3790
         },
         {
-          "t": "21:00",
-          "price": 27183.0,
-          "vwap": 27210.55,
-          "netDelta": -4176
+          "t": "09:00",
+          "price": 26683.75,
+          "vwap": 26758.54,
+          "netDelta": -8263
         },
         {
-          "t": "21:15",
-          "price": 27202.0,
-          "vwap": 27206.29,
-          "netDelta": -3556
+          "t": "09:15",
+          "price": 26777.75,
+          "vwap": 26754.99,
+          "netDelta": -3056
         },
         {
-          "t": "21:30",
-          "price": 27300.25,
-          "vwap": 27242.17,
-          "netDelta": 5088
+          "t": "09:30",
+          "price": 26837.5,
+          "vwap": 26770.3,
+          "netDelta": -2053
         },
         {
-          "t": "21:45",
-          "price": 27053.5,
-          "vwap": 27210.11,
-          "netDelta": -6441
+          "t": "09:45",
+          "price": 26887.0,
+          "vwap": 26781.8,
+          "netDelta": 1334
         },
         {
-          "t": "22:00",
-          "price": 27158.0,
-          "vwap": 27192.16,
-          "netDelta": -2433
+          "t": "10:00",
+          "price": 26939.5,
+          "vwap": 26798.02,
+          "netDelta": 2630
         },
         {
-          "t": "22:15",
-          "price": 27175.5,
-          "vwap": 27187.42,
-          "netDelta": 3614
+          "t": "10:15",
+          "price": 26902.5,
+          "vwap": 26804.85,
+          "netDelta": 1095
         },
         {
-          "t": "22:30",
-          "price": 27177.75,
-          "vwap": 27197.94,
-          "netDelta": -31067
+          "t": "10:30",
+          "price": 26822.5,
+          "vwap": 26808.64,
+          "netDelta": -1979
         },
         {
-          "t": "22:45",
-          "price": 27081.75,
-          "vwap": 27163.56,
-          "netDelta": -38020
+          "t": "10:45",
+          "price": 26881.0,
+          "vwap": 26811.81,
+          "netDelta": -324
         },
         {
-          "t": "23:00",
-          "price": 26957.0,
-          "vwap": 27123.71,
-          "netDelta": -54316
+          "t": "11:00",
+          "price": 26833.5,
+          "vwap": 26815.11,
+          "netDelta": -2789
         },
         {
-          "t": "23:15",
-          "price": 26945.25,
-          "vwap": 27100.06,
-          "netDelta": -68286
+          "t": "11:15",
+          "price": 26841.5,
+          "vwap": 26817.43,
+          "netDelta": -4713
         },
         {
-          "t": "23:30",
-          "price": 27008.25,
-          "vwap": 27087.73,
-          "netDelta": -50092
+          "t": "11:30",
+          "price": 26805.25,
+          "vwap": 26818.09,
+          "netDelta": -7793
         },
         {
-          "t": "23:45",
-          "price": 26944.25,
-          "vwap": 27078.1,
-          "netDelta": -67103
+          "t": "11:45",
+          "price": 26813.25,
+          "vwap": 26818.09,
+          "netDelta": -8417
         },
         {
-          "t": "00:00",
-          "price": 27022.5,
-          "vwap": 27072.87,
-          "netDelta": -46446
+          "t": "12:00",
+          "price": 26770.75,
+          "vwap": 26816.84,
+          "netDelta": -10030
         },
         {
-          "t": "00:15",
-          "price": 27009.5,
-          "vwap": 27072.5,
-          "netDelta": -47965
+          "t": "12:15",
+          "price": 26772.25,
+          "vwap": 26816.56,
+          "netDelta": -10123
         },
         {
-          "t": "00:16",
-          "price": 27013.0,
-          "vwap": 27072.48,
-          "netDelta": -47965
+          "t": "12:17",
+          "price": 26773.5,
+          "vwap": 26816.48,
+          "netDelta": -10123
         }
       ]
     },
@@ -3214,110 +3214,110 @@
         "symbol": "NVDA",
         "name": "輝達",
         "sector": "AI晶片",
-        "price": 138.03,
-        "chg1d": -8.33,
-        "chg5d": -8.28,
-        "chg20d": -23.99,
-        "rs": -11.84,
+        "price": 138.81,
+        "chg1d": -7.81,
+        "chg5d": -7.76,
+        "chg20d": -23.56,
+        "rs": -10.78,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "TSM",
         "name": "台積電ADR",
         "sector": "晶圓代工",
-        "price": 359.08,
-        "chg1d": -4.51,
-        "chg5d": 1.62,
-        "chg20d": 1.69,
-        "rs": -0.43,
+        "price": 358.41,
+        "chg1d": -4.69,
+        "chg5d": 1.43,
+        "chg20d": 1.5,
+        "rs": -0.05,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "AVGO",
         "name": "博通",
         "sector": "AI網通",
-        "price": 317.11,
-        "chg1d": -7.84,
-        "chg5d": 1.53,
-        "chg20d": 8.77,
-        "rs": -0.03,
+        "price": 317.18,
+        "chg1d": -7.82,
+        "chg5d": 1.55,
+        "chg20d": 8.8,
+        "rs": 0.57,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "AAPL",
         "name": "蘋果",
         "sector": "消費科技",
-        "price": 347.41,
-        "chg1d": 0.16,
-        "chg5d": -3.1,
-        "chg20d": 0.94,
-        "rs": -0.4,
+        "price": 345.87,
+        "chg1d": -0.28,
+        "chg5d": -3.53,
+        "chg20d": 0.49,
+        "rs": -0.27,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "MSFT",
         "name": "微軟",
         "sector": "雲端軟體",
-        "price": 452.61,
-        "chg1d": -3.1,
-        "chg5d": -8.16,
-        "chg20d": -15.55,
-        "rs": -7.6,
+        "price": 450.0,
+        "chg1d": -3.66,
+        "chg5d": -8.69,
+        "chg20d": -16.03,
+        "rs": -7.56,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "META",
         "name": "Meta",
         "sector": "社群AI",
-        "price": 633.56,
-        "chg1d": 0.96,
-        "chg5d": 0.73,
-        "chg20d": 4.71,
-        "rs": 2.2,
+        "price": 625.7,
+        "chg1d": -0.29,
+        "chg5d": -0.52,
+        "chg20d": 3.41,
+        "rs": 1.51,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "AMZN",
         "name": "亞馬遜",
         "sector": "雲端電商",
-        "price": 254.39,
-        "chg1d": -1.7,
-        "chg5d": 0.11,
-        "chg20d": -2.24,
-        "rs": -0.82,
+        "price": 254.52,
+        "chg1d": -1.65,
+        "chg5d": 0.16,
+        "chg20d": -2.19,
+        "rs": -0.2,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "GOOGL",
         "name": "Alphabet",
         "sector": "搜尋AI",
-        "price": 287.8,
-        "chg1d": -1.34,
-        "chg5d": 4.67,
-        "chg20d": 1.85,
-        "rs": 1.94,
+        "price": 285.39,
+        "chg1d": -2.17,
+        "chg5d": 3.79,
+        "chg20d": 1.0,
+        "rs": 1.66,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "AMD",
         "name": "超微",
         "sector": "半導體",
-        "price": 448.61,
-        "chg1d": -8.53,
-        "chg5d": 5.67,
-        "chg20d": 10.93,
-        "rs": 1.69,
+        "price": 451.14,
+        "chg1d": -8.01,
+        "chg5d": 6.27,
+        "chg20d": 11.56,
+        "rs": 2.83,
         "asOf": "2026-12-04"
       },
       {
         "symbol": "TSLA",
         "name": "特斯拉",
         "sector": "電動車",
-        "price": 413.01,
-        "chg1d": -2.77,
-        "chg5d": 3.25,
-        "chg20d": 20.17,
-        "rs": 5.45,
+        "price": 410.65,
+        "chg1d": -3.32,
+        "chg5d": 2.66,
+        "chg20d": 19.48,
+        "rs": 5.43,
         "asOf": "2026-12-04"
       }
     ]
