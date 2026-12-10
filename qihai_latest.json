@@ -1,13 +1,13 @@
 {
   "version": "3.0",
-  "generatedAt": "2026-12-10 11:55:45",
+  "generatedAt": "2026-12-10 19:28:02",
   "tw": {
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-11",
     "dayAsOf": "2026-12-10",
     "status": "LIVE",
-    "priceMode": "REALTIME",
-    "daySnapshotLabel": "即時盤中 (2026-12-10 11:55)",
-    "fullSnapshotLabel": "盤後定盤 (2026-12-09)",
+    "priceMode": "NIGHT_SNAPSHOT",
+    "daySnapshotLabel": "最新定盤 (2026-12-10 13:44)",
+    "fullSnapshotLabel": "夜盤快照 (2026-12-11 截 19:28)",
     "source": "FinMind v4 + TAIFEX/TWSE MIS 即時快照",
     "day": {
       "history": [
@@ -328,13 +328,13 @@
           "open": 39638.0,
           "high": 39736.0,
           "low": 38668.0,
-          "close": 39061.0,
+          "close": 38930.0,
           "range": 1068.0,
-          "volume": 40519,
-          "spotClose": 39067.22,
+          "volume": 108259,
+          "spotClose": 38880.12,
           "basisOpen": 529.41,
-          "basisClose": -6.22,
-          "basisDelta": -535.63
+          "basisClose": 49.88,
+          "basisDelta": -479.53
         }
       ],
       "weekly": [
@@ -653,10 +653,10 @@
           "open": 40223.0,
           "high": 40508.0,
           "low": 38281.0,
-          "close": 39061.0,
+          "close": 38930.0,
           "range": 2227.0,
-          "vwap": 39043.52,
-          "posPct": 35.0
+          "vwap": 39052.68,
+          "posPct": 29.1
         }
       ],
       "weeklySettle": [
@@ -975,10 +975,10 @@
           "open": 39638.0,
           "high": 39736.0,
           "low": 38668.0,
-          "close": 39061.0,
+          "close": 38930.0,
           "range": 1068.0,
-          "vwap": 39155.0,
-          "posPct": 36.8
+          "vwap": 39111.33,
+          "posPct": 24.5
         }
       ],
       "monthly": [
@@ -1033,10 +1033,10 @@
           "open": 40500.0,
           "high": 42587.0,
           "low": 34828.0,
-          "close": 39061.0,
+          "close": 38930.0,
           "range": 7759.0,
-          "vwap": 39098.83,
-          "posPct": 54.6
+          "vwap": 39098.11,
+          "posPct": 52.9
         }
       ],
       "intraday": [
@@ -1044,98 +1044,72 @@
           "t": "08:45",
           "price": 39638.0,
           "vwap": 39638.0,
-          "netDelta": -169
+          "netDelta": -872
         },
         {
           "t": "09:15",
           "price": 39682.41,
           "vwap": 39660.21,
-          "netDelta": -194
+          "netDelta": -1359
         },
         {
           "t": "09:45",
           "price": 39720.96,
           "vwap": 39673.98,
-          "netDelta": -220
+          "netDelta": -1674
         },
         {
           "t": "10:15",
           "price": 39622.61,
           "vwap": 39664.48,
-          "netDelta": -506
+          "netDelta": -2686
         },
         {
           "t": "10:45",
           "price": 39417.23,
           "vwap": 39625.92,
-          "netDelta": -997
+          "netDelta": -4243
         },
         {
           "t": "11:15",
           "price": 39244.24,
           "vwap": 39574.43,
-          "netDelta": -1426
+          "netDelta": -5635
         },
         {
           "t": "11:45",
           "price": 39051.43,
           "vwap": 39512.25,
-          "netDelta": -1893
+          "netDelta": -7128
         },
         {
           "t": "12:15",
           "price": 38828.8,
           "vwap": 39439.63,
-          "netDelta": -2416
+          "netDelta": -8773
         },
         {
           "t": "12:45",
-          "price": 38693.25,
-          "vwap": 39367.95,
-          "netDelta": -2773
+          "price": 38681.34,
+          "vwap": 39366.8,
+          "netDelta": -10035
         },
         {
           "t": "13:15",
-          "price": 38880.2,
-          "vwap": 39299.28,
-          "netDelta": -2335
+          "price": 38808.75,
+          "vwap": 39288.24,
+          "netDelta": -9801
         },
         {
           "t": "13:45",
-          "price": 39061.0,
-          "vwap": 39269.88,
-          "netDelta": -1917
+          "price": 38930.0,
+          "vwap": 39244.03,
+          "netDelta": -9620
         }
       ]
     },
     "full": {
       "history": [
-        {
-          "date": "2026-11-05",
-          "open": 43430.0,
-          "high": 44274.0,
-          "low": 41666.0,
-          "close": 41915.0,
-          "range": 2608.0,
-          "volume": 165369,
-          "spotClose": 41574.72,
-          "basisOpen": 346.87,
-          "basisClose": 340.28,
-          "basisDelta": -6.59
-        },
-        {
-          "date": "2026-11-06",
-          "open": 41990.0,
-          "high": 42298.0,
-          "low": 37694.0,
-          "close": 39786.0,
-          "range": 4604.0,
-          "volume": 232573,
-          "spotClose": 39701.64,
-          "basisOpen": -27.76,
-          "basisClose": 84.36,
-          "basisDelta": 112.12
-        },
         {
           "date": "2026-11-09",
           "open": 39742.0,
@@ -1434,6 +1408,32 @@
           "basisOpen": 123.34,
           "basisClose": -0.29,
           "basisDelta": -123.63
+        },
+        {
+          "date": "2026-12-10",
+          "open": 38669.0,
+          "high": 39736.0,
+          "low": 38527.0,
+          "close": 38930.0,
+          "range": 1209.0,
+          "volume": 109912,
+          "spotClose": 38880.12,
+          "basisOpen": 529.41,
+          "basisClose": 49.88,
+          "basisDelta": -479.53
+        },
+        {
+          "date": "2026-12-11",
+          "open": 39017.0,
+          "high": 39200.0,
+          "low": 38615.0,
+          "close": 39072.0,
+          "range": 585.0,
+          "volume": 10386,
+          "spotClose": 38880.12,
+          "basisOpen": 136.88,
+          "basisClose": 191.88,
+          "basisDelta": 55.0
         }
       ],
       "weekly": [
@@ -1746,35 +1746,19 @@
           "label": "12/07",
           "start": "2026-12-07",
           "end": "2026-12-11",
-          "lastDate": "2026-12-09",
-          "days": 3,
-          "daysLeft": 2,
+          "lastDate": "2026-12-11",
+          "days": 5,
+          "daysLeft": 0,
           "open": 40734.0,
           "high": 41176.0,
           "low": 38281.0,
-          "close": 38633.0,
+          "close": 39072.0,
           "range": 2895.0,
-          "vwap": 39147.15,
-          "posPct": 12.2
+          "vwap": 39122.22,
+          "posPct": 27.3
         }
       ],
       "weeklySettle": [
-        {
-          "week": "W結07/29",
-          "label": "07/29",
-          "start": "2026-07-23",
-          "end": "2026-07-29",
-          "lastDate": "2026-07-29",
-          "days": 5,
-          "daysLeft": 0,
-          "open": 44453.0,
-          "high": 45339.0,
-          "low": 39442.0,
-          "close": 40392.0,
-          "range": 5897.0,
-          "vwap": 42871.21,
-          "posPct": 16.1
-        },
         {
           "week": "W結08/05",
           "label": "08/05",
@@ -2078,6 +2062,22 @@
           "range": 4306.0,
           "vwap": 40098.1,
           "posPct": 8.2
+        },
+        {
+          "week": "W結12/16",
+          "label": "12/16",
+          "start": "2026-12-10",
+          "end": "2026-12-16",
+          "lastDate": "2026-12-11",
+          "days": 2,
+          "daysLeft": 5,
+          "open": 38669.0,
+          "high": 39736.0,
+          "low": 38527.0,
+          "close": 39072.0,
+          "range": 1209.0,
+          "vwap": 39055.53,
+          "posPct": 45.1
         }
       ],
       "monthly": [
@@ -2127,254 +2127,254 @@
           "contract": "TX 202612",
           "start": "2026-11-19",
           "end": "2026-12-16",
-          "days": 15,
-          "daysLeft": 7,
+          "days": 17,
+          "daysLeft": 5,
           "open": 40330.0,
           "high": 42587.0,
           "low": 33719.0,
-          "close": 38633.0,
+          "close": 39072.0,
           "range": 8868.0,
-          "vwap": 39069.74,
-          "posPct": 55.4
+          "vwap": 39068.94,
+          "posPct": 60.4
         }
       ],
       "intraday": [
         {
           "t": "15:00",
-          "price": 39100.0,
-          "vwap": 39100.0,
-          "netDelta": -289
+          "price": 39017.0,
+          "vwap": 39017.0,
+          "netDelta": 92
         },
         {
           "t": "18:00",
-          "price": 39127.88,
-          "vwap": 39113.94,
-          "netDelta": -328
+          "price": 38859.05,
+          "vwap": 38938.02,
+          "netDelta": -55
         },
         {
           "t": "21:30",
-          "price": 39150.95,
-          "vwap": 39122.33,
-          "netDelta": -375
+          "price": 38697.9,
+          "vwap": 38883.6,
+          "netDelta": -145
         },
         {
           "t": "00:00",
-          "price": 39065.78,
-          "vwap": 39111.88,
-          "netDelta": -995
+          "price": 38663.27,
+          "vwap": 38842.88,
+          "netDelta": -122
         },
         {
           "t": "03:00",
-          "price": 38896.94,
-          "vwap": 39078.36,
-          "netDelta": -2056
+          "price": 38771.52,
+          "vwap": 38831.75,
+          "netDelta": 29
         },
         {
           "t": "05:00",
-          "price": 38754.73,
-          "vwap": 39034.69,
-          "netDelta": -2977
+          "price": 38897.53,
+          "vwap": 38840.63,
+          "netDelta": 195
         },
         {
           "t": "08:45",
-          "price": 38596.22,
-          "vwap": 38982.57,
-          "netDelta": -3984
+          "price": 39012.67,
+          "vwap": 38861.08,
+          "netDelta": 352
         },
         {
           "t": "10:00",
-          "price": 38413.2,
-          "vwap": 38922.07,
-          "netDelta": -5120
+          "price": 39111.48,
+          "vwap": 38887.69,
+          "netDelta": 495
         },
         {
           "t": "11:30",
-          "price": 38304.39,
-          "vwap": 38862.75,
-          "netDelta": -5865
+          "price": 39182.63,
+          "vwap": 38916.01,
+          "netDelta": 612
         },
         {
           "t": "12:45",
-          "price": 38471.22,
-          "vwap": 38807.63,
-          "netDelta": -4651
+          "price": 39129.0,
+          "vwap": 38946.0,
+          "netDelta": 623
         },
         {
           "t": "13:45",
-          "price": 38633.0,
-          "vwap": 38786.08,
-          "netDelta": -3483
+          "price": 39072.0,
+          "vwap": 38961.55,
+          "netDelta": 629
         }
       ]
     },
     "institutional": {
-      "date": "2026-12-09",
-      "foreignOI": -97463,
-      "foreignChg": -378,
-      "trustOI": 96888,
-      "trustChg": -93,
-      "dealerOI": -1693,
-      "dealerChg": 97,
+      "date": "2026-12-10",
+      "foreignOI": -100001,
+      "foreignChg": -2538,
+      "trustOI": 99181,
+      "trustChg": 2293,
+      "dealerOI": -2287,
+      "dealerChg": -594,
       "pcRatio": null
     },
     "optionWall": {
-      "contract": "TXO 202612W2",
-      "asOf": "2026-12-09",
+      "contract": "TXO 202612",
+      "asOf": "2026-12-10",
       "source": "FinMind TXO (含 ΔOI)",
       "hasDelta": true,
-      "totalCallOI": 114335,
-      "totalPutOI": 61528,
-      "pcRatioContract": 53.8,
+      "totalCallOI": 55953,
+      "totalPutOI": 43205,
+      "pcRatioContract": 77.2,
       "topCalls": [
         {
+          "strike": 40000,
+          "oi": 1484,
+          "chg": 173,
+          "dist": 928
+        },
+        {
           "strike": 39000,
-          "oi": 5464,
-          "chg": 2611,
-          "dist": 367
+          "oi": 404,
+          "chg": 58,
+          "dist": -72
         },
         {
-          "strike": 39500,
-          "oi": 4377,
-          "chg": 726,
-          "dist": 867
-        },
-        {
-          "strike": 39200,
-          "oi": 4219,
-          "chg": 744,
-          "dist": 567
+          "strike": 38800,
+          "oi": 203,
+          "chg": -2,
+          "dist": -272
         }
       ],
       "topPuts": [
         {
           "strike": 38000,
-          "oi": 5182,
-          "chg": 2801,
-          "dist": -633
+          "oi": 1605,
+          "chg": 740,
+          "dist": -1072
         },
         {
-          "strike": 38600,
-          "oi": 4074,
-          "chg": 3904,
-          "dist": -33
+          "strike": 39000,
+          "oi": 809,
+          "chg": 49,
+          "dist": -72
         },
         {
           "strike": 38500,
-          "oi": 3537,
-          "chg": 2502,
-          "dist": -133
+          "oi": 799,
+          "chg": 280,
+          "dist": -572
         }
       ],
       "maxCallAdd": {
-        "strike": 39000,
-        "oi": 5464,
-        "chg": 2611,
-        "dist": 367
+        "strike": 40000,
+        "oi": 1484,
+        "chg": 173,
+        "dist": 928
       },
       "maxPutAdd": {
-        "strike": 38600,
-        "oi": 4074,
-        "chg": 3904,
-        "dist": -33
+        "strike": 38000,
+        "oi": 1605,
+        "chg": 740,
+        "dist": -1072
       },
       "profile": [
         {
-          "strike": 38350,
-          "callOI": 85,
-          "putOI": 833,
-          "callChg": 28,
-          "putChg": 749
-        },
-        {
-          "strike": 38400,
-          "callOI": 267,
-          "putOI": 1322,
-          "callChg": 175,
-          "putChg": 1099
-        },
-        {
-          "strike": 38450,
-          "callOI": 239,
-          "putOI": 1201,
-          "callChg": 166,
-          "putChg": 1094
-        },
-        {
-          "strike": 38500,
-          "callOI": 4023,
-          "putOI": 3537,
-          "callChg": 406,
-          "putChg": 2502
-        },
-        {
-          "strike": 38550,
-          "callOI": 347,
-          "putOI": 785,
-          "callChg": 246,
-          "putChg": 627
-        },
-        {
-          "strike": 38600,
-          "callOI": 1054,
-          "putOI": 4074,
-          "callChg": 922,
-          "putChg": 3904
-        },
-        {
-          "strike": 38650,
-          "callOI": 1378,
-          "putOI": 1245,
-          "callChg": 1288,
-          "putChg": 1147
-        },
-        {
-          "strike": 38700,
-          "callOI": 2148,
-          "putOI": 934,
-          "callChg": 1994,
-          "putChg": 568
-        },
-        {
           "strike": 38750,
-          "callOI": 1391,
-          "putOI": 323,
-          "callChg": 1206,
-          "putChg": 176
+          "callOI": 31,
+          "putOI": 6,
+          "callChg": 0,
+          "putChg": 3
         },
         {
           "strike": 38800,
-          "callOI": 2366,
-          "putOI": 576,
-          "callChg": 2188,
-          "putChg": 275
+          "callOI": 203,
+          "putOI": 565,
+          "callChg": -2,
+          "putChg": 42
         },
         {
           "strike": 38850,
-          "callOI": 1270,
-          "putOI": 288,
-          "callChg": 1136,
-          "putChg": 138
+          "callOI": 20,
+          "putOI": 21,
+          "callChg": -1,
+          "putChg": 19
         },
         {
           "strike": 38900,
-          "callOI": 1690,
-          "putOI": 449,
-          "callChg": 1369,
-          "putChg": -99
+          "callOI": 40,
+          "putOI": 250,
+          "callChg": 5,
+          "putChg": 98
         },
         {
           "strike": 38950,
-          "callOI": 781,
-          "putOI": 287,
-          "callChg": 550,
-          "putChg": 108
+          "callOI": 25,
+          "putOI": 35,
+          "callChg": 0,
+          "putChg": 33
+        },
+        {
+          "strike": 39000,
+          "callOI": 404,
+          "putOI": 809,
+          "callChg": 58,
+          "putChg": 49
+        },
+        {
+          "strike": 39050,
+          "callOI": 15,
+          "putOI": 14,
+          "callChg": 5,
+          "putChg": 9
+        },
+        {
+          "strike": 39100,
+          "callOI": 64,
+          "putOI": 79,
+          "callChg": 18,
+          "putChg": 21
+        },
+        {
+          "strike": 39150,
+          "callOI": 30,
+          "putOI": 28,
+          "callChg": 20,
+          "putChg": 20
+        },
+        {
+          "strike": 39200,
+          "callOI": 59,
+          "putOI": 69,
+          "callChg": 8,
+          "putChg": 17
+        },
+        {
+          "strike": 39250,
+          "callOI": 28,
+          "putOI": 17,
+          "callChg": 25,
+          "putChg": 14
+        },
+        {
+          "strike": 39300,
+          "callOI": 54,
+          "putOI": 104,
+          "callChg": 8,
+          "putChg": 21
+        },
+        {
+          "strike": 39350,
+          "callOI": 32,
+          "putOI": 23,
+          "callChg": 25,
+          "putChg": 22
         }
       ]
     }
   },
   "us": {
     "asOf": "2026-12-10",
-    "snapshotLabel": "即時/最新 (12/10 11:45)",
+    "snapshotLabel": "即時/最新 (12/10 19:18)",
     "status": "LIVE",
     "source": "Yahoo Finance Chart API v8 (含即時報價)",
     "nq": {
@@ -2716,18 +2716,18 @@
           "basisDelta": -87.23
         },
         {
-          "ts": 1796874348,
+          "ts": 1796878800,
           "date": "2026-12-10",
           "open": 27014.5,
           "high": 27058.0,
           "low": 26324.25,
-          "close": 26621.75,
+          "close": 26717.75,
           "range": 733.75,
-          "volume": 75256,
+          "volume": 135308,
           "spotClose": 26852.44,
           "basisOpen": 440.79,
-          "basisClose": -230.69,
-          "basisDelta": -671.48
+          "basisClose": -134.69,
+          "basisDelta": -575.48
         }
       ],
       "weekly": [
@@ -3046,10 +3046,10 @@
           "open": 26923.75,
           "high": 27120.0,
           "low": 26310.0,
-          "close": 26621.75,
+          "close": 26717.75,
           "range": 810.0,
-          "vwap": 26683.25,
-          "posPct": 38.5
+          "vwap": 26684.94,
+          "posPct": 50.3
         }
       ],
       "monthly": [
@@ -3057,15 +3057,15 @@
           "contract": "NQ 202603",
           "start": "2025-12-20",
           "end": "2026-03-20",
-          "days": 10,
+          "days": 9,
           "daysLeft": 0,
-          "open": 24435.25,
+          "open": 24981.5,
           "high": 25217.5,
-          "low": 24000.0,
+          "low": 24108.75,
           "close": 24291.78,
-          "range": 1217.5,
-          "vwap": 24665.36,
-          "posPct": 24.0
+          "range": 1108.75,
+          "vwap": 24661.92,
+          "posPct": 16.5
         },
         {
           "contract": "NQ 202606",
@@ -3104,108 +3104,108 @@
           "open": 29938.0,
           "high": 31616.5,
           "low": 24976.5,
-          "close": 26621.75,
+          "close": 26717.75,
           "range": 6640.0,
-          "vwap": 28575.82,
-          "posPct": 24.8
+          "vwap": 28573.21,
+          "posPct": 26.2
         }
       ],
       "intraday": [
         {
-          "t": "08:15",
-          "price": 26951.25,
-          "vwap": 26969.83,
-          "netDelta": -1429
+          "t": "15:45",
+          "price": 26595.0,
+          "vwap": 26615.0,
+          "netDelta": -1445
         },
         {
-          "t": "08:30",
-          "price": 26922.25,
-          "vwap": 26955.24,
-          "netDelta": -2871
+          "t": "16:00",
+          "price": 26591.75,
+          "vwap": 26607.29,
+          "netDelta": -3416
         },
         {
-          "t": "08:45",
-          "price": 26808.0,
-          "vwap": 26903.63,
-          "netDelta": -6072
+          "t": "16:15",
+          "price": 26547.5,
+          "vwap": 26592.84,
+          "netDelta": -4989
         },
         {
-          "t": "09:00",
-          "price": 26703.75,
-          "vwap": 26843.3,
-          "netDelta": -11127
+          "t": "16:30",
+          "price": 26508.5,
+          "vwap": 26572.54,
+          "netDelta": -6661
         },
         {
-          "t": "09:15",
-          "price": 26639.75,
-          "vwap": 26786.1,
-          "netDelta": -14756
+          "t": "16:45",
+          "price": 26538.5,
+          "vwap": 26562.42,
+          "netDelta": -4738
         },
         {
-          "t": "09:30",
-          "price": 26455.75,
-          "vwap": 26698.72,
-          "netDelta": -23389
+          "t": "17:00",
+          "price": 26547.5,
+          "vwap": 26561.36,
+          "netDelta": -5927
         },
         {
-          "t": "09:45",
-          "price": 26436.75,
-          "vwap": 26622.85,
-          "netDelta": -18797
+          "t": "17:15",
+          "price": 26571.5,
+          "vwap": 26561.73,
+          "netDelta": -5201
         },
         {
-          "t": "10:00",
-          "price": 26467.0,
-          "vwap": 26603.78,
-          "netDelta": -17508
+          "t": "17:30",
+          "price": 26603.75,
+          "vwap": 26563.44,
+          "netDelta": -3440
         },
         {
-          "t": "10:15",
-          "price": 26497.25,
-          "vwap": 26594.55,
-          "netDelta": -16538
+          "t": "17:45",
+          "price": 26560.75,
+          "vwap": 26564.54,
+          "netDelta": -5083
         },
         {
-          "t": "10:30",
-          "price": 26555.5,
-          "vwap": 26591.02,
-          "netDelta": -15577
+          "t": "18:00",
+          "price": 26571.0,
+          "vwap": 26565.66,
+          "netDelta": -5817
         },
         {
-          "t": "10:45",
-          "price": 26598.0,
-          "vwap": 26590.39,
-          "netDelta": -14252
+          "t": "18:15",
+          "price": 26615.0,
+          "vwap": 26568.18,
+          "netDelta": -4941
         },
         {
-          "t": "11:00",
-          "price": 26587.5,
-          "vwap": 26590.4,
-          "netDelta": -14692
+          "t": "18:30",
+          "price": 26609.25,
+          "vwap": 26570.7,
+          "netDelta": -6172
         },
         {
-          "t": "11:15",
-          "price": 26609.5,
-          "vwap": 26590.77,
-          "netDelta": -13400
+          "t": "18:45",
+          "price": 26634.5,
+          "vwap": 26573.24,
+          "netDelta": -5245
         },
         {
-          "t": "11:30",
-          "price": 26612.75,
-          "vwap": 26591.29,
-          "netDelta": -12738
+          "t": "19:00",
+          "price": 26699.75,
+          "vwap": 26581.05,
+          "netDelta": -4005
         },
         {
-          "t": "11:45",
-          "price": 26615.5,
-          "vwap": 26591.33,
-          "netDelta": -12740
+          "t": "19:15",
+          "price": 26708.75,
+          "vwap": 26582.77,
+          "netDelta": -4098
         },
         {
-          "t": "11:45",
-          "price": 26621.75,
-          "vwap": 26591.38,
-          "netDelta": -12740
+          "t": "19:18",
+          "price": 26717.75,
+          "vwap": 26583.22,
+          "netDelta": -4098
         }
       ]
     },
@@ -3218,7 +3218,7 @@
         "chg1d": 2.28,
         "chg5d": -12.46,
         "chg20d": -21.36,
-        "rs": -5.46,
+        "rs": -5.81,
         "asOf": "2026-12-09"
       },
       {
@@ -3229,7 +3229,7 @@
         "chg1d": 1.12,
         "chg5d": -7.87,
         "chg20d": -13.88,
-        "rs": -2.45,
+        "rs": -2.8,
         "asOf": "2026-12-09"
       },
       {
@@ -3240,7 +3240,7 @@
         "chg1d": 1.39,
         "chg5d": -7.05,
         "chg20d": -4.7,
-        "rs": 0.24,
+        "rs": -0.11,
         "asOf": "2026-12-09"
       },
       {
@@ -3251,7 +3251,7 @@
         "chg1d": -0.5,
         "chg5d": 0.38,
         "chg20d": 1.08,
-        "rs": 3.53,
+        "rs": 3.18,
         "asOf": "2026-12-09"
       },
       {
@@ -3262,7 +3262,7 @@
         "chg1d": -3.98,
         "chg5d": -3.91,
         "chg20d": -14.12,
-        "rs": -3.16,
+        "rs": -3.51,
         "asOf": "2026-12-09"
       },
       {
@@ -3273,7 +3273,7 @@
         "chg1d": -1.43,
         "chg5d": 0.75,
         "chg20d": 1.52,
-        "rs": 3.4,
+        "rs": 3.05,
         "asOf": "2026-12-09"
       },
       {
@@ -3284,7 +3284,7 @@
         "chg1d": -0.72,
         "chg5d": -1.87,
         "chg20d": -4.92,
-        "rs": 1.15,
+        "rs": 0.8,
         "asOf": "2026-12-09"
       },
       {
@@ -3295,7 +3295,7 @@
         "chg1d": -0.71,
         "chg5d": -3.12,
         "chg20d": -1.68,
-        "rs": 1.53,
+        "rs": 1.18,
         "asOf": "2026-12-09"
       },
       {
@@ -3306,7 +3306,7 @@
         "chg1d": 4.51,
         "chg5d": -4.35,
         "chg20d": -15.02,
-        "rs": -0.15,
+        "rs": -0.5,
         "asOf": "2026-12-09"
       },
       {
@@ -3317,7 +3317,7 @@
         "chg1d": -4.3,
         "chg5d": -17.8,
         "chg20d": -8.1,
-        "rs": -6.65,
+        "rs": -7.0,
         "asOf": "2026-12-09"
       }
     ]
