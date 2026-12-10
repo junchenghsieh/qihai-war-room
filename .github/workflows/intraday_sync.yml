@@ -1,0 +1,50 @@
+name: Intraday TXF 5-Min Sync
+
+on:
+  schedule:
+    # 台灣日盤 08:45 ~ 13:45 (UTC 00:45 ~ 05:45，週一至週五)
+    - cron: '45,50,55 0 * * 1-5'
+    - cron: '*/5 1-4 * * 1-5'
+    - cron: '0-45/5 5 * * 1-5'
+    # 若為 Public Repo 想連夜盤一起跑 (台灣 15:00 ~ 隔日 05:00 = UTC 07:00 ~ 21:00)，取消下方兩行註解：
+    # - cron: '*/5 7-20 * * 1-5'
+    # - cron: '0 21 * * 1-5'
+  workflow_dispatch: # 支援手動一鍵測試，或由 cron-job.org 準點觸發
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Fetch TXF Intraday Quote
+        run: python sync_intraday.py
+
+      - name: Commit and Push if Changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qihai_intraday.json
+          if git diff --staged --quiet; then
+            echo "報價無變動，略過 commit"
+          else
+            git commit -m "chore(intraday): update TXF quote [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
