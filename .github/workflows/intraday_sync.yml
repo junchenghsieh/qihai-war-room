@@ -44,7 +44,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "報價無變動，略過 commit"
           else
-            git commit -m "chore(intraday): update TXF quote [skip ci]"
+            git commit -m "chore(intraday): update TXF quote"
             git pull --rebase origin main
             git push
           fi
