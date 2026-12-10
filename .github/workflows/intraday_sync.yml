@@ -2,13 +2,7 @@ name: Intraday TXF 5-Min Sync
 
 on:
   schedule:
-    # 台灣日盤 08:45 ~ 13:45 (UTC 00:45 ~ 05:45，週一至週五)
-    - cron: '45,50,55 0 * * 1-5'
-    - cron: '*/5 1-4 * * 1-5'
-    - cron: '0-45/5 5 * * 1-5'
-    # 台灣夜盤 15:00 ~ 隔日 05:00 (UTC 07:00 ~ 21:00，週一至週五)
-    - cron: '*/5 7-20 * * 1-5'
-    - cron: '0 21 * * 1-5'
+    - cron: '*/5 * * * 1-5'
   workflow_dispatch:
 
 permissions:
