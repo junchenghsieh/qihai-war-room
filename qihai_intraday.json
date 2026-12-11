@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 00:20:29",
+  "updatedAt": "2026-12-12 00:25:33",
   "tradingCycle": "2026-12-14",
   "activeSession": "night",
   "source": "taifex",
@@ -15,21 +15,29 @@
   },
   "night": {
     "open": 36659.0,
-    "high": 37315.0,
+    "high": 37400.0,
     "low": 36180.0,
-    "close": 37282.0,
+    "close": 37358.0,
     "ref": 36659.0,
-    "volume": 35667
+    "volume": 36364
   },
   "full": {
     "open": 36659.0,
-    "high": 37315.0,
+    "high": 37400.0,
     "low": 36180.0,
-    "close": 37282.0,
+    "close": 37358.0,
     "ref": 36659.0,
-    "volume": 35874
+    "volume": 36571
   },
   "history": [
+    {
+      "time": "00:25",
+      "session": "night",
+      "close": 37358.0,
+      "high": 37400.0,
+      "low": 36180.0,
+      "range": 1220.0
+    },
     {
       "time": "00:20",
       "session": "night",
@@ -117,14 +125,6 @@
       "high": 37074.0,
       "low": 36180.0,
       "range": 894.0
-    },
-    {
-      "time": "23:25",
-      "session": "night",
-      "close": 36992.0,
-      "high": 37057.0,
-      "low": 36180.0,
-      "range": 877.0
     }
   ]
 }
