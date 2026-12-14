@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14 22:45:34",
+  "updatedAt": "2026-12-14 22:50:33",
   "tradingCycle": "2026-12-15",
   "activeSession": "night",
-  "source": "tradingview",
-  "symbol": "TXF1!",
-  "name": "台指期近一 (TV)",
+  "source": "taifex",
+  "symbol": "TXFL6-M",
+  "name": "臺指期126",
   "day": {
     "open": 37300.0,
     "high": 37300.0,
@@ -15,21 +15,29 @@
   },
   "night": {
     "open": 37300.0,
-    "high": 37550.0,
-    "low": 37204.0,
-    "close": 37345.0,
-    "ref": 37104.0,
-    "volume": 7178
+    "high": 37719.0,
+    "low": 37023.0,
+    "close": 37653.0,
+    "ref": 37300.0,
+    "volume": 19591
   },
   "full": {
     "open": 37300.0,
-    "high": 37550.0,
-    "low": 37204.0,
-    "close": 37345.0,
-    "ref": 37104.0,
-    "volume": 7408
+    "high": 37719.0,
+    "low": 37023.0,
+    "close": 37653.0,
+    "ref": 37300.0,
+    "volume": 19821
   },
   "history": [
+    {
+      "time": "22:50",
+      "session": "night",
+      "close": 37653.0,
+      "high": 37719.0,
+      "low": 37023.0,
+      "range": 696.0
+    },
     {
       "time": "22:45",
       "session": "night",
@@ -114,14 +122,6 @@
       "time": "21:55",
       "session": "night",
       "close": 37308.0,
-      "high": 37550.0,
-      "low": 37023.0,
-      "range": 527.0
-    },
-    {
-      "time": "21:50",
-      "session": "night",
-      "close": 37338.0,
       "high": 37550.0,
       "low": 37023.0,
       "range": 527.0
