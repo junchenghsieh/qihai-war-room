@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>期海戰情室 v2.3｜日・週・月全週期振幅與雲端 5 分鐘壘包系統</title>
+  <title>期海戰情室 v2.4｜台指・小那・美股權值 5m 雲端量化戰情系統</title>
   <style>
     /* ==========================================================================
-       期海戰情室 v2.3 - 零外部依賴機構級深色量化終端樣式表
-       台股慣例：紅漲 (#ef4444) / 綠跌 (#10b981) / 琥珀金 (#f59e0b) / 電光青 (#38bdf8)
+       期海戰情室 v2.4 - 零外部依賴機構級深色量化終端樣式表
+       色彩規範：深海海軍藍 #0a0f18 / 卡片 #111927 / 細邊框 #1c2940
+       台股慣例：紅漲 (#f43f5e / #ef4444) / 綠跌 (#10b981 / #34d399) / 琥珀金 (#f59e0b) / 電光青 (#38bdf8)
        ========================================================================== */
     :root {
-      --bg-body: #0b111b;
+      --bg-body: #0a0f18;
       --bg-card: #111927;
       --bg-card-2: #162032;
-      --bg-input: #090e17;
-      --border: #1f2d42;
-      --border-light: #2d405c;
+      --bg-input: #080c14;
+      --border: #1c2940;
+      --border-light: #2b3e5c;
       --text-main: #f1f5f9;
       --text-sub: #94a3b8;
       --text-muted: #64748b;
 
       --bull: #ef4444;
       --bull-light: #f87171;
+      --bull-rose: #f43f5e;
       --bull-bg: rgba(239, 68, 68, 0.14);
       --bull-border: rgba(239, 68, 68, 0.42);
 
@@ -63,12 +65,12 @@
 
     .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    /* 頂部雙雲端遙測列 */
+    /* 頂部全域遙測列 */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(11, 17, 27, 0.94);
+      background: rgba(10, 15, 24, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
@@ -79,11 +81,11 @@
       gap: 10px;
     }
 
-    .brand-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 7px; }
+    .brand-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
 
     .sync-pill {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
       border: 1px solid var(--amber-border); background: var(--amber-bg); color: var(--amber-light);
       white-space: nowrap;
@@ -91,13 +93,13 @@
     .sync-pill.live { border-color: var(--bear-border); background: var(--bear-bg); color: var(--bear-light); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 7px currentColor; flex-shrink: 0; }
     .sync-pill.live .dot { animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.85); } }
 
     .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .timer-box {
       display: flex; flex-direction: column; gap: 3px;
       background: var(--bg-card); border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm); padding: 4px 10px; min-width: 104px;
+      border-radius: var(--radius-sm); padding: 4px 10px; min-width: 102px;
     }
     .timer-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-sub); gap: 6px; }
     .timer-row strong { color: var(--cyan); font-size: 12.5px; }
@@ -129,10 +131,10 @@
     .pill-btn:hover { color: var(--text-main); }
     .pill-btn.active { background: #1e2d45; color: var(--cyan); }
 
-    /* 6 大分頁導覽列 (手機橫向滑動) */
+    /* 6 大分頁導覽列 */
     .nav-tabs {
       display: flex; gap: 4px; padding: 8px 16px 0;
-      background: #0e1523; border-bottom: 1px solid var(--border);
+      background: #0d1421; border-bottom: 1px solid var(--border);
       overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     }
     .nav-tabs::-webkit-scrollbar { display: none; }
@@ -145,7 +147,7 @@
     .tab-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
     .tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
 
-    /* 主容器與面板 */
+    /* 主容器 */
     .container { max-width: 1480px; margin: 0 auto; padding: 14px 16px 48px; }
     .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
@@ -199,24 +201,33 @@
     .metric-val { font-size: 17px; font-weight: 700; }
     .metric-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
 
-    /* 輸入元件 */
+    /* 行內輸入元件 */
     .input-num {
       background: var(--bg-input); border: 1px solid var(--border-light);
       color: var(--text-main); font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-      padding: 4px 7px; border-radius: 5px; width: 82px; outline: none;
+      padding: 4px 7px; border-radius: 5px; width: 100%; outline: none;
     }
     .input-num:focus { border-color: var(--cyan); }
+    .input-sm { width: 76px; padding: 3px 6px; font-size: 12px; }
+
+    .chk-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--text-main); cursor: pointer;
+      background: var(--bg-card-2); border: 1px solid var(--border-light);
+      padding: 5px 10px; border-radius: var(--radius-sm); user-select: none;
+    }
+    .chk-toggle input { width: 14px; height: 14px; accent-color: var(--cyan); cursor: pointer; }
 
     /* 進度條 */
     .progress-track { width: 100%; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    /* 壘包 4 格卡片 */
+    /* 壘包卡片 */
     .base-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
     .base-card { background: var(--bg-card-2); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 10px 12px; }
     .base-card.bull-hold { background: var(--bull-bg); border-color: var(--bull-border); box-shadow: 0 0 12px rgba(239,68,68,0.12); }
     .base-card.bear-hold { background: var(--bear-bg); border-color: var(--bear-border); box-shadow: 0 0 12px rgba(16,185,129,0.12); }
-    .base-card.retest { background: var(--amber-bg); border-color: var(--amber-border); }
+    .base-card.near { background: var(--amber-bg); border-color: var(--amber-border); }
     .base-price { font-size: 18px; font-weight: 800; margin: 4px 0; }
 
     /* 表格 */
@@ -230,12 +241,13 @@
     tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
     tbody tr.active-row { background: rgba(56, 189, 248, 0.08); }
 
-    /* 互動式 Canvas 容器與浮動 Tooltip */
+    /* Canvas 容器與浮動 Tooltip */
     .canvas-box {
       width: 100%; height: 340px; background: var(--bg-input);
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
       position: relative; overflow: hidden;
     }
+    .canvas-box.tall { height: 290px; }
     canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
 
     .chart-tooltip {
@@ -243,29 +255,14 @@
       background: rgba(15, 23, 42, 0.96); border: 1px solid var(--cyan-border);
       border-radius: var(--radius-sm); padding: 8px 11px; font-size: 11.5px;
       color: var(--text-main); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      display: none; z-index: 20; min-width: 185px;
+      display: none; z-index: 20; min-width: 190px;
     }
 
-    /* OI 水平條圖 */
-    .oi-row {
-      display: grid; grid-template-columns: 64px 1fr 78px 1fr 64px;
-      align-items: center; gap: 8px; padding: 5px 8px; font-size: 12px; border-bottom: 1px solid var(--border);
-    }
-    .oi-row.vacuum { background: rgba(56, 189, 248, 0.07); }
-    .oi-row.current-zone { background: rgba(245, 158, 11, 0.14); border: 1px solid var(--amber-border); border-radius: 5px; }
-    .oi-bar-left { display: flex; justify-content: flex-end; }
-    .oi-bar-right { display: flex; justify-content: flex-start; }
-    .oi-call { height: 14px; background: var(--bull); border-radius: 3px 0 0 3px; min-width: 2px; }
-    .oi-put { height: 14px; background: var(--bear); border-radius: 0 3px 3px 0; min-width: 2px; }
+    /* 美股 H-L 位置微條 */
+    .hl-bar-wrap { width: 84px; height: 6px; background: #1e293b; border-radius: 999px; position: relative; display: inline-block; vertical-align: middle; }
+    .hl-bar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); position: absolute; top: -1px; transform: translateX(-50%); box-shadow: 0 0 6px var(--cyan); }
 
-    /* 檢核清單與程式碼區 */
-    .check-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 9px 11px; background: var(--bg-card-2); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); margin-bottom: 8px; cursor: pointer;
-    }
-    .check-item input { margin-top: 3px; width: 15px; height: 15px; accent-color: var(--cyan); }
-
+    /* 程式碼與戰報區 */
     textarea.code-box {
       width: 100%; min-height: 220px; background: var(--bg-input);
       border: 1px solid var(--border-light); border-radius: var(--radius-sm);
@@ -273,9 +270,6 @@
       line-height: 1.5; padding: 10px; resize: vertical; outline: none;
     }
     textarea.code-box:focus { border-color: var(--cyan); }
-
-    .collapsible { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-light); }
-    .collapsible.open { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .toast {
       position: fixed; right: 16px; bottom: 16px; z-index: 100;
@@ -286,7 +280,7 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* 響應式斷點 (iPhone & 平板適配) */
+    /* 響應式斷點 (iPhone Safari & 平板) */
     @media (max-width: 1140px) {
       .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -299,174 +293,164 @@
       .topbar { padding: 8px 12px; }
       .brand-title { font-size: 14.5px; }
       .container { padding: 10px 12px 36px; }
-      .canvas-box { height: 290px; }
-      .oi-row { grid-template-columns: 50px 1fr 68px 1fr 50px; gap: 4px; font-size: 11px; }
+      .canvas-box { height: 280px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部全域遙測與雙雲端同步列 -->
+  <!-- 頂部全域遙測與雙雲端狀態列 -->
   <header class="topbar">
     <div class="brand-group">
       <div class="brand-title">
         <span>期海戰情室</span>
-        <span class="badge badge-cyan num">v2.3</span>
+        <span class="badge badge-cyan num">v2.4</span>
       </div>
-      <div id="badgeIntra" class="sync-pill">
-        <span class="dot"></span>
-        <span id="badgeIntraText">盤中 5m：連線中...</span>
-      </div>
-      <div id="badgeLatest" class="sync-pill">
-        <span class="dot"></span>
-        <span id="badgeLatestText">盤後大數據：連線中...</span>
-      </div>
+      <div id="pillTxf" class="sync-pill"><span class="dot"></span><span id="pillTxfText">盤中 5m：連線中...</span></div>
+      <div id="pillUs" class="sync-pill"><span class="dot"></span><span id="pillUsText">美股 5m：連線中...</span></div>
+      <div id="pillLatest" class="sync-pill"><span class="dot"></span><span id="pillLatestText">盤後大數據：連線中...</span></div>
     </div>
 
     <div class="topbar-right">
-      <div class="pill-group" id="globalSessionPills">
-        <button class="pill-btn active" data-gs="day" onclick="setGlobalSession('day')">日盤</button>
-        <button class="pill-btn" data-gs="full" onclick="setGlobalSession('full')">全盤</button>
-      </div>
       <div class="timer-box">
-        <div class="timer-row">
-          <span>下次同步</span>
-          <strong id="countdownText" class="num">05:00</strong>
-        </div>
+        <div class="timer-row"><span>下次同步</span><strong id="countdownText" class="num">05:00</strong></div>
         <div class="timer-bar"><div id="countdownBar" class="timer-bar-fill" style="width:100%;"></div></div>
       </div>
       <button class="btn btn-cyan" onclick="syncAllCloud(true)">立即同步</button>
     </div>
   </header>
 
-  <!-- 6 大分頁導覽列 -->
+  <!-- 6 大整合分頁導覽列 -->
   <nav class="nav-tabs" id="navTabs">
-    <button class="tab-btn active" data-tab="tab1">🎯 盤中壘包戰情</button>
+    <button class="tab-btn active" data-tab="tab1">🎯 盤中 5m 壘包看板</button>
     <button class="tab-btn" data-tab="tab2">📈 日振幅統計與圖表</button>
-    <button class="tab-btn" data-tab="tab3">📅 月合約與月振幅</button>
-    <button class="tab-btn" data-tab="tab4">📊 週振幅統計</button>
-    <button class="tab-btn" data-tab="tab5">🏛️ 籌碼與美股共振</button>
-    <button class="tab-btn" data-tab="tab6">⚙️ 雲端診斷與戰報</button>
+    <button class="tab-btn" data-tab="tab3">📊 週振幅統計</button>
+    <button class="tab-btn" data-tab="tab4">📅 月合約與月振幅</button>
+    <button class="tab-btn" data-tab="tab5">🇺🇸 美股 5m 共振＆籌碼</button>
+    <button class="tab-btn" data-tab="tab6">⚙️ 雲端診斷＆戰報</button>
   </nav>
 
   <main class="container">
 
     <!-- ========================================================================
-         TAB 1：🎯 盤中壘包戰情
+         TAB 1：盤中 5m 壘包看板 (台指日/全/夜 + 小那 NQ)
          ======================================================================== -->
     <section id="tab1" class="tab-panel active">
-      <!-- 日 / 週 / 月 多週期振幅消耗率總覽 -->
-      <div class="grid-3" style="margin-bottom:14px;">
-        <div class="metric-box clickable" onclick="switchTab('tab2')">
-          <div class="metric-label"><span>今日日振幅消耗 (點看日統計 ↗)</span><span id="mtfDayPct" class="num text-amber" style="font-weight:700;">--%</span></div>
-          <div id="mtfDayVal" class="num" style="font-size:14px; font-weight:700;">-- / -- 點</div>
-          <div class="progress-track"><div id="mtfDayBar" class="progress-fill" style="width:0%; background:var(--cyan);"></div></div>
-        </div>
-        <div class="metric-box clickable" onclick="switchTab('tab4')">
-          <div class="metric-label"><span>本週振幅消耗 (點看週統計 ↗)</span><span id="mtfWeekPct" class="num text-amber" style="font-weight:700;">--%</span></div>
-          <div id="mtfWeekVal" class="num" style="font-size:14px; font-weight:700;">-- / -- 點</div>
-          <div class="progress-track"><div id="mtfWeekBar" class="progress-fill" style="width:0%; background:var(--amber);"></div></div>
-        </div>
-        <div class="metric-box clickable" onclick="switchTab('tab3')">
-          <div class="metric-label"><span>本月合約消耗 (點看月合約 ↗)</span><span id="mtfMonthPct" class="num text-bull" style="font-weight:700;">--%</span></div>
-          <div id="mtfMonthVal" class="num" style="font-size:14px; font-weight:700;">-- / -- 點</div>
-          <div class="progress-track"><div id="mtfMonthBar" class="progress-fill" style="width:0%; background:var(--bull);"></div></div>
+      <!-- 標的切換與工具列 -->
+      <div class="card" style="padding:10px 14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div class="pill-group" id="t1AssetPills">
+            <button class="pill-btn active" data-a="day" onclick="setT1Asset('day')">台指日盤 (Day)</button>
+            <button class="pill-btn" data-a="full" onclick="setT1Asset('full')">台指全盤 (Full)</button>
+            <button class="pill-btn" data-a="night" onclick="setT1Asset('night')">台指夜盤 (Night)</button>
+            <button class="pill-btn" data-a="nq" onclick="setT1Asset('nq')">小那即時 (NQ)</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <button id="btnSim" class="btn" onclick="toggleSimMode()">模擬 5m 跳動：關</button>
+            <button class="btn" onclick="restoreCloudQuote()">恢復雲端數據</button>
+          </div>
         </div>
       </div>
 
-      <!-- 盤中即時報價與控制卡 -->
+      <!-- 即時 OHLCV 編輯與振幅進度卡 -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span id="t1Symbol" class="badge badge-cyan num">TXFL6-F</span>
-            <span id="t1HeroPrice" class="num" style="font-size:21px; font-weight:800;">--</span>
+            <span id="t1SymbolBadge" class="badge badge-cyan num">TXFL6-F</span>
+            <span id="t1HeroPrice" class="num" style="font-size:22px; font-weight:800;">--</span>
             <span id="t1HeroChg" class="badge badge-muted num">--</span>
-            <span id="t1Updated" class="text-sub num" style="font-size:11.5px;">--</span>
+            <span id="t1PhaseBadge" class="badge badge-muted">--</span>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <div class="pill-group" id="t1SessionPills">
-              <button class="pill-btn active" data-s="day" onclick="setIntradaySession('day')">日盤</button>
-              <button class="pill-btn" data-s="full" onclick="setIntradaySession('full')">全盤</button>
-              <button class="pill-btn" data-s="night" onclick="setIntradaySession('night')">夜盤</button>
-            </div>
-            <button id="btnSim" class="btn" onclick="toggleSimMode()">模擬 5m：關</button>
-            <button class="btn" onclick="toggleManualRow()">手動試算</button>
-          </div>
+          <span id="t1UpdateLabel" class="text-sub num" style="font-size:11.5px;">--</span>
         </div>
 
         <div class="grid-7">
-          <div class="metric-box"><div class="metric-label">開盤 (O)</div><div id="t1O" class="metric-val num">--</div></div>
-          <div class="metric-box"><div class="metric-label">最高 (H)</div><div id="t1H" class="metric-val num text-bull">--</div></div>
-          <div class="metric-box"><div class="metric-label">最低 (L)</div><div id="t1L" class="metric-val num text-bear">--</div></div>
-          <div class="metric-box"><div class="metric-label">現價 (C)</div><div id="t1C" class="metric-val num text-cyan">--</div></div>
-          <div class="metric-box"><div class="metric-label">成交量</div><div id="t1V" class="metric-val num">--</div></div>
           <div class="metric-box">
-            <div class="metric-label"><span>當下振幅</span><span id="t1RPct" class="num">--%</span></div>
-            <div id="t1R" class="metric-val num text-amber">--</div>
+            <div class="metric-label"><span>開盤 (O)</span><span class="text-muted">可編</span></div>
+            <input id="inO" type="number" step="any" class="input-num" onchange="onInlineQuoteEdit()" />
           </div>
           <div class="metric-box">
-            <div class="metric-label"><span>相對位階</span><span id="t1PosPct" class="num">--%</span></div>
-            <div id="t1PosLbl" style="font-size:12px; font-weight:700;">--</div>
-            <div class="progress-track"><div id="t1PosBar" class="progress-fill" style="width:50%; background:var(--cyan);"></div></div>
+            <div class="metric-label"><span>最高 (H)</span><span class="text-bull">多極</span></div>
+            <input id="inH" type="number" step="any" class="input-num text-bull" onchange="onInlineQuoteEdit()" />
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>最低 (L)</span><span class="text-bear">空極</span></div>
+            <input id="inL" type="number" step="any" class="input-num text-bear" onchange="onInlineQuoteEdit()" />
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>現價 (C)</span><span class="text-cyan">最新</span></div>
+            <input id="inC" type="number" step="any" class="input-num text-cyan" onchange="onInlineQuoteEdit()" />
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>成交量</span></div>
+            <div id="t1Vol" class="metric-val num">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>當下振幅</span><span id="t1RangePct" class="num">--%</span></div>
+            <div id="t1RangeVal" class="metric-val num text-amber">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>趨勢效率 ER</span><span id="t1ErLbl" class="num">--</span></div>
+            <div id="t1ErVal" class="metric-val num text-cyan">--</div>
           </div>
         </div>
 
-        <!-- 壘包基準切換列 -->
+        <!-- 振幅消耗進度條與壘包基準切換 -->
+        <div style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--text-sub);">
+            <span>當盤振幅進度（對照 2B 均振幅與 HR P90）</span>
+            <span id="t1AmpProgressText" class="num text-amber">--</span>
+          </div>
+          <div class="progress-track" style="height:9px;">
+            <div id="t1AmpProgressBar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, var(--cyan), var(--amber), var(--bull));"></div>
+          </div>
+        </div>
+
         <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
           <span class="text-sub" style="font-size:12px; font-weight:700;">壘包基準：</span>
           <div class="pill-group" id="benchPills">
-            <button class="pill-btn active" data-b="cluster" onclick="setBenchMode('cluster')">20日大小波動分群 (連動Tab2)</button>
-            <button class="pill-btn" data-b="percentile" onclick="setBenchMode('percentile')">近60日百分位 (P25/50/75/90)</button>
+            <button class="pill-btn active" data-b="cluster" onclick="setBenchMode('cluster')">20日大小波動分群</button>
+            <button class="pill-btn" data-b="percentile" onclick="setBenchMode('percentile')">歷史百分位 (P25/50/75/90)</button>
             <button class="pill-btn" data-b="custom" onclick="setBenchMode('custom')">自訂點數</button>
           </div>
           <div id="customBenchBox" style="display:none; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px;">
-            1B<input id="cB1" type="number" class="input-num" style="width:66px;" value="320" oninput="renderTab1()" />
-            2B<input id="cB2" type="number" class="input-num" style="width:66px;" value="520" oninput="renderTab1()" />
-            3B<input id="cB3" type="number" class="input-num" style="width:66px;" value="760" oninput="renderTab1()" />
-            HR<input id="cB4" type="number" class="input-num" style="width:66px;" value="1060" oninput="renderTab1()" />
+            1B<input id="cB1" type="number" class="input-num input-sm" value="320" oninput="renderTab1()" />
+            2B<input id="cB2" type="number" class="input-num input-sm" value="520" oninput="renderTab1()" />
+            3B<input id="cB3" type="number" class="input-num input-sm" value="760" oninput="renderTab1()" />
+            HR<input id="cB4" type="number" class="input-num input-sm" value="1060" oninput="renderTab1()" />
           </div>
-        </div>
-
-        <!-- 折疊式手動覆寫 -->
-        <div id="manualRow" class="collapsible">
-          <span class="text-amber" style="font-size:12px; font-weight:700;">假設價位模擬：</span>
-          O<input id="ovO" type="number" class="input-num" />
-          H<input id="ovH" type="number" class="input-num" />
-          L<input id="ovL" type="number" class="input-num" />
-          C<input id="ovC" type="number" class="input-num" />
-          <button class="btn btn-cyan" onclick="applyManualOverride()">套用</button>
-          <button class="btn" onclick="clearManualOverride()">還原雲端</button>
         </div>
       </div>
 
-      <!-- 多空雙向壘包進度追蹤 -->
+      <!-- 自由人式多空雙向壘包進度 -->
       <div class="grid-2">
         <div class="card" style="border-top:3px solid var(--bull);">
           <div class="card-header">
-            <div class="card-title text-bull">▲ 多方跑壘（今日最低 L 往上加 L + A）</div>
-            <span id="bullBadge" class="badge badge-bull">--</span>
+            <div class="card-title text-bull">▲ 多方跑壘（今日最低 L 往上加算 L + A）</div>
+            <span id="bullSummaryBadge" class="badge badge-bull">--</span>
           </div>
-          <div id="bullGrid" class="base-grid"></div>
+          <div id="bullBaseGrid" class="base-grid"></div>
         </div>
 
         <div class="card" style="border-top:3px solid var(--bear);">
           <div class="card-header">
-            <div class="card-title text-bear">▼ 空方跑壘（今日最高 H 往下減 H - A）</div>
-            <span id="bearBadge" class="badge badge-bear">--</span>
+            <div class="card-title text-bear">▼ 空方跑壘（今日最高 H 往下減算 H - A）</div>
+            <span id="bearSummaryBadge" class="badge badge-bear">--</span>
           </div>
-          <div id="bearGrid" class="base-grid"></div>
+          <div id="bearBaseGrid" class="base-grid"></div>
         </div>
       </div>
 
-      <!-- 12 筆 5 分鐘刷新紀錄 -->
+      <!-- 最近 12 筆 5 分鐘刷新紀錄 -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">⏱️ 最近 12 筆 5 分鐘刷新紀錄（qihai_intraday.json）</div>
+          <div class="card-title" id="t1HistTitle">⏱️ 最近 12 筆 5 分鐘刷新紀錄</div>
+          <span class="text-sub" style="font-size:11.5px;">自動依上方標的切換 TXF history / NQ nqHistory</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>時間</th><th>盤別</th><th>收盤 (C)</th><th>較前筆</th><th>最高 (H)</th><th>最低 (L)</th><th>振幅 (點)</th><th>多方最高</th><th>空方最高</th></tr>
+              <tr><th>時間</th><th>盤別/階段</th><th>收盤 (C)</th><th>較前筆</th><th>最高 (H)</th><th>最低 (L)</th><th>振幅 (點)</th><th>多方最高</th><th>空方最高</th></tr>
             </thead>
             <tbody id="t1HistBody" class="num"></tbody>
           </table>
@@ -475,10 +459,9 @@
     </section>
 
     <!-- ========================================================================
-         TAB 2：📈 日振幅統計與圖表 (v2.3 核心新增重點)
+         TAB 2：日振幅統計與圖表 (含 CME 5m 自動校正 & 未完盤排除)
          ======================================================================== -->
     <section id="tab2" class="tab-panel">
-      <!-- 控制列 -->
       <div class="card" style="padding:10px 14px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
@@ -494,7 +477,13 @@
               <button class="pill-btn" data-dw="all" onclick="setDailyWindow('all')">全部紀錄</button>
             </div>
           </div>
-          <button class="btn btn-amber" onclick="applyDailyToBases()">⚡ 一鍵將此統計套用至盤中壘包</button>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <label class="chk-toggle">
+              <input id="chkExcludeOngoing" type="checkbox" checked onchange="onToggleExcludeOngoing()" />
+              <span>自動排除進行中未完盤 K 線（避免污染統計基準）</span>
+            </label>
+            <button class="btn btn-amber" onclick="applyDailyToBases()">⚡ 一鍵套用至盤中壘包</button>
+          </div>
         </div>
       </div>
 
@@ -503,7 +492,9 @@
         <div class="card-header">
           <div class="card-title">
             <span>🎯 今日即時日振幅定位面板</span>
-            <span id="dTodayDate" class="badge badge-muted num">--</span>
+            <span id="dTodayDateBadge" class="badge badge-muted num">--</span>
+            <span id="dOngoingTag" class="badge badge-amber" style="display:none;">進行中 (不計入基準分母)</span>
+            <span id="dCmePatchedBadge" class="badge badge-bear" style="display:none;">✓ 已由 5m CME 數據自動校正近 5 日振幅</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <span id="dRegimeAlert" class="badge badge-amber">--</span>
@@ -521,16 +512,15 @@
             <div class="progress-track" style="height:10px; margin-top:8px;"><div id="dConsumeBar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, var(--cyan), var(--amber), var(--bull));"></div></div>
           </div>
           <div class="metric-box">
-            <div class="metric-label"><span>今日實體趨勢效率 (ER)</span><span id="dTodayErLbl" class="text-sub">--</span></div>
+            <div class="metric-label"><span>今日趨勢效率 (ER)</span><span id="dTodayErLbl" class="text-sub">--</span></div>
             <div id="dTodayEr" class="metric-val num">--</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label"><span>波動狀態偵測</span></div>
-            <div id="dVolStateText" style="font-size:12.5px; font-weight:700; margin-top:2px;">--</div>
+            <div class="metric-label"><span>波動狀態與壓縮偵測</span></div>
+            <div id="dVolStateText" style="font-size:12px; font-weight:700; margin-top:2px;">--</div>
           </div>
         </div>
 
-        <!-- 雙向剩餘空間測距條 -->
         <div class="grid-2">
           <div class="metric-box" style="border-left:3px solid var(--bull);">
             <div style="font-size:12px; font-weight:700; margin-bottom:6px;" class="text-bull">▲ 今日多方目標推演（今日低點 L 往上加）</div>
@@ -548,7 +538,7 @@
         <div class="metric-box">
           <div class="metric-label"><span>1. 近 20 日均振幅 (R̄20)</span><span id="dKpiR20Pct" class="num">--%</span></div>
           <div id="dKpiR20" class="metric-val num text-cyan">--</div>
-          <div class="metric-sub">全期視窗均值：<span id="dKpiWinMean" class="num">--</span></div>
+          <div class="metric-sub">視窗基準均值：<span id="dKpiWinMean" class="num">--</span></div>
         </div>
         <div class="metric-box">
           <div class="metric-label"><span>2. 小波動分群均值 (&lt;R̄20)</span><span id="dKpiSmallProb" class="num text-cyan">--%</span></div>
@@ -573,7 +563,7 @@
         <div class="metric-box">
           <div class="metric-label"><span>6. 統計期最小日振幅</span><span id="dKpiMinDate" class="num">--</span></div>
           <div id="dKpiMin" class="metric-val num text-sub">--</div>
-          <div class="metric-sub">極度窒息低波動參考</div>
+          <div class="metric-sub">完整收盤極低波動參考</div>
         </div>
         <div class="metric-box">
           <div class="metric-label"><span>7. 收紅 vs 收黑平均振幅</span></div>
@@ -589,16 +579,15 @@
         </div>
       </div>
 
-      <!-- 互動式雙 Canvas 圖表區 -->
+      <!-- 雙 Canvas 圖表區 -->
       <div class="grid-chart-split">
-        <!-- 主圖表 (3 種視圖切換) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">📊 日振幅互動主圖（懸停／點擊看明細）</div>
             <div class="pill-group" id="dailyChartModePills">
-              <button class="pill-btn active" data-dc="bar" onclick="setDailyChartMode('bar')">柱狀＋分群均線</button>
-              <button class="pill-btn" data-dc="hist" onclick="setDailyChartMode('hist')">分佈直方＋CDF</button>
-              <button class="pill-btn" data-dc="eff" onclick="setDailyChartMode('eff')">振幅 vs 實體效率</button>
+              <button class="pill-btn active" data-dc="bar" onclick="setDailyChartMode('bar')">柱狀＋均線</button>
+              <button class="pill-btn" data-dc="hist" onclick="setDailyChartMode('hist')">直方＋CDF</button>
+              <button class="pill-btn" data-dc="scatter" onclick="setDailyChartMode('scatter')">振幅 vs ER 散佈</button>
             </div>
           </div>
           <div class="canvas-box">
@@ -607,7 +596,6 @@
           </div>
         </div>
 
-        <!-- 副圖表：星期效應日振幅統計 -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">🗓️ 星期效應統計（週一～週五）</div>
@@ -623,14 +611,11 @@
       <!-- 日振幅完整歷史明細表 -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📋 日振幅完整歷史明細表（點擊表頭可排序）</div>
+          <div class="card-title">📋 日振幅完整歷史明細表（點擊表頭排序）</div>
           <div class="pill-group" id="dailyFilterPills">
             <button class="pill-btn active" data-df="all" onclick="setDailyFilter('all')">全部</button>
             <button class="pill-btn" data-df="large" onclick="setDailyFilter('large')">大波動</button>
             <button class="pill-btn" data-df="small" onclick="setDailyFilter('small')">小波動</button>
-            <button class="pill-btn" data-df="extreme" onclick="setDailyFilter('extreme')">極端(&gt;P90)</button>
-            <button class="pill-btn" data-df="up" onclick="setDailyFilter('up')">收紅日</button>
-            <button class="pill-btn" data-df="down" onclick="setDailyFilter('down')">收黑日</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -643,7 +628,7 @@
                 <th class="sortable" onclick="sortDailyTable('range')">日振幅(點) ↕</th>
                 <th class="sortable" onclick="sortDailyTable('pct')">振幅(%) ↕</th>
                 <th class="sortable" onclick="sortDailyTable('er')">效率比(ER) ↕</th>
-                <th>波動分群</th>
+                <th>狀態 / 分群</th>
                 <th>相對 R̄20</th>
               </tr>
             </thead>
@@ -654,96 +639,9 @@
     </section>
 
     <!-- ========================================================================
-         TAB 3：📅 月合約與月振幅
+         TAB 3：週振幅統計
          ======================================================================== -->
     <section id="tab3" class="tab-panel">
-      <div class="card" style="padding:10px 14px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div class="pill-group" id="monthMarketPills">
-            <button class="pill-btn active" data-m="tw.day" onclick="setMonthMarket('tw.day')">台指日盤 (tw.day)</button>
-            <button class="pill-btn" data-m="tw.full" onclick="setMonthMarket('tw.full')">台指全盤 (tw.full)</button>
-            <button class="pill-btn" data-m="us.nq" onclick="setMonthMarket('us.nq')">小那斯達克 (us.nq)</button>
-          </div>
-          <span class="badge badge-muted">已自動併入當日盤中即時高低點</span>
-        </div>
-      </div>
-
-      <div class="card" style="border-top:3px solid var(--cyan);">
-        <div class="card-header">
-          <div class="card-title"><span id="mActiveTitle">當月合約即時戰情</span><span id="mActivePeriod" class="badge badge-muted num">--</span></div>
-          <span id="mRegimeBadge" class="badge badge-amber">--</span>
-        </div>
-        <div class="grid-6" style="margin-bottom:12px;">
-          <div class="metric-box"><div class="metric-label">合約開盤</div><div id="mActO" class="metric-val num">--</div></div>
-          <div class="metric-box"><div class="metric-label">合約最高</div><div id="mActH" class="metric-val num text-bull">--</div></div>
-          <div class="metric-box"><div class="metric-label">合約最低</div><div id="mActL" class="metric-val num text-bear">--</div></div>
-          <div class="metric-box"><div class="metric-label">合約現價</div><div id="mActC" class="metric-val num text-cyan">--</div></div>
-          <div class="metric-box"><div class="metric-label">月振幅 (點)</div><div id="mActRange" class="metric-val num text-amber">--</div></div>
-          <div class="metric-box"><div class="metric-label">月振幅 (%)</div><div id="mActPct" class="metric-val num">--%</div></div>
-        </div>
-        <div style="margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--text-sub);">
-            <span>月振幅進度消耗（相對 P90 極端月振）</span><span id="mGaugeLegend" class="num">--</span>
-          </div>
-          <div class="progress-track" style="height:10px;"><div id="mGaugeBar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, var(--cyan), var(--amber), var(--bull));"></div></div>
-        </div>
-        <div class="grid-2">
-          <div class="metric-box" style="border-left:3px solid var(--bull);">
-            <div style="font-size:12px; font-weight:700; margin-bottom:6px;" class="text-bull">▲ 本月多方推演（月低 L 往上加）</div>
-            <div id="mLongTargets" class="num" style="font-size:12px; display:flex; flex-direction:column; gap:4px;"></div>
-          </div>
-          <div class="metric-box" style="border-left:3px solid var(--bear);">
-            <div style="font-size:12px; font-weight:700; margin-bottom:6px;" class="text-bear">▼ 本月空方推演（月高 H 往下減）</div>
-            <div id="mShortTargets" class="num" style="font-size:12px; display:flex; flex-direction:column; gap:4px;"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-6" style="margin-bottom:14px;">
-        <div class="metric-box"><div class="metric-label">統計月數</div><div id="mKpiCount" class="metric-val num">--</div></div>
-        <div class="metric-box"><div class="metric-label">全體月均振幅</div><div id="mKpiMean" class="metric-val num text-cyan">--</div></div>
-        <div class="metric-box"><div class="metric-label">小波動月均</div><div id="mKpiSmall" class="metric-val num text-amber">--</div></div>
-        <div class="metric-box"><div class="metric-label">大波動月均</div><div id="mKpiLarge" class="metric-val num text-bull">--</div></div>
-        <div class="metric-box"><div class="metric-label">大月佔比</div><div id="mKpiRatio" class="metric-val num text-bull">--%</div></div>
-        <div class="metric-box"><div class="metric-label">最大 / 最小月</div><div id="mKpiMinMax" class="metric-val num" style="font-size:14px;">--</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📈 月合約互動圖表</div>
-          <div class="pill-group" id="monthChartModePills">
-            <button class="pill-btn active" data-cm="bar" onclick="setMonthChartMode('bar')">月振幅柱狀圖</button>
-            <button class="pill-btn" data-cm="kline" onclick="setMonthChartMode('kline')">合約月 K 重構</button>
-          </div>
-        </div>
-        <div class="canvas-box">
-          <canvas id="monthlyCanvas"></canvas>
-          <div id="monthlyTooltip" class="chart-tooltip"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📋 完整月振幅明細表</div>
-          <div class="pill-group" id="monthFilterPills">
-            <button class="pill-btn active" data-f="all" onclick="setMonthFilter('all')">全部</button>
-            <button class="pill-btn" data-f="large" onclick="setMonthFilter('large')">僅大波動</button>
-            <button class="pill-btn" data-f="small" onclick="setMonthFilter('small')">僅小波動</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>合約月份</th><th>週期</th><th>開盤</th><th>最高</th><th>最低</th><th>收盤</th><th>月漲跌</th><th>月振幅(點)</th><th>振幅(%)</th><th>相對均值</th><th>分群</th></tr></thead>
-            <tbody id="monthlyTableBody" class="num"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         TAB 4：📊 週振幅統計
-         ======================================================================== -->
-    <section id="tab4" class="tab-panel">
       <div class="card" style="padding:10px 14px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
           <div class="pill-group" id="weekCyclePills">
@@ -751,7 +649,10 @@
             <button class="pill-btn" data-wc="weeklySettle" onclick="setWeekCycle('weeklySettle')">週選結算週期 (weeklySettle)</button>
             <button class="pill-btn" data-wc="nqWeekly" onclick="setWeekCycle('nqWeekly')">小那週振幅 (us.nq.weekly)</button>
           </div>
-          <span id="wSessionLabel" class="badge badge-cyan">盤別：日盤</span>
+          <div class="pill-group" id="weekSessPills">
+            <button class="pill-btn active" data-ws="day" onclick="setWeekSess('day')">台指日盤</button>
+            <button class="pill-btn" data-ws="full" onclick="setWeekSess('full')">台指全盤</button>
+          </div>
         </div>
       </div>
 
@@ -828,99 +729,229 @@
     </section>
 
     <!-- ========================================================================
-         TAB 5：🏛️ 籌碼結構與美股共振
+         TAB 4：月合約與月振幅紀錄
+         ======================================================================== -->
+    <section id="tab4" class="tab-panel">
+      <div class="card" style="padding:10px 14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div class="pill-group" id="monthMarketPills">
+            <button class="pill-btn active" data-m="tw.day" onclick="setMonthMarket('tw.day')">台指日盤 (tw.day)</button>
+            <button class="pill-btn" data-m="tw.full" onclick="setMonthMarket('tw.full')">台指全盤 (tw.full)</button>
+            <button class="pill-btn" data-m="us.nq" onclick="setMonthMarket('us.nq')">小那月振幅 (us.nq)</button>
+          </div>
+          <span class="badge badge-muted">已自動併入當日盤中即時高低點</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-top:3px solid var(--cyan);">
+        <div class="card-header">
+          <div class="card-title"><span id="mActiveTitle">當月合約即時戰情</span><span id="mActivePeriod" class="badge badge-muted num">--</span></div>
+          <span id="mRegimeBadge" class="badge badge-amber">--</span>
+        </div>
+        <div class="grid-6" style="margin-bottom:12px;">
+          <div class="metric-box"><div class="metric-label">合約開盤</div><div id="mActO" class="metric-val num">--</div></div>
+          <div class="metric-box"><div class="metric-label">合約最高</div><div id="mActH" class="metric-val num text-bull">--</div></div>
+          <div class="metric-box"><div class="metric-label">合約最低</div><div id="mActL" class="metric-val num text-bear">--</div></div>
+          <div class="metric-box"><div class="metric-label">合約現價</div><div id="mActC" class="metric-val num text-cyan">--</div></div>
+          <div class="metric-box"><div class="metric-label">月振幅 (點)</div><div id="mActRange" class="metric-val num text-amber">--</div></div>
+          <div class="metric-box"><div class="metric-label">月振幅 (%)</div><div id="mActPct" class="metric-val num">--%</div></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:11.5px; color:var(--text-sub);">
+            <span>月振幅進度消耗（相對 P90 極端月振）</span><span id="mGaugeLegend" class="num">--</span>
+          </div>
+          <div class="progress-track" style="height:10px;"><div id="mGaugeBar" class="progress-fill" style="width:0%; background:linear-gradient(90deg, var(--cyan), var(--amber), var(--bull));"></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="metric-box" style="border-left:3px solid var(--bull);">
+            <div style="font-size:12px; font-weight:700; margin-bottom:6px;" class="text-bull">▲ 本月多方推演（月低 L 往上加）</div>
+            <div id="mLongTargets" class="num" style="font-size:12px; display:flex; flex-direction:column; gap:4px;"></div>
+          </div>
+          <div class="metric-box" style="border-left:3px solid var(--bear);">
+            <div style="font-size:12px; font-weight:700; margin-bottom:6px;" class="text-bear">▼ 本月空方推演（月高 H 往下減）</div>
+            <div id="mShortTargets" class="num" style="font-size:12px; display:flex; flex-direction:column; gap:4px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-6" style="margin-bottom:14px;">
+        <div class="metric-box"><div class="metric-label">統計月數</div><div id="mKpiCount" class="metric-val num">--</div></div>
+        <div class="metric-box"><div class="metric-label">全體月均振幅</div><div id="mKpiMean" class="metric-val num text-cyan">--</div></div>
+        <div class="metric-box"><div class="metric-label">小波動月均</div><div id="mKpiSmall" class="metric-val num text-amber">--</div></div>
+        <div class="metric-box"><div class="metric-label">大波動月均</div><div id="mKpiLarge" class="metric-val num text-bull">--</div></div>
+        <div class="metric-box"><div class="metric-label">大月佔比</div><div id="mKpiRatio" class="metric-val num text-bull">--%</div></div>
+        <div class="metric-box"><div class="metric-label">最大 / 最小月</div><div id="mKpiMinMax" class="metric-val num" style="font-size:14px;">--</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 月合約互動圖表</div>
+          <div class="pill-group" id="monthChartModePills">
+            <button class="pill-btn active" data-cm="bar" onclick="setMonthChartMode('bar')">月振幅柱狀圖</button>
+            <button class="pill-btn" data-cm="kline" onclick="setMonthChartMode('kline')">合約月 K 連續重構</button>
+          </div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="monthlyCanvas"></canvas>
+          <div id="monthlyTooltip" class="chart-tooltip"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 完整月振幅明細表</div>
+          <div class="pill-group" id="monthFilterPills">
+            <button class="pill-btn active" data-f="all" onclick="setMonthFilter('all')">全部</button>
+            <button class="pill-btn" data-f="large" onclick="setMonthFilter('large')">僅大波動</button>
+            <button class="pill-btn" data-f="small" onclick="setMonthFilter('small')">僅小波動</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>合約月份</th><th>週期</th><th>開盤</th><th>最高</th><th>最低</th><th>收盤</th><th>月漲跌</th><th>月振幅(點)</th><th>振幅(%)</th><th>相對均值</th><th>分群</th></tr></thead>
+            <tbody id="monthlyTableBody" class="num"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5：美股 5m 權值共振 & 籌碼結構
          ======================================================================== -->
     <section id="tab5" class="tab-panel">
+      <!-- 上半部：美股 5m 17 檔權值共振 -->
       <div class="grid-4" style="margin-bottom:14px;">
         <div class="metric-box">
-          <div class="metric-label"><span>正逆價差 (現貨可調)</span><input id="inpSpot" type="number" class="input-num" style="width:74px; padding:2px 5px;" value="38700" oninput="renderTab5()" /></div>
+          <div class="metric-label"><span>上漲 / 下跌家數比</span><span id="usBreadthPct" class="num">--%</span></div>
+          <div id="usBreadthVal" class="metric-val num">-- / --</div>
+          <div class="metric-sub">17 檔科技權值與 ETF</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label"><span>半導體族群平均漲跌</span><span class="text-sub">8 檔</span></div>
+          <div id="usSemiAvg" class="metric-val num">--%</div>
+          <div class="metric-sub">NVDA/TSM/AVGO/AMD/MU/ASML/SOXX/SMH</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label"><span>科技巨頭平均漲跌</span><span class="text-sub">7 檔</span></div>
+          <div id="usMegaAvg" class="metric-val num">--%</div>
+          <div class="metric-sub">AAPL/MSFT/META/GOOGL/AMZN/TSLA/ORCL</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label"><span>台指期連動訊號判定</span></div>
+          <div id="usLinkSignal" class="metric-val" style="font-size:15px;">--</div>
+          <div id="usLinkSub" class="metric-sub">--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🇺🇸 美股 5m 即時科技權值與 ETF 共振表（含盤前／盤後報價）</div>
+          <span id="usLeadersTime" class="badge badge-cyan num">--</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>代碼 / 族群</th><th>現價</th><th>常規漲跌 (%)</th><th>常規漲跌點</th>
+                <th>日內高低位階 (H-L)</th><th>盤前 (Pre)</th><th>盤後 (Post)</th>
+              </tr>
+            </thead>
+            <tbody id="usLeadersBody" class="num"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 下半部：台指法人籌碼、正逆價差與 OI 牆 -->
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="metric-box">
+          <div class="metric-label"><span>正逆價差 (現貨可調)</span><input id="inpSpot" type="number" class="input-num input-sm" value="38700" oninput="renderTab5()" /></div>
           <div id="t5Basis" class="metric-val num">--</div>
         </div>
         <div class="metric-box">
-          <div class="metric-label"><span>日盤 VWAP 乖離</span><input id="inpVwap" type="number" class="input-num" style="width:74px; padding:2px 5px;" value="38950" oninput="renderTab5()" /></div>
+          <div class="metric-label"><span>日盤 VWAP 乖離</span><input id="inpVwap" type="number" class="input-num input-sm" value="38950" oninput="renderTab5()" /></div>
           <div id="t5Vwap" class="metric-val num">--</div>
         </div>
         <div class="metric-box"><div class="metric-label">三大法人現貨合計</div><div class="metric-val num text-bull">+526.47 億</div></div>
         <div class="metric-box"><div class="metric-label">十大特定人近月台指</div><div class="metric-val num text-bull">+17,265 口 <span style="font-size:12px;">(+4,204)</span></div></div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔍 三大法人深價內 Call 結構辨識（契約金額 ÷ 口數 ÷ 50）</div>
-          <span class="text-sub" style="font-size:12px;">反推均價 ≥ 1,000 點視為結構性對沖／鎖單</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>法人</th><th>現貨(億)</th><th>期貨淨口數(日變)</th><th>Call 口數</th><th>Call 金額(億)</th><th>反推均價(點)</th><th>Put 口數</th><th>部位判定</th></tr></thead>
-            <tbody id="instBody" class="num"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🧱 週選 OI 牆分布（左紅 Call 壓力 ｜ 右綠 Put 支撐）</div>
-          <span class="badge badge-cyan">藍底：價外加速真空區</span>
-        </div>
-        <div id="oiChartBox"></div>
-      </div>
-
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🇺🇸 美股科技權值橫截面共振</div>
-            <span id="usLeadersBadge" class="badge badge-cyan">--</span>
+            <div class="card-title">🏛️ 三大法人期貨與深價內選擇權拆解</div>
+            <span class="text-sub" style="font-size:11.5px;">均價 ≥ 1,000 點＝結構性部位</span>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>代碼 / 名稱</th><th>現價</th><th>日漲跌 (%)</th><th>狀態</th><th>動能</th></tr></thead>
-              <tbody id="usLeadersBody" class="num"></tbody>
+              <thead><tr><th>法人</th><th>期貨淨口數</th><th>Call 口數</th><th>金額(億)</th><th>均價(點)</th><th>判定</th></tr></thead>
+              <tbody id="instBody" class="num"></tbody>
             </table>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">✅ 右側交易進場 ＆ UTAD / Spring 檢核表</div>
-            <span id="chkBadge" class="badge badge-amber">0 / 6</span>
+            <div class="card-title">🧱 週選 Call / Put OI 牆（Canvas 水平圖）</div>
+            <span class="badge badge-muted">左紅 Call 壓力 ｜ 右綠 Put 支撐</span>
           </div>
-          <div id="chkListBox"></div>
+          <div class="canvas-box tall">
+            <canvas id="oiWallCanvas"></canvas>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         TAB 6：⚙️ 雲端同步診斷與戰報
+         TAB 6：雲端診斷 & 戰報匯出
          ======================================================================== -->
     <section id="tab6" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📡 雙軌雲端 JSON 同步診斷</div>
+          <div class="card-title">📡 雙軌雲端 JSON 遙測診斷</div>
           <button class="btn btn-cyan" onclick="syncAllCloud(true)">重新抓檔測試</button>
         </div>
         <div class="grid-4">
-          <div class="metric-box"><div class="metric-label">./qihai_intraday.json</div><div id="diagIntra" class="num" style="font-size:12.5px; font-weight:700;">--</div></div>
-          <div class="metric-box"><div class="metric-label">./qihai_latest.json</div><div id="diagLatest" class="num" style="font-size:12.5px; font-weight:700;">--</div></div>
-          <div class="metric-box"><div class="metric-label">日振幅筆數 (日/全/NQ)</div><div id="diagDailyCnt" class="num text-cyan" style="font-size:13px; font-weight:700;">--</div></div>
-          <div class="metric-box"><div class="metric-label">週 / 月 紀錄筆數</div><div id="diagWmCnt" class="num text-amber" style="font-size:13px; font-weight:700;">--</div></div>
+          <div class="metric-box">
+            <div class="metric-label"><span>TXF Intraday</span><span id="diagTxfHttp" class="num">--</span></div>
+            <div id="diagTxfInfo" class="num" style="font-size:12px; font-weight:700;">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>US NQ (5m CME)</span><span id="diagNqPhase" class="num">--</span></div>
+            <div id="diagNqInfo" class="num text-cyan" style="font-size:12px; font-weight:700;">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>US Leaders (5m)</span></div>
+            <div id="diagLeadersInfo" class="num text-amber" style="font-size:12px; font-weight:700;">--</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label"><span>qihai_latest.json</span><span id="diagLatestHttp" class="num">--</span></div>
+            <div id="diagLatestInfo" class="num" style="font-size:12px; font-weight:700;">--</div>
+          </div>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📝 即時盤前／盤中 Markdown 戰報</div>
+          <button class="btn btn-amber" onclick="copyMarkdownReport()">複製 Markdown 戰報</button>
+        </div>
+        <textarea id="mdReportBox" class="code-box"></textarea>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📝 一鍵生成盤前／盤中 Markdown 戰報</div>
-            <button class="btn btn-amber" onclick="copyMarkdownReport()">一鍵複製 Markdown</button>
+            <div class="card-title">📥 手動測試匯入 qihai_intraday.json</div>
+            <button class="btn btn-cyan" onclick="applyManualIntradayJson()">套用 Intraday JSON</button>
           </div>
-          <textarea id="mdReportBox" class="code-box"></textarea>
+          <textarea id="rawIntraBox" class="code-box" placeholder="貼上 qihai_intraday.json 內容..."></textarea>
         </div>
-
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📥 手動貼上測試 JSON（qihai_latest.json）</div>
-            <button class="btn btn-cyan" onclick="applyManualJson()">套用 JSON</button>
+            <div class="card-title">📥 手動測試匯入 qihai_latest.json</div>
+            <button class="btn btn-cyan" onclick="applyManualLatestJson()">套用 Latest JSON</button>
           </div>
-          <textarea id="rawLatestBox" class="code-box" placeholder="貼上 qihai_latest.json 內容進行離線測試..."></textarea>
+          <textarea id="rawLatestBox" class="code-box" placeholder="貼上 qihai_latest.json 內容..."></textarea>
         </div>
       </div>
     </section>
@@ -931,129 +962,151 @@
 
   <script>
     /* ==========================================================================
-       1. 擬真離線示範數據生成器（2026年12月台指 38,500~42,500 區間）
+       1. 內建擬真示範資料（TXF ~38,700 / NQ ~26,400 / 17 檔美股權值）
        ========================================================================== */
+    const SEMI_SET = new Set(['NVDA', 'TSM', 'AVGO', 'AMD', 'MU', 'ASML', 'SOXX', 'SMH']);
+    const MEGA_SET = new Set(['AAPL', 'MSFT', 'META', 'GOOGL', 'AMZN', 'TSLA', 'ORCL']);
+    const DOW_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+
     const DEMO_INTRADAY = {
-      updatedAt: "2026-12-11 13:30:05",
-      tradingCycle: "2026-12-11",
+      updatedAt: "2026-12-15 08:25:00",
+      tradingCycle: "2026-12-15",
       activeSession: "day",
       source: "demo",
       symbol: "TXFL6-F",
       name: "台指近",
-      day:   { open: 39180, high: 39420, low: 38760, close: 38980, ref: 39120, volume: 102450 },
-      night: { open: 39050, high: 39310, low: 38680, close: 39120, ref: 39020, volume: 84120 },
-      full:  { open: 39050, high: 39420, low: 38680, close: 38980, ref: 39020, volume: 186570 },
+      day:   { open: 38740, high: 38920, low: 38510, close: 38760, ref: 38710, volume: 48200 },
+      night: { open: 38680, high: 38890, low: 38460, close: 38740, ref: 38650, volume: 79100 },
+      full:  { open: 38680, high: 38920, low: 38460, close: 38760, ref: 38650, volume: 127300 },
       history: [
-        { time: "13:30", session: "day", close: 38980, high: 39420, low: 38760, range: 660 },
-        { time: "13:25", session: "day", close: 38945, high: 39420, low: 38760, range: 660 },
-        { time: "13:20", session: "day", close: 38890, high: 39420, low: 38760, range: 660 },
-        { time: "13:15", session: "day", close: 38830, high: 39420, low: 38760, range: 660 },
-        { time: "13:10", session: "day", close: 38810, high: 39420, low: 38760, range: 660 },
-        { time: "13:05", session: "day", close: 38870, high: 39420, low: 38790, range: 630 },
-        { time: "13:00", session: "day", close: 38950, high: 39420, low: 38860, range: 560 },
-        { time: "12:55", session: "day", close: 39040, high: 39420, low: 38940, range: 480 },
-        { time: "12:50", session: "day", close: 39120, high: 39420, low: 39010, range: 410 },
-        { time: "12:45", session: "day", close: 39210, high: 39420, low: 39080, range: 340 },
-        { time: "12:40", session: "day", close: 39290, high: 39420, low: 39110, range: 310 },
-        { time: "12:35", session: "day", close: 39340, high: 39420, low: 39150, range: 270 }
-      ]
+        { time: "08:25", session: "night", close: 38740, high: 38890, low: 38460, range: 430 },
+        { time: "08:20", session: "night", close: 38715, high: 38890, low: 38460, range: 430 },
+        { time: "08:15", session: "night", close: 38690, high: 38890, low: 38460, range: 430 },
+        { time: "08:10", session: "night", close: 38735, high: 38890, low: 38460, range: 430 },
+        { time: "08:05", session: "night", close: 38770, high: 38890, low: 38460, range: 430 },
+        { time: "08:00", session: "night", close: 38720, high: 38890, low: 38460, range: 430 },
+        { time: "07:55", session: "night", close: 38685, high: 38890, low: 38460, range: 430 },
+        { time: "07:50", session: "night", close: 38640, high: 38890, low: 38460, range: 430 }
+      ],
+      us: {
+        updatedAt: "2026-12-15 08:25:00",
+        nq: {
+          source: "yahoo_5m_cme",
+          symbol: "NQ=F",
+          name: "小那斯達克近月 (NQ)",
+          sessionPhase: "electronic",
+          cmeDate: "2026-12-15",
+          lastBarNY: "2026-12-14 19:25 ET",
+          open: 26390, high: 26485, low: 26310, close: 26425, ref: 26380,
+          range: 175, change: 45, changePct: 0.17, volume: 18420, bars: 18,
+          prevComplete: { date: "2026-12-14", open: 26120, high: 26680, low: 25940, close: 26380, range: 740, ref: 26100, change: 280, changePct: 1.07, volume: 512000, bars: 276 },
+          recentDays: [
+            { date: "2026-12-09", open: 25680, high: 26120, low: 25490, close: 25980, range: 630, ref: 25650, change: 330, changePct: 1.29, volume: 488000, bars: 276 },
+            { date: "2026-12-10", open: 25990, high: 26340, low: 25760, close: 26190, range: 580, ref: 25980, change: 210, changePct: 0.81, volume: 462000, bars: 276 },
+            { date: "2026-12-11", open: 26180, high: 26490, low: 25820, close: 26100, range: 670, ref: 26190, change: -90, changePct: -0.34, volume: 525000, bars: 276 },
+            { date: "2026-12-14", open: 26120, high: 26680, low: 25940, close: 26380, range: 740, ref: 26100, change: 280, changePct: 1.07, volume: 512000, bars: 276 },
+            { date: "2026-12-15", open: 26390, high: 26485, low: 26310, close: 26425, ref: 26380, range: 175, change: 45, changePct: 0.17, volume: 18420, bars: 18 }
+          ]
+        },
+        nqHistory: [
+          { time: "08:25", phase: "electronic", close: 26425, high: 26485, low: 26310, range: 175 },
+          { time: "08:20", phase: "electronic", close: 26412, high: 26485, low: 26310, range: 175 },
+          { time: "08:15", phase: "electronic", close: 26398, high: 26485, low: 26310, range: 175 },
+          { time: "08:10", phase: "electronic", close: 26430, high: 26485, low: 26310, range: 175 },
+          { time: "08:05", phase: "electronic", close: 26455, high: 26485, low: 26310, range: 175 },
+          { time: "08:00", phase: "electronic", close: 26410, high: 26460, low: 26310, range: 150 }
+        ],
+        leaders: [
+          { symbol: "NVDA",  close: 162.40, changePct: 2.45,  change: 3.88,  high: 164.10, low: 158.90, open: 159.40, volume: 42100000, preClose: 163.10, preChangePct: 0.43,  postClose: 162.95, postChangePct: 0.34 },
+          { symbol: "TSM",   close: 218.60, changePct: 1.92,  change: 4.12,  high: 220.20, low: 214.80, open: 215.50, volume: 14200000, preClose: 219.40, preChangePct: 0.37,  postClose: 219.10, postChangePct: 0.23 },
+          { symbol: "AVGO",  close: 238.90, changePct: 3.18,  change: 7.36,  high: 241.00, low: 232.10, open: 233.00, volume: 11800000, preClose: null,   preChangePct: null,  postClose: 239.80, postChangePct: 0.38 },
+          { symbol: "AMD",   close: 148.20, changePct: 1.35,  change: 1.97,  high: 150.40, low: 146.10, open: 147.00, volume: 22400000, preClose: null,   preChangePct: null,  postClose: 148.55, postChangePct: 0.24 },
+          { symbol: "MU",    close: 116.80, changePct: 2.10,  change: 2.40,  high: 118.20, low: 114.40, open: 115.00, volume: 16500000, preClose: null,   preChangePct: null,  postClose: 117.10, postChangePct: 0.26 },
+          { symbol: "ASML",  close: 812.50, changePct: 1.48,  change: 11.85, high: 818.00, low: 801.20, open: 804.00, volume: 1900000,  preClose: null,   preChangePct: null,  postClose: 813.90, postChangePct: 0.17 },
+          { symbol: "SOXX",  close: 249.30, changePct: 2.05,  change: 5.01,  high: 251.10, low: 245.00, open: 245.80, volume: 4800000,  preClose: null,   preChangePct: null,  postClose: 249.85, postChangePct: 0.22 },
+          { symbol: "SMH",   close: 268.40, changePct: 2.24,  change: 5.88,  high: 270.30, low: 263.40, open: 264.10, volume: 6100000,  preClose: null,   preChangePct: null,  postClose: 269.10, postChangePct: 0.26 },
+          { symbol: "AAPL",  close: 251.20, changePct: 0.64,  change: 1.60,  high: 252.40, low: 249.10, open: 249.80, volume: 31200000, preClose: null,   preChangePct: null,  postClose: 251.45, postChangePct: 0.10 },
+          { symbol: "MSFT",  close: 458.70, changePct: 0.88,  change: 4.00,  high: 461.20, low: 454.50, open: 455.20, volume: 18900000, preClose: null,   preChangePct: null,  postClose: 459.10, postChangePct: 0.09 },
+          { symbol: "META",  close: 636.40, changePct: 1.42,  change: 8.91,  high: 640.50, low: 627.80, open: 629.00, volume: 12100000, preClose: null,   preChangePct: null,  postClose: 637.20, postChangePct: 0.13 },
+          { symbol: "GOOGL", close: 196.80, changePct: -0.45, change: -0.89, high: 199.10, low: 195.40, open: 198.20, volume: 19800000, preClose: null,   preChangePct: null,  postClose: 196.50, postChangePct: -0.15 },
+          { symbol: "AMZN",  close: 232.50, changePct: 0.72,  change: 1.66,  high: 234.10, low: 230.20, open: 231.00, volume: 27400000, preClose: null,   preChangePct: null,  postClose: 232.80, postChangePct: 0.13 },
+          { symbol: "TSLA",  close: 398.60, changePct: -1.24, change: -5.00, high: 408.20, low: 394.50, open: 404.00, volume: 65200000, preClose: null,   preChangePct: null,  postClose: 397.40, postChangePct: -0.30 },
+          { symbol: "ORCL",  close: 192.40, changePct: 1.15,  change: 2.19,  high: 194.20, low: 190.10, open: 190.80, volume: 9200000,  preClose: null,   preChangePct: null,  postClose: 192.75, postChangePct: 0.18 },
+          { symbol: "QQQ",   close: 544.80, changePct: 1.12,  change: 6.03,  high: 547.20, low: 539.40, open: 540.50, volume: 34500000, preClose: null,   preChangePct: null,  postClose: 545.40, postChangePct: 0.11 },
+          { symbol: "SPY",   close: 618.20, changePct: 0.68,  change: 4.18,  high: 620.10, low: 614.60, open: 615.20, volume: 49100000, preClose: null,   preChangePct: null,  postClose: 618.55, postChangePct: 0.06 }
+        ]
+      }
     };
 
     function generateDemoLatest() {
-      // 產生 60 個交易日（跳過週末，截至 2026-12-11）
       const dates = [];
-      let dt = new Date(2026, 11, 11); // 2026-12-11 (週五)
+      let dt = new Date(2026, 11, 14);
       while (dates.length < 60) {
         const dow = dt.getDay();
         if (dow !== 0 && dow !== 6) {
-          const y = dt.getFullYear(), m = String(dt.getMonth() + 1).padStart(2, '0'), d = String(dt.getDate()).padStart(2, '0');
-          dates.unshift(`${y}-${m}-${d}`);
+          dates.unshift(`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`);
         }
         dt.setDate(dt.getDate() - 1);
       }
 
-      const makeDaily = (basePrice, scale, seed) => {
-        let cur = basePrice;
+      const makeDaily = (base, scale, seed) => {
+        let cur = base;
         return dates.map((ds, i) => {
-          const dow = new Date(ds + 'T00:00:00').getDay(); // 1~5
-          const wedBoost = dow === 3 ? 1.24 : (dow === 5 ? 1.08 : 1.0);
-          const wave = Math.sin((i + seed) * 0.45) * 0.35 + Math.cos((i + seed) * 1.13) * 0.28;
-          const spike = (i % 13 === 4 || i === 55) ? 1.65 : 1.0;
-          const amp = Math.round((430 + wave * 240) * wedBoost * spike * scale);
-          const dir = Math.sin((i + seed) * 0.72) >= -0.08 ? 1 : -1;
-          const er = 0.25 + Math.abs(Math.sin((i + seed) * 0.91)) * 0.62;
+          const dow = new Date(ds + 'T00:00:00').getDay();
+          const wed = dow === 3 ? 1.22 : (dow === 5 ? 1.07 : 1.0);
+          const amp = Math.round((460 + Math.sin((i + seed) * 0.45) * 180 + Math.cos((i + seed) * 1.1) * 140) * wed * ((i % 14 === 5) ? 1.55 : 1) * scale);
+          const dir = Math.sin((i + seed) * 0.68) >= -0.08 ? 1 : -1;
+          const er = 0.28 + Math.abs(Math.sin((i + seed) * 0.85)) * 0.58;
           const body = Math.round(amp * er) * dir;
-          const open = cur;
-          const close = Math.max(1000, open + body);
-          const topTail = Math.round((amp - Math.abs(body)) * (0.35 + ((i * 7) % 10) * 0.04));
-          const high = Math.max(open, close) + topTail;
+          const open = cur, close = Math.max(1000, open + body);
+          const high = Math.max(open, close) + Math.round((amp - Math.abs(body)) * 0.5);
           const low = high - amp;
-          cur = close + Math.round(Math.sin(i * 1.7) * 40 * scale);
-          return { date: ds, open, high, low, close, range: amp, pct: +(amp / open * 100).toFixed(2), volume: Math.round(75000 + amp * 65) };
+          cur = close + Math.round(Math.sin(i * 1.5) * 30 * scale);
+          return { date: ds, open, high, low, close, range: amp, pct: +(amp / open * 100).toFixed(2), volume: Math.round(72000 + amp * 60) };
         });
       };
 
       const makeMonths = (base, scale) => {
-        const arr = [];
-        let cur = base;
+        const arr = []; let cur = base;
         for (let i = 17; i >= 0; i--) {
           const d = new Date(2026, 11 - i, 1);
-          const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          const isBig = (i % 3 === 0 || i === 1);
-          const amp = Math.round((isBig ? 2350 + (i * 113 % 750) : 1380 + (i * 89 % 480)) * scale);
-          const o = cur;
-          const h = o + Math.round(amp * 0.62);
-          const l = h - amp;
-          const c = Math.round(l + amp * (0.38 + (i % 4) * 0.14));
+          const ym = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+          const amp = Math.round(((i % 3 === 0 || i === 1) ? 2300 + (i * 97 % 650) : 1360 + (i * 73 % 420)) * scale);
+          const o = cur, h = o + Math.round(amp * 0.6), l = h - amp, c = Math.round(l + amp * (0.35 + (i % 4) * 0.15));
           cur = c;
-          arr.push({ month: ym, period: `${ym} 合約週期`, open: o, high: h, low: l, close: c });
+          arr.push({ month: ym, period: `${ym} 合約`, open: o, high: h, low: l, close: c });
         }
         return arr;
       };
 
       const makeWeeks = (prefix, base, scale) => {
-        const arr = [];
-        let cur = base;
+        const arr = []; let cur = base;
         for (let i = 1; i <= 26; i++) {
-          const wNum = 24 + i;
-          const isBig = (i % 3 === 0 || i === 26);
-          const amp = Math.round((isBig ? 1120 + (i * 47 % 460) : 560 + (i * 31 % 280)) * scale);
-          const o = cur;
-          const h = o + Math.round(amp * 0.58);
-          const l = h - amp;
-          const c = Math.round(l + amp * (0.32 + (i % 5) * 0.13));
+          const wNum = 25 + i;
+          const amp = Math.round(((i % 3 === 0 || i === 26) ? 1080 + (i * 43 % 420) : 580 + (i * 29 % 260)) * scale);
+          const o = cur, h = o + Math.round(amp * 0.56), l = h - amp, c = Math.round(l + amp * (0.34 + (i % 5) * 0.13));
           cur = c;
-          arr.push({ week: `${prefix}${String(wNum).padStart(2, '0')}`, dateRange: `2026 W${wNum}`, open: o, high: h, low: l, close: c });
+          arr.push({ week: `${prefix}${String(wNum).padStart(2,'0')}`, dateRange: `2026 W${wNum}`, open: o, high: h, low: l, close: c });
         }
         return arr;
       };
 
       return {
-        updatedAt: "2026-12-11 15:40:00",
+        updatedAt: "2026-12-15 06:20:00",
         tw: {
-          day:  { history: makeDaily(38900, 1.0, 1),  monthly: makeMonths(34500, 1.0),  weekly: makeWeeks("2026-W", 37600, 1.0),  weeklySettle: makeWeeks("結算W", 37750, 1.05) },
-          full: { history: makeDaily(38900, 1.28, 3), monthly: makeMonths(34500, 1.22), weekly: makeWeeks("2026-W", 37600, 1.26), weeklySettle: makeWeeks("結算W", 37750, 1.30) }
+          day:  { history: makeDaily(38600, 1.0, 1),  monthly: makeMonths(34200, 1.0),  weekly: makeWeeks("2026-W", 37400, 1.0),  weeklySettle: makeWeeks("結算W", 37550, 1.05) },
+          full: { history: makeDaily(38600, 1.25, 3), monthly: makeMonths(34200, 1.22), weekly: makeWeeks("2026-W", 37400, 1.24), weeklySettle: makeWeeks("結算W", 37550, 1.28) }
         },
         us: {
-          nq: { history: makeDaily(22100, 0.62, 5), monthly: makeMonths(19800, 0.58), weekly: makeWeeks("NQ-W", 21400, 0.65) },
-          leaders: [
-            { symbol: "TSM",   name: "台積電 ADR", price: 214.80, chgPct: 2.35,  status: "強勢突破" },
-            { symbol: "NVDA",  name: "輝達",       price: 158.40, chgPct: 1.82,  status: "多頭排列" },
-            { symbol: "AVGO",  name: "博通",       price: 231.15, chgPct: 3.14,  status: "量增創高" },
-            { symbol: "AAPL",  name: "蘋果",       price: 248.60, chgPct: 0.42,  status: "高檔整理" },
-            { symbol: "MSFT",  name: "微軟",       price: 452.30, chgPct: -0.35, status: "區間震盪" },
-            { symbol: "META",  name: "Meta",       price: 628.90, chgPct: 1.15,  status: "守穩均線" },
-            { symbol: "AMZN",  name: "亞馬遜",     price: 229.40, chgPct: -0.68, status: "回測支撐" },
-            { symbol: "GOOGL", name: "Alphabet",   price: 194.20, chgPct: -1.12, status: "短線轉弱" }
-          ]
+          nq: { history: makeDaily(25800, 1.35, 5), monthly: makeMonths(22800, 0.92), weekly: makeWeeks("NQ-W", 24900, 1.15) },
+          leaders: DEMO_INTRADAY.us.leaders
         }
       };
     }
 
     /* ==========================================================================
-       2. 高度容錯欄位對應器與統計運算引擎
+       2. 工具函式與欄位正規化
        ========================================================================== */
-    const DOW_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
     const fmt = (n, d = 0) => (n === null || n === undefined || isNaN(n)) ? '--' : Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
     const fmtSign = (n, d = 0) => (n === null || n === undefined || isNaN(n)) ? '--' : (n > 0 ? '+' : '') + fmt(n, d);
 
@@ -1100,16 +1153,16 @@
       if (isNaN(range) || range <= 0) range = Math.max(0, high - low);
       let pct     = pickNum(item, ['pct', 'rangePct', 'ampPct'], NaN);
       if (isNaN(pct)) pct = open > 0 ? (range / open) * 100 : 0;
-      const volume = pickNum(item, ['volume', 'vol'], 0);
+      const volume = pickNum(item, ['volume', 'vol', 'v'], 0);
+      const barsCount = pickNum(item, ['bars'], 0);
       const chg = close - open;
       const er = range > 0 ? Math.abs(chg) / range : 0;
 
-      // 解析星期幾 (1~5)
       let dow = -1;
       const m = label.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
       if (m) dow = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay();
 
-      return { date: label, label, period: period || label, dow, open, high, low, close, chg, range: Math.round(range), pct, er, volume };
+      return { date: label, label, period: period || label, dow, open, high, low, close, chg, range: Math.round(range), pct, er, volume, bars: barsCount, ongoing: false, patched: false };
     }
 
     function calcPercentile(sorted, p) {
@@ -1157,65 +1210,6 @@
       };
     }
 
-    /* ==========================================================================
-       3. 全域狀態管理
-       ========================================================================== */
-    const state = {
-      globalSession: 'day',
-      intradaySession: 'day',
-      benchMode: 'cluster',
-      simMode: false,
-      manualOverride: null,
-      countdown: 300,
-
-      // Tab 2 (日振幅)
-      dailyMarket: 'tw.day',
-      dailyWindow: 20,         // 20 | 40 | 60 | 'all'
-      dailyChartMode: 'bar',   // 'bar' | 'hist' | 'eff'
-      dailyFilter: 'all',
-      dailySort: { key: 'date', asc: false },
-
-      // Tab 3 (月合約) & Tab 4 (週振幅)
-      monthMarket: 'tw.day',
-      monthChartMode: 'bar',
-      monthFilter: 'all',
-      weekCycle: 'weekly',
-      weekFilter: 'all',
-
-      // 雲端狀態
-      intraLive: false, intraHttp: 'INIT',
-      latestLive: false, latestHttp: 'INIT',
-      intradayData: JSON.parse(JSON.stringify(DEMO_INTRADAY)),
-      latestData: generateDemoLatest(),
-
-      // 圖表互動 hitboxes
-      hitboxes: { dailyMain: [], dailyDow: [], monthly: [], weekly: [] },
-
-      // Tab 5 籌碼與檢核
-      institutions: [
-        { name: '外資', spot: 363.21, fut: -106688, futDiff: 1387, call: 13390, callAmt: 13.11, put: 555 },
-        { name: '投信', spot: 90.96,  fut: 105536,  futDiff: 1087, call: -27831, callAmt: -22.91, put: 160 },
-        { name: '自營商', spot: 72.30, fut: -3980,  futDiff: 161,  call: 9517,  callAmt: 8.42, put: -7284 }
-      ],
-      oiWalls: [
-        { strike: 40000, call: 3120, put: 62,   vacuum: false },
-        { strike: 39700, call: 2240, put: 45,   vacuum: false },
-        { strike: 39500, call: 890,  put: 112,  vacuum: true  },
-        { strike: 39300, call: 460,  put: 215,  vacuum: true  },
-        { strike: 39000, call: 1380, put: 820,  vacuum: false },
-        { strike: 38700, call: 640,  put: 1150, vacuum: false },
-        { strike: 38500, call: 410,  put: 1940, vacuum: false }
-      ],
-      checklist: [
-        { text: '破底翻（Spring）：插針測 Put 牆後，3 根 5 分 K 內帶量收回', checked: true },
-        { text: '吞噬前高 UTAD：帶量長紅實體吃掉前高上影線，消化供給', checked: false },
-        { text: '突破 Call 牆不深回：高檔橫盤取代回檔，量能維持健康', checked: false },
-        { text: '日振幅尚未透支（< P90）且實體效率比 ER > 0.55', checked: true },
-        { text: '美股科技權值（TSM ADR / NVDA）同步共振助推', checked: true },
-        { text: '週／月振幅仍有剩餘延伸空間，未達極端透支區', checked: false }
-      ]
-    };
-
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -1225,7 +1219,57 @@
     }
 
     /* ==========================================================================
-       4. 雙軌雲端抓取與盤中極值自動併入運算
+       3. 全域狀態管理
+       ========================================================================== */
+    const state = {
+      t1Asset: 'day',            // 'day' | 'full' | 'night' | 'nq'
+      benchMode: 'cluster',      // 'cluster' | 'percentile' | 'custom'
+      simMode: false,
+      manualOverrides: {},       // per asset override
+      countdown: 300,
+
+      // Tab 2 (日振幅)
+      dailyMarket: 'tw.day',
+      dailyWindow: 20,
+      excludeOngoing: true,
+      dailyChartMode: 'bar',     // 'bar' | 'hist' | 'scatter'
+      dailyFilter: 'all',
+      dailySort: { key: 'date', asc: false },
+
+      // Tab 3 (週) & Tab 4 (月)
+      weekCycle: 'weekly',
+      weekSess: 'day',
+      weekFilter: 'all',
+      monthMarket: 'tw.day',
+      monthChartMode: 'bar',
+      monthFilter: 'all',
+
+      // 雲端同步狀態
+      intraLive: false, intraHttp: 'INIT',
+      latestLive: false, latestHttp: 'INIT',
+      intradayData: JSON.parse(JSON.stringify(DEMO_INTRADAY)),
+      latestData: generateDemoLatest(),
+
+      hitboxes: { dailyMain: [], dailyDow: [], weekly: [], monthly: [] },
+
+      institutions: [
+        { name: '外資', fut: -106688, futDiff: 1387, call: 13390, callAmt: 13.11 },
+        { name: '投信', fut: 105536,  futDiff: 1087, call: -27831, callAmt: -22.91 },
+        { name: '自營商', fut: -3980, futDiff: 161,  call: 9517,  callAmt: 8.42 }
+      ],
+      oiWalls: [
+        { strike: 39800, call: 3120, put: 60 },
+        { strike: 39500, call: 2240, put: 95 },
+        { strike: 39200, call: 1180, put: 210 },
+        { strike: 39000, call: 1450, put: 540 },
+        { strike: 38700, call: 720,  put: 1120 },
+        { strike: 38500, call: 410,  put: 1890 },
+        { strike: 38200, call: 220,  put: 2450 }
+      ]
+    };
+
+    /* ==========================================================================
+       4. 雙軌雲端抓取 + CME 5m 校正與未完盤防污染核心引擎
        ========================================================================== */
     async function syncAllCloud(isManual = false) {
       const ts = Date.now();
@@ -1239,7 +1283,11 @@
         if (rIntra.value.ok) {
           try {
             const j = await rIntra.value.json();
-            if (j && (j.day || j.full || j.night)) { state.intradayData = j; state.intraLive = true; state.manualOverride = null; }
+            if (j && (j.day || j.full || j.night || j.us)) {
+              state.intradayData = j;
+              state.intraLive = true;
+              state.manualOverrides = {};
+            }
           } catch (_) { state.intraLive = false; }
         } else state.intraLive = false;
       } else { state.intraHttp = 'OFFLINE / 404'; state.intraLive = false; }
@@ -1255,9 +1303,10 @@
       } else { state.latestHttp = 'OFFLINE / 404'; state.latestLive = false; }
 
       if (!state.intraLive && state.simMode) {
-        const s = getIntradayQuote();
-        const nc = s.close + Math.round((Math.random() - 0.5) * 140);
-        state.manualOverride = { open: s.open, high: Math.max(s.high, nc), low: Math.min(s.low, nc), close: nc };
+        const q = getActiveT1Quote();
+        const step = state.t1Asset === 'nq' ? 80 : 120;
+        const nc = Math.round(q.close + (Math.random() - 0.5) * step);
+        state.manualOverrides[state.t1Asset] = { open: q.open, high: Math.max(q.high, nc), low: Math.min(q.low, nc), close: nc };
       }
 
       state.countdown = 300;
@@ -1265,76 +1314,119 @@
       if (isManual) showToast(`同步完成｜盤中:${state.intraLive ? '雲端' : '示範'} / 盤後:${state.latestLive ? '雲端' : '示範'}`);
     }
 
-    function getIntradayQuote() {
-      const d = state.intradayData;
-      const base = d[state.intradaySession] || d.day || d.full || d.night || DEMO_INTRADAY.day;
-      return state.manualOverride ? { ...base, ...state.manualOverride } : base;
+    function getActiveT1Quote() {
+      const id = state.intradayData;
+      let base;
+      if (state.t1Asset === 'nq') {
+        const nq = id?.us?.nq || DEMO_INTRADAY.us.nq;
+        base = { open: nq.open, high: nq.high, low: nq.low, close: nq.close, ref: nq.ref || nq.open, volume: nq.volume || 0, symbol: nq.symbol || 'NQ=F', name: nq.name || '小那近月', phase: nq.sessionPhase || 'electronic', updatedAt: id?.us?.updatedAt || id?.updatedAt };
+      } else {
+        const s = id[state.t1Asset] || id.day || id.full || DEMO_INTRADAY.day;
+        base = { open: s.open, high: s.high, low: s.low, close: s.close, ref: s.ref || s.open, volume: s.volume || 0, symbol: id.symbol || 'TXF', name: id.name || '台指近', phase: id.activeSession || state.t1Asset, updatedAt: id.updatedAt };
+      }
+      const ov = state.manualOverrides[state.t1Asset];
+      return ov ? { ...base, ...ov } : base;
     }
 
-    // 取得日振幅歷史陣列（自動併入今日盤中最新極值）
-    function getNormalizedDaily(marketKey) {
+    /**
+     * 取得正規化後的日振幅序列，包含：
+     * 1. US NQ 自動以 intraday.us.nq.recentDays 校正/覆蓋近 5 日 CME 5m 完整日 K
+     * 2. 自動偵測並標記「進行中未完盤 K 線」(ongoing = true)
+     */
+    function getDailySeriesWithReconciliation(marketKey) {
       const ld = state.latestData;
+      const id = state.intradayData;
       let raw = [];
       if (marketKey === 'tw.day')  raw = extractArray(ld?.tw?.day?.history);
       if (marketKey === 'tw.full') raw = extractArray(ld?.tw?.full?.history);
       if (marketKey === 'us.nq')   raw = extractArray(ld?.us?.nq?.history);
-      const bars = raw.map(normalizeBar);
 
-      if (marketKey === 'tw.day' || marketKey === 'tw.full') {
-        const intra = marketKey === 'tw.day' ? (state.intradayData.day || getIntradayQuote()) : (state.intradayData.full || getIntradayQuote());
-        const cycleDate = state.intradayData.tradingCycle || (state.intradayData.updatedAt || '').slice(0, 10);
-        if (intra && intra.high && intra.low && bars.length) {
+      let bars = raw.map(normalizeBar);
+      let cmePatched = false;
+
+      if (marketKey === 'us.nq') {
+        const nq = id?.us?.nq;
+        const recent = Array.isArray(nq?.recentDays) ? nq.recentDays : [];
+        if (recent.length > 0) {
+          const map = new Map(bars.map(b => [b.date, b]));
+          recent.forEach(rd => {
+            if (!rd || !rd.date) return;
+            const nb = normalizeBar(rd, 0);
+            nb.patched = true;
+            map.set(nb.date, nb);
+            cmePatched = true;
+          });
+          bars = Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+        }
+        // 偵測最新一根 NQ 是否為進行中未完盤
+        if (bars.length && nq) {
           const last = bars[bars.length - 1];
+          const isOngoing = (last.date === nq.cmeDate && nq.sessionPhase !== 'closed' && (nq.bars > 0 && nq.bars < 250)) || (last.bars > 0 && last.bars < 250);
+          last.ongoing = !!isOngoing;
+        }
+      } else {
+        // TXF: 併入今日盤中即時極值並偵測是否進行中
+        const intra = marketKey === 'tw.full' ? (id.full || id.day) : (id.day || id.full);
+        const cycleDate = id.tradingCycle || (id.updatedAt || '').slice(0, 10);
+        if (intra && intra.high && intra.low && bars.length) {
           const range = Math.round(Math.max(0, intra.high - intra.low));
           const chg = intra.close - intra.open;
           const pct = intra.open > 0 ? (range / intra.open * 100) : 0;
           const er = range > 0 ? Math.abs(chg) / range : 0;
+          const last = bars[bars.length - 1];
+          const isLiveSession = id.activeSession && id.activeSession !== 'closed';
+
           if (cycleDate && last.date === cycleDate) {
-            Object.assign(last, { open: intra.open, high: Math.max(last.high, intra.high), low: Math.min(last.low, intra.low), close: intra.close, chg, range, pct, er });
+            Object.assign(last, { open: intra.open, high: Math.max(last.high, intra.high), low: Math.min(last.low, intra.low), close: intra.close, chg, range, pct, er, ongoing: !!isLiveSession });
           } else if (cycleDate && cycleDate > last.date) {
             const m = cycleDate.match(/^(\d{4})-(\d{2})-(\d{2})/);
             const dow = m ? new Date(+m[1], +m[2] - 1, +m[3]).getDay() : new Date().getDay();
-            bars.push({ date: cycleDate, label: cycleDate, period: cycleDate, dow, open: intra.open, high: intra.high, low: intra.low, close: intra.close, chg, range, pct, er, volume: intra.volume || 0 });
-          } else {
-            Object.assign(last, { open: intra.open, high: intra.high, low: intra.low, close: intra.close, chg, range, pct, er });
+            bars.push({ date: cycleDate, label: cycleDate, period: cycleDate, dow, open: intra.open, high: intra.high, low: intra.low, close: intra.close, chg, range, pct, er, volume: intra.volume || 0, bars: 0, ongoing: !!isLiveSession, patched: false });
           }
+        }
+      }
+
+      return { bars, cmePatched };
+    }
+
+    function getNormalizedWeekly(cycleKey, sess) {
+      const ld = state.latestData, id = state.intradayData;
+      let raw = cycleKey === 'nqWeekly' ? extractArray(ld?.us?.nq?.weekly) : extractArray((sess === 'full' ? ld?.tw?.full : ld?.tw?.day)?.[cycleKey]);
+      const bars = raw.map(normalizeBar);
+      if (bars.length) {
+        const last = bars[bars.length - 1];
+        const intra = cycleKey === 'nqWeekly' ? id?.us?.nq : (sess === 'full' ? id.full : id.day);
+        if (intra && intra.high && intra.low) {
+          last.high = Math.max(last.high, intra.high);
+          last.low = Math.min(last.low, intra.low);
+          last.close = intra.close || last.close;
+          last.range = Math.round(Math.max(0, last.high - last.low));
+          last.pct = last.open > 0 ? (last.range / last.open * 100) : 0;
         }
       }
       return bars;
     }
 
     function getNormalizedMonthly(marketKey) {
-      const ld = state.latestData;
+      const ld = state.latestData, id = state.intradayData;
       let raw = marketKey === 'tw.day' ? extractArray(ld?.tw?.day?.monthly) : (marketKey === 'tw.full' ? extractArray(ld?.tw?.full?.monthly) : extractArray(ld?.us?.nq?.monthly));
       const bars = raw.map(normalizeBar);
-      if (bars.length && (marketKey === 'tw.day' || marketKey === 'tw.full')) {
-        const intra = marketKey === 'tw.day' ? (state.intradayData.day || getIntradayQuote()) : (state.intradayData.full || getIntradayQuote());
+      if (bars.length) {
         const last = bars[bars.length - 1];
+        const intra = marketKey === 'us.nq' ? id?.us?.nq : (marketKey === 'tw.full' ? id.full : id.day);
         if (intra && intra.high && intra.low) {
-          last.high = Math.max(last.high, intra.high); last.low = Math.min(last.low, intra.low); last.close = intra.close || last.close;
-          last.range = Math.round(Math.max(0, last.high - last.low)); last.pct = last.open > 0 ? (last.range / last.open * 100) : 0;
-        }
-      }
-      return bars;
-    }
-
-    function getNormalizedWeekly(cycleKey, sess) {
-      const ld = state.latestData;
-      let raw = cycleKey === 'nqWeekly' ? extractArray(ld?.us?.nq?.weekly) : extractArray((sess === 'full' ? ld?.tw?.full : ld?.tw?.day)?.[cycleKey]);
-      const bars = raw.map(normalizeBar);
-      if (bars.length && cycleKey !== 'nqWeekly') {
-        const intra = sess === 'full' ? (state.intradayData.full || getIntradayQuote()) : (state.intradayData.day || getIntradayQuote());
-        const last = bars[bars.length - 1];
-        if (intra && intra.high && intra.low) {
-          last.high = Math.max(last.high, intra.high); last.low = Math.min(last.low, intra.low); last.close = intra.close || last.close;
-          last.range = Math.round(Math.max(0, last.high - last.low)); last.pct = last.open > 0 ? (last.range / last.open * 100) : 0;
+          last.high = Math.max(last.high, intra.high);
+          last.low = Math.min(last.low, intra.low);
+          last.close = intra.close || last.close;
+          last.range = Math.round(Math.max(0, last.high - last.low));
+          last.pct = last.open > 0 ? (last.range / last.open * 100) : 0;
         }
       }
       return bars;
     }
 
     /* ==========================================================================
-       5. 各分頁渲染邏輯
+       5. 渲染引擎
        ========================================================================== */
     function renderAll() {
       renderTopbar();
@@ -1347,27 +1439,40 @@
     }
 
     function renderTopbar() {
-      const bi = document.getElementById('badgeIntra');
-      bi.classList.toggle('live', state.intraLive);
-      document.getElementById('badgeIntraText').textContent = state.intraLive
-        ? `盤中 5m：雲端 (${(state.intradayData.updatedAt || '').slice(11, 16)})` : `盤中 5m：離線示範`;
-      const bl = document.getElementById('badgeLatest');
-      bl.classList.toggle('live', state.latestLive);
-      document.getElementById('badgeLatestText').textContent = state.latestLive ? `盤後大數據：已載入` : `盤後大數據：離線示範`;
-      document.querySelectorAll('#globalSessionPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.gs === state.globalSession));
+      const id = state.intradayData;
+      const pTxf = document.getElementById('pillTxf');
+      pTxf.classList.toggle('live', state.intraLive);
+      document.getElementById('pillTxfText').textContent = state.intraLive
+        ? `盤中 5m：雲端 (${(id.updatedAt || '').slice(11, 16)})` : `盤中 5m：離線示範`;
+
+      const pUs = document.getElementById('pillUs');
+      const hasUs = state.intraLive && id?.us?.nq?.close;
+      pUs.classList.toggle('live', !!hasUs);
+      const phaseMap = { regular: '正盤', electronic: '電子盤', break: '休盤', closed: '收盤' };
+      const ph = phaseMap[id?.us?.nq?.sessionPhase] || '電子盤';
+      document.getElementById('pillUsText').textContent = hasUs
+        ? `美股 5m：雲端 (${(id.us.updatedAt || id.updatedAt || '').slice(11, 16)} · ${ph})` : `美股 5m：離線示範 (${ph})`;
+
+      const pLat = document.getElementById('pillLatest');
+      pLat.classList.toggle('live', state.latestLive);
+      document.getElementById('pillLatestText').textContent = state.latestLive ? `盤後大數據：已載入` : `盤後大數據：離線示範`;
     }
 
-    /* --- TAB 1：盤中壘包戰情 --- */
-    function getIntradayBenchmarks() {
-      const mKey = state.intradaySession === 'full' ? 'tw.full' : 'tw.day';
-      const dBars = getNormalizedDaily(mKey);
-      const st20 = computeVolStats(dBars.slice(-20));
-      const st60 = computeVolStats(dBars.slice(-60));
+    /* --- TAB 1：盤中 5m 壘包看板 --- */
+    function getT1Benchmarks() {
+      const mKey = state.t1Asset === 'nq' ? 'us.nq' : (state.t1Asset === 'full' ? 'tw.full' : 'tw.day');
+      const { bars } = getDailySeriesWithReconciliation(mKey);
+      const completed = state.excludeOngoing ? bars.filter(b => !b.ongoing) : bars;
+      const baseBars = completed.length >= 5 ? completed : bars;
+      const st20 = computeVolStats(baseBars.slice(-20));
+      const st60 = computeVolStats(baseBars.slice(-60));
+
       if (state.benchMode === 'cluster') {
-        const b1 = st20.smallMean || 320, b2 = st20.r20 || 520, b3 = st20.largeMean || 760, b4 = Math.round(b3 * 1.32);
-        return [b1, b2, b3, b4];
+        return [st20.smallMean || 320, st20.r20 || 520, st20.largeMean || 760, st60.p90 || Math.round((st20.largeMean || 760) * 1.3)];
       }
-      if (state.benchMode === 'percentile') return [st60.p25 || 280, st60.p50 || 480, st60.p75 || 710, st60.p90 || 990];
+      if (state.benchMode === 'percentile') {
+        return [st60.p25 || 280, st60.p50 || 480, st60.p75 || 710, st60.p90 || 990];
+      }
       return [
         Math.max(10, +document.getElementById('cB1').value || 320),
         Math.max(20, +document.getElementById('cB2').value || 520),
@@ -1384,127 +1489,132 @@
         const hit = side === 'bull' ? (H >= target) : (L <= target);
         const hold = side === 'bull' ? (C >= target) : (C <= target);
         const dist = side === 'bull' ? (target - C) : (C - target);
+        const curMove = side === 'bull' ? Math.max(0, C - L) : Math.max(0, H - C);
+        const pct = Math.min(100, Math.round((curMove / (pts || 1)) * 100));
+
         let status = '未觸及', cls = '', bCls = 'badge-muted';
-        if (hold) { status = '已達標・站穩'; cls = side === 'bull' ? 'bull-hold' : 'bear-hold'; bCls = side === 'bull' ? 'badge-bull' : 'badge-bear'; maxHit = names[i]; }
-        else if (hit) { status = '觸及回落'; cls = 'retest'; bCls = 'badge-amber'; maxHit = names[i]; }
-        return { name: names[i], pts, target, status, cls, bCls, dist };
+        if (hold) { status = '已達標'; cls = side === 'bull' ? 'bull-hold' : 'bear-hold'; bCls = side === 'bull' ? 'badge-bull' : 'badge-bear'; maxHit = names[i]; }
+        else if (hit) { status = '已達標・回落'; cls = 'near'; bCls = 'badge-amber'; maxHit = names[i]; }
+        else if (pct >= 80) { status = '逼近目標'; cls = 'near'; bCls = 'badge-amber'; }
+
+        return { name: names[i], pts, target, status, cls, bCls, dist, pct };
       });
       return { items, maxHit };
     }
 
     function renderTab1() {
-      const d = getIntradayQuote();
-      const benches = getIntradayBenchmarks();
-      const range = Math.max(0, d.high - d.low);
-      const ref = d.ref || d.open;
-      const chg = d.close - ref;
+      const q = getActiveT1Quote();
+      const benches = getT1Benchmarks();
+      const range = Math.max(0, q.high - q.low);
+      const ref = q.ref || q.open;
+      const chg = q.close - ref;
       const chgPct = ref ? (chg / ref * 100) : 0;
-      const posPct = range > 0 ? Math.round(((d.close - d.low) / range) * 100) : 50;
+      const er = range > 0 ? Math.abs(q.close - q.open) / range : 0;
 
-      // 多週期消耗條
-      const dPct = Math.min(180, Math.round(range / (benches[1] || 1) * 100));
-      document.getElementById('mtfDayPct').textContent = `${dPct}%`;
-      document.getElementById('mtfDayVal').textContent = `${fmt(range)} / ${fmt(benches[1])} 點`;
-      document.getElementById('mtfDayBar').style.width = `${Math.min(100, dPct)}%`;
+      document.querySelectorAll('#t1AssetPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.a === state.t1Asset));
 
-      const wBars = getNormalizedWeekly('weekly', state.globalSession), wSt = computeVolStats(wBars);
-      const wNow = wBars.length ? wBars[wBars.length - 1].range : 0;
-      const wPct = Math.min(180, Math.round(wNow / (wSt.mean || 1) * 100));
-      document.getElementById('mtfWeekPct').textContent = `${wPct}%`;
-      document.getElementById('mtfWeekVal').textContent = `${fmt(wNow)} / ${fmt(wSt.mean)} 點`;
-      document.getElementById('mtfWeekBar').style.width = `${Math.min(100, wPct)}%`;
+      document.getElementById('t1SymbolBadge').textContent = `${q.symbol} ${q.name}`;
+      const hp = document.getElementById('t1HeroPrice');
+      hp.textContent = fmt(q.close, state.t1Asset === 'nq' ? 1 : 0);
+      hp.className = `num ${chg >= 0 ? 'text-bull' : 'text-bear'}`;
+      const hc = document.getElementById('t1HeroChg');
+      hc.textContent = `${fmtSign(chg, state.t1Asset === 'nq' ? 1 : 0)} (${fmtSign(chgPct, 2)}%)`;
+      hc.className = `badge num ${chg >= 0 ? 'badge-bull' : 'badge-bear'}`;
 
-      const mBars = getNormalizedMonthly(state.globalSession === 'full' ? 'tw.full' : 'tw.day'), mSt = computeVolStats(mBars);
-      const mNow = mBars.length ? mBars[mBars.length - 1].range : 0;
-      const mPct = Math.min(180, Math.round(mNow / (mSt.mean || 1) * 100));
-      document.getElementById('mtfMonthPct').textContent = `${mPct}%`;
-      document.getElementById('mtfMonthVal').textContent = `${fmt(mNow)} / ${fmt(mSt.mean)} 點`;
-      document.getElementById('mtfMonthBar').style.width = `${Math.min(100, mPct)}%`;
+      const phMap = { day: '日盤', full: '全盤', night: '夜盤', regular: '美股正盤', electronic: 'CME電子盤', break: '休盤', closed: '收盤' };
+      document.getElementById('t1PhaseBadge').textContent = phMap[q.phase] || q.phase;
+      document.getElementById('t1UpdateLabel').textContent = `更新：${q.updatedAt || '--'}`;
 
-      // 報價與極值
-      document.getElementById('t1Symbol').textContent = `${state.intradayData.symbol || 'TXF'} ${state.intradayData.name || '台指近'}`;
-      document.getElementById('t1HeroPrice').textContent = fmt(d.close);
-      document.getElementById('t1HeroPrice').className = `num ${chg >= 0 ? 'text-bull' : 'text-bear'}`;
-      const chgEl = document.getElementById('t1HeroChg');
-      chgEl.textContent = `${fmtSign(chg)} (${fmtSign(chgPct, 2)}%)`;
-      chgEl.className = `badge num ${chg >= 0 ? 'badge-bull' : 'badge-bear'}`;
-      document.getElementById('t1Updated').textContent = `更新：${state.intradayData.updatedAt || '--'}`;
+      document.getElementById('inO').value = q.open;
+      document.getElementById('inH').value = q.high;
+      document.getElementById('inL').value = q.low;
+      document.getElementById('inC').value = q.close;
+      document.getElementById('t1Vol').textContent = fmt(q.volume);
+      document.getElementById('t1RangeVal').textContent = `${fmt(range, state.t1Asset === 'nq' ? 1 : 0)} 點`;
+      document.getElementById('t1RangePct').textContent = `${(ref ? range / ref * 100 : 0).toFixed(2)}%`;
+      document.getElementById('t1ErVal').textContent = er.toFixed(2);
+      document.getElementById('t1ErLbl').textContent = er >= 0.6 ? '單邊趨勢' : (er <= 0.3 ? '洗盤雙巴' : '中性');
 
-      document.getElementById('t1O').textContent = fmt(d.open);
-      document.getElementById('t1H').textContent = fmt(d.high);
-      document.getElementById('t1L').textContent = fmt(d.low);
-      document.getElementById('t1C').textContent = fmt(d.close);
-      document.getElementById('t1V').textContent = fmt(d.volume || 0);
-      document.getElementById('t1R').textContent = `${fmt(range)} 點`;
-      document.getElementById('t1RPct').textContent = `${(ref ? range / ref * 100 : 0).toFixed(2)}%`;
-      document.getElementById('t1PosPct').textContent = `${posPct}%`;
-      document.getElementById('t1PosLbl').textContent = posPct >= 75 ? '高檔強勢' : (posPct <= 25 ? '低檔壓制' : '中軸震盪');
-      const pb = document.getElementById('t1PosBar');
-      pb.style.width = `${Math.max(0, Math.min(100, posPct))}%`;
-      pb.style.background = posPct >= 65 ? 'var(--bull)' : (posPct <= 35 ? 'var(--bear)' : 'var(--cyan)');
+      const ampPctHr = Math.min(100, Math.round((range / (benches[3] || 1)) * 100));
+      document.getElementById('t1AmpProgressText').textContent = `當下 ${fmt(range)} 點 ／ 2B均振 ${fmt(benches[1])} 點 ／ HR(P90) ${fmt(benches[3])} 點 (${ampPctHr}%)`;
+      document.getElementById('t1AmpProgressBar').style.width = `${ampPctHr}%`;
 
-      document.querySelectorAll('#t1SessionPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.s === state.intradaySession));
+      const bull = evalBases('bull', q.high, q.low, q.close, benches);
+      const bear = evalBases('bear', q.high, q.low, q.close, benches);
+      document.getElementById('bullSummaryBadge').textContent = `最高觸及：${bull.maxHit}`;
+      document.getElementById('bearSummaryBadge').textContent = `最高觸及：${bear.maxHit}`;
 
-      const bull = evalBases('bull', d.high, d.low, d.close, benches);
-      const bear = evalBases('bear', d.high, d.low, d.close, benches);
-      document.getElementById('bullBadge').textContent = `最高觸及：${bull.maxHit}`;
-      document.getElementById('bearBadge').textContent = `最高觸及：${bear.maxHit}`;
-
+      const dec = state.t1Asset === 'nq' ? 1 : 0;
       const renderCards = (id, items, isBull) => {
         document.getElementById(id).innerHTML = items.map(it => `
           <div class="base-card ${it.cls}">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-weight:700;">${it.name} <span class="num text-sub">(${isBull ? '+' : '-'}${it.pts})</span></span>
+              <span style="font-weight:700;">${it.name} <span class="num text-sub">(${isBull ? '+' : '-'}${fmt(it.pts)})</span></span>
               <span class="badge ${it.bCls}">${it.status}</span>
             </div>
-            <div class="base-price num ${isBull ? 'text-bull' : 'text-bear'}">${fmt(it.target)}</div>
-            <div class="num text-sub" style="font-size:11px;">${it.dist > 0 ? `距現價 ${isBull ? '+' : '-'}${fmt(it.dist)} 點` : `已超額 ${fmt(Math.abs(it.dist))} 點`}</div>
+            <div class="base-price num ${isBull ? 'text-bull' : 'text-bear'}">${fmt(it.target, dec)}</div>
+            <div class="num text-sub" style="font-size:11px;">${it.dist > 0 ? `距現價 ${isBull ? '+' : '-'}${fmt(it.dist, dec)} 點` : `已超額 ${fmt(Math.abs(it.dist), dec)} 點`}</div>
+            <div class="progress-track" style="height:5px;"><div class="progress-fill" style="width:${it.pct}%; background:${isBull ? 'var(--bull)' : 'var(--bear)'};"></div></div>
           </div>
         `).join('');
       };
-      renderCards('bullGrid', bull.items, true);
-      renderCards('bearGrid', bear.items, false);
+      renderCards('bullBaseGrid', bull.items, true);
+      renderCards('bearBaseGrid', bear.items, false);
 
-      const hist = (state.intradayData.history || []).slice(0, 12);
+      // 12 筆 5 分鐘刷新紀錄
+      const isNq = state.t1Asset === 'nq';
+      const hist = (isNq ? (state.intradayData?.us?.nqHistory || []) : (state.intradayData?.history || [])).slice(0, 12);
+      document.getElementById('t1HistTitle').textContent = `⏱️ 最近 12 筆 5 分鐘刷新紀錄（${isNq ? '小那 NQ' : '台指 TXF'}）`;
       document.getElementById('t1HistBody').innerHTML = hist.map((r, i) => {
         const prev = hist[i + 1], delta = prev ? (r.close - prev.close) : 0;
         const bS = evalBases('bull', r.high, r.low, r.close, benches);
         const sS = evalBases('bear', r.high, r.low, r.close, benches);
+        const tag = isNq ? (phMap[r.phase] || r.phase || '電子盤') : (r.session === 'night' ? '夜盤' : '日盤');
         return `<tr>
           <td style="color:var(--cyan); font-weight:700;">${r.time}</td>
-          <td><span class="badge ${r.session === 'night' ? 'badge-muted' : 'badge-cyan'}">${r.session === 'night' ? '夜盤' : '日盤'}</span></td>
-          <td style="font-weight:700;">${fmt(r.close)}</td>
-          <td class="${delta > 0 ? 'text-bull' : (delta < 0 ? 'text-bear' : 'text-sub')}">${prev ? fmtSign(delta) : '--'}</td>
-          <td class="text-bull">${fmt(r.high)}</td><td class="text-bear">${fmt(r.low)}</td>
-          <td class="text-amber">${fmt(r.range)}</td>
+          <td><span class="badge badge-muted">${tag}</span></td>
+          <td style="font-weight:700;">${fmt(r.close, dec)}</td>
+          <td class="${delta > 0 ? 'text-bull' : (delta < 0 ? 'text-bear' : 'text-sub')}">${prev ? fmtSign(delta, dec) : '--'}</td>
+          <td class="text-bull">${fmt(r.high, dec)}</td><td class="text-bear">${fmt(r.low, dec)}</td>
+          <td class="text-amber">${fmt(r.range, dec)}</td>
           <td><span class="badge ${bS.maxHit === '未上壘' ? 'badge-muted' : 'badge-bull'}">${bS.maxHit}</span></td>
           <td><span class="badge ${sS.maxHit === '未上壘' ? 'badge-muted' : 'badge-bear'}">${sS.maxHit}</span></td>
         </tr>`;
       }).join('');
     }
 
-    /* --- TAB 2：日振幅統計與圖表 (核心新增) --- */
+    /* --- TAB 2：日振幅統計與圖表 --- */
     function renderTab2() {
-      const allBars = getNormalizedDaily(state.dailyMarket);
-      const winBars = state.dailyWindow === 'all' ? allBars : allBars.slice(-state.dailyWindow);
-      const st20 = computeVolStats(allBars.slice(-20));
-      const st = computeVolStats(winBars, st20.r20);
-      const today = winBars[winBars.length - 1] || { date: '--', dow: -1, open: 0, high: 0, low: 0, close: 0, range: 0, pct: 0, er: 0 };
+      const { bars: allBars, cmePatched } = getDailySeriesWithReconciliation(state.dailyMarket);
+      const today = allBars[allBars.length - 1] || { date: '--', dow: -1, open: 0, high: 0, low: 0, close: 0, range: 0, pct: 0, er: 0, ongoing: false };
+
+      // 若勾選排除進行中未完盤，基準分母嚴格排除 ongoing === true
+      const basePool = state.excludeOngoing ? allBars.filter(b => !b.ongoing) : allBars;
+      const winBase = state.dailyWindow === 'all' ? basePool : basePool.slice(-state.dailyWindow);
+      const st20 = computeVolStats(basePool.slice(-20));
+      const st = computeVolStats(winBase, st20.r20);
+
+      // 圖表與表格顯示用（含今日）
+      const displayBars = state.dailyWindow === 'all' ? allBars : allBars.slice(-state.dailyWindow);
 
       document.querySelectorAll('#dailyMarketPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dm === state.dailyMarket));
       document.querySelectorAll('#dailyWindowPills .pill-btn').forEach(b => b.classList.toggle('active', String(b.dataset.dw) === String(state.dailyWindow)));
+      document.getElementById('chkExcludeOngoing').checked = state.excludeOngoing;
+      document.getElementById('dCmePatchedBadge').style.display = (state.dailyMarket === 'us.nq' && cmePatched) ? 'inline-flex' : 'none';
+      document.getElementById('dOngoingTag').style.display = (today.ongoing && state.excludeOngoing) ? 'inline-flex' : 'none';
 
-      // 計算今日 PR 百分位與連 N 日低波動偵測
-      const lessCount = winBars.filter(b => b.range < today.range).length;
-      const pr = winBars.length ? Math.round((lessCount / winBars.length) * 100) : 0;
+      // PR 排名（嚴格對照完整收盤基準分母 winBase）
+      const lessCount = winBase.filter(b => b.range < today.range).length;
+      const pr = winBase.length ? Math.round((lessCount / winBase.length) * 100) : 0;
+
       let lowStreak = 0;
-      for (let i = winBars.length - 1; i >= 0; i--) {
-        if (winBars[i].range < st.smallMean) lowStreak++; else break;
+      for (let i = basePool.length - 1; i >= 0; i--) {
+        if (basePool[i].range < st.smallMean) lowStreak++; else break;
       }
 
       const consumeRatio = st20.r20 ? Math.round((today.range / st20.r20) * 100) : 0;
-      document.getElementById('dTodayDate').textContent = `${today.date} ${today.dow >= 0 ? `(週${DOW_NAMES[today.dow]})` : ''}`;
-      document.getElementById('dPrBadge').textContent = `PR ${pr} (贏過 ${pr}% 交易日)`;
+      document.getElementById('dTodayDateBadge').textContent = `${today.date} ${today.dow >= 0 ? `(週${DOW_NAMES[today.dow]})` : ''}`;
+      document.getElementById('dPrBadge').textContent = `PR ${pr} (贏過 ${pr}% 完盤日)`;
       document.getElementById('dTodayRange').textContent = `${fmt(today.range)} 點`;
       document.getElementById('dTodayPct').textContent = `${today.pct.toFixed(2)}%`;
       document.getElementById('dConsumeRatio').textContent = `${consumeRatio}%`;
@@ -1515,13 +1625,12 @@
       let regText = '常態波動區間', regCls = 'badge-cyan', stateDesc = '波動處於 20 日常態區間內';
       if (today.range >= st.p90) { regText = '🔥 極端波動擴張 (>P90)'; regCls = 'badge-extreme'; stateDesc = '單日極端行情，留意尾盤獲利了結'; }
       else if (today.range >= st.largeMean) { regText = '⚡ 突破大波動均值'; regCls = 'badge-bull'; stateDesc = '單邊趨勢擴張中，順勢操作優先'; }
-      else if (lowStreak >= 2) { regText = `⚠️ 連 ${lowStreak} 日壓縮警示`; regCls = 'badge-amber'; stateDesc = `連 ${lowStreak} 日低於小波動均值，變盤在即`; }
-      else if (today.range < st.smallMean) { regText = '壓縮整理 (<小波均)'; regCls = 'badge-muted'; stateDesc = '今日振幅偏小，留意盤中突破補量'; }
+      else if (lowStreak >= 2) { regText = `⚠️ 連 ${lowStreak} 日壓縮警示`; regCls = 'badge-amber'; stateDesc = `前 ${lowStreak} 完盤日低於小波均，變盤在即`; }
+      else if (today.range < st.smallMean) { regText = '壓縮整理 (<小波均)'; regCls = 'badge-muted'; stateDesc = today.ongoing ? '盤中仍在發酵，靜待主盤放量' : '振幅偏小，留意次日突破補量'; }
       const rBadge = document.getElementById('dRegimeAlert');
       rBadge.textContent = regText; rBadge.className = `badge ${regCls}`;
       document.getElementById('dVolStateText').textContent = stateDesc;
 
-      // 雙向目標推演
       const mkDLine = (lbl, baseP, amp, isLong) => {
         const tgt = isLong ? (baseP + amp) : (baseP - amp);
         const rem = isLong ? (tgt - today.close) : (today.close - tgt);
@@ -1537,10 +1646,10 @@
         mkDLine('小波動均值', today.high, st.smallMean, false) + mkDLine('20日均振幅', today.high, st20.r20, false) +
         mkDLine('大波動均值', today.high, st.largeMean, false) + mkDLine('P90 極端', today.high, st.p90, false);
 
-      // 8 張 KPI
+      // 8 KPI 卡片
       document.getElementById('dKpiR20').textContent = `${fmt(st20.r20)} 點`;
       document.getElementById('dKpiR20Pct').textContent = `${st20.r20Pct.toFixed(2)}%`;
-      document.getElementById('dKpiWinMean').textContent = `${fmt(st.mean)} 點 (${st.count}日)`;
+      document.getElementById('dKpiWinMean').textContent = `${fmt(st.mean)} 點 (${st.count}完盤日)`;
       document.getElementById('dKpiSmall').textContent = `${fmt(st.smallMean)} 點`;
       document.getElementById('dKpiSmallDays').textContent = `${st.smallDays} 天`;
       document.getElementById('dKpiSmallProb').textContent = `${st.smallProb}%`;
@@ -1561,25 +1670,22 @@
       document.getElementById('dKpiErLbl').textContent = st.avgEr >= 0.55 ? '近期偏單邊趨勢盤' : (st.avgEr <= 0.40 ? '近期偏高洗盤結構' : '趨勢與震盪交替');
 
       // 篩選與排序歷史表
-      let list = [...winBars].filter(b => {
+      let list = [...displayBars].filter(b => {
         if (state.dailyFilter === 'large') return b.range >= st20.r20;
         if (state.dailyFilter === 'small') return b.range < st20.r20;
-        if (state.dailyFilter === 'extreme') return b.range >= st.p90;
-        if (state.dailyFilter === 'up') return b.close >= b.open;
-        if (state.dailyFilter === 'down') return b.close < b.open;
         return true;
       });
       const sk = state.dailySort.key, sDir = state.dailySort.asc ? 1 : -1;
       list.sort((a, b) => (sk === 'date' ? a.date.localeCompare(b.date) : a[sk] - b[sk]) * sDir);
 
       document.getElementById('dailyTableBody').innerHTML = list.map(b => {
-        const isToday = b.date === today.date;
         const mult = st20.r20 ? (b.range / st20.r20).toFixed(2) : '0.00';
         let badge = '<span class="badge badge-muted">小波動</span>';
-        if (b.range >= st.p90) badge = '<span class="badge badge-extreme">極端(&gt;P90)</span>';
+        if (b.ongoing) badge = '<span class="badge badge-amber">進行中(不計分母)</span>';
+        else if (b.range >= st.p90) badge = '<span class="badge badge-extreme">極端(&gt;P90)</span>';
         else if (b.range >= st20.r20) badge = '<span class="badge badge-bull">大波動</span>';
-        return `<tr class="${isToday ? 'active-row' : ''}">
-          <td style="font-weight:700;">${b.date} <span class="text-sub">${b.dow >= 0 ? `(${DOW_NAMES[b.dow]})` : ''}</span>${isToday ? ' <span class="badge badge-cyan">今</span>' : ''}</td>
+        return `<tr class="${b.ongoing ? 'active-row' : ''}">
+          <td style="font-weight:700;">${b.date} <span class="text-sub">${b.dow >= 0 ? `(${DOW_NAMES[b.dow]})` : ''}</span>${b.patched ? ' <span class="badge badge-bear">5m校</span>' : ''}</td>
           <td>${fmt(b.open)}</td><td class="text-bull">${fmt(b.high)}</td><td class="text-bear">${fmt(b.low)}</td>
           <td style="font-weight:700;">${fmt(b.close)}</td>
           <td class="${b.chg >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(b.chg)}</td>
@@ -1591,8 +1697,8 @@
       }).join('');
 
       if (document.getElementById('tab2').classList.contains('active')) {
-        drawDailyMainCanvas(winBars, st, st20.r20);
-        drawDailyDowCanvas(winBars, st20.r20);
+        drawDailyMainCanvas(displayBars, winBase, st, st20.r20);
+        drawDailyDowCanvas(winBase, st20.r20);
       }
     }
 
@@ -1609,20 +1715,19 @@
       return { ctx, W: rect.width, H: rect.height };
     }
 
-    function drawDailyMainCanvas(bars, st, r20) {
+    function drawDailyMainCanvas(bars, baseBars, st, r20) {
       const c = setupCanvas('dailyMainCanvas');
       if (!c || !bars.length) return;
       const { ctx, W, H } = c;
-      const pad = { top: 24, right: 56, bottom: 28, left: 16 };
+      const pad = { top: 24, right: 56, bottom: 28, left: 22 };
       const plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
       ctx.clearRect(0, 0, W, H);
       state.hitboxes.dailyMain = [];
 
-      if (state.dailyChartMode === 'bar' || state.dailyChartMode === 'eff') {
-        const maxV = Math.max(st.max, st.largeMean, r20) * 1.12 || 1000;
+      if (state.dailyChartMode === 'bar') {
+        const maxV = Math.max(...bars.map(b => b.range), st.largeMean, r20) * 1.12 || 1000;
         const yOf = v => pad.top + ((maxV - v) / maxV) * plotH;
 
-        // 水平網格
         ctx.strokeStyle = '#1e293b'; ctx.fillStyle = '#64748b'; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'left';
         for (let i = 0; i <= 4; i++) {
           const v = (maxV * i) / 4, y = yOf(v);
@@ -1630,91 +1735,68 @@
           ctx.fillText(fmt(Math.round(v)), W - pad.right + 5, y + 4);
         }
 
-        const slotW = plotW / bars.length;
-        const bw = Math.max(3, Math.min(24, slotW * 0.66));
+        const slotW = plotW / bars.length, bw = Math.max(3, Math.min(24, slotW * 0.66));
         const ma5Pts = [];
 
         bars.forEach((b, i) => {
           const x = pad.left + i * slotW + (slotW - bw) / 2;
           const y = yOf(b.range), bh = Math.max(2, pad.top + plotH - y);
-          const isCur = i === bars.length - 1;
+          let col = 'rgba(56, 189, 248, 0.58)';
+          if (b.ongoing) col = 'rgba(245, 158, 11, 0.45)';
+          else if (b.range >= st.p90) col = 'rgba(217, 70, 239, 0.85)';
+          else if (b.range >= r20) col = 'rgba(239, 68, 68, 0.78)';
+          ctx.fillStyle = col;
+          ctx.fillRect(x, y, bw, bh);
+          if (b.ongoing || i === bars.length - 1) { ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(x, y, bw, bh); }
 
-          if (state.dailyChartMode === 'bar') {
-            let col = 'rgba(56, 189, 248, 0.58)';
-            if (b.range >= st.p90) col = 'rgba(217, 70, 239, 0.85)';
-            else if (b.range >= r20) col = 'rgba(239, 68, 68, 0.78)';
-            ctx.fillStyle = col;
-            ctx.fillRect(x, y, bw, bh);
-          } else {
-            // 總振幅外框 + 實體內柱
-            ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
-            ctx.fillRect(x, y, bw, bh);
-            const bodyPts = Math.abs(b.chg);
-            const yB = yOf(bodyPts), hB = Math.max(2, pad.top + plotH - yB);
-            ctx.fillStyle = b.chg >= 0 ? 'rgba(239, 68, 68, 0.88)' : 'rgba(16, 185, 129, 0.88)';
-            ctx.fillRect(x + bw * 0.15, yB, bw * 0.7, hB);
-          }
-
-          if (isCur) { ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(x, y, bw, bh); }
-
-          // 5日滾動均線
           const slice5 = bars.slice(Math.max(0, i - 4), i + 1);
-          const ma5 = slice5.reduce((a, v) => a + v.range, 0) / slice5.length;
-          ma5Pts.push({ x: x + bw / 2, y: yOf(ma5) });
+          ma5Pts.push({ x: x + bw / 2, y: yOf(slice5.reduce((a, v) => a + v.range, 0) / slice5.length) });
 
-          const step = Math.max(1, Math.ceil(bars.length / 8));
-          if (i % step === 0 || isCur) {
+          if (i % Math.max(1, Math.ceil(bars.length / 8)) === 0 || i === bars.length - 1) {
             ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.font = '9.5px ui-monospace, monospace';
             ctx.fillText(b.date.slice(5), x + bw / 2, H - 8);
           }
-          state.hitboxes.dailyMain.push({ x, w: bw, type: 'bar', bar: b, isCur, r20, p90: st.p90 });
+          state.hitboxes.dailyMain.push({ x, w: bw, type: 'bar', bar: b });
         });
 
-        // 繪製 5 日均線曲線與三條水平基準線 (僅柱狀模式)
-        if (state.dailyChartMode === 'bar') {
-          ctx.save();
-          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.beginPath();
-          ma5Pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-          ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.beginPath();
+        ma5Pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke(); ctx.restore();
 
-          [
-            { v: st.smallMean, lbl: `小波均 ${fmt(st.smallMean)}`, col: '#38bdf8' },
-            { v: r20,          lbl: `R̄20 ${fmt(r20)}`,             col: '#f59e0b' },
-            { v: st.largeMean, lbl: `大波均 ${fmt(st.largeMean)}`, col: '#ef4444' }
-          ].forEach(r => {
-            const y = yOf(r.v);
-            ctx.save(); ctx.strokeStyle = r.col; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
-            ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
-            ctx.fillStyle = r.col; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
-            ctx.fillText(r.lbl, pad.left + 4, y - 4); ctx.restore();
-          });
-        }
-      } else {
-        // 模式 2：振幅分佈直方圖 (Histogram + CDF)
+        [
+          { v: st.smallMean, lbl: `小波均 ${fmt(st.smallMean)}`, col: '#38bdf8' },
+          { v: r20,          lbl: `R̄20 ${fmt(r20)}`,             col: '#f59e0b' },
+          { v: st.largeMean, lbl: `大波均 ${fmt(st.largeMean)}`, col: '#ef4444' }
+        ].forEach(r => {
+          const y = yOf(r.v);
+          ctx.save(); ctx.strokeStyle = r.col; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+          ctx.fillStyle = r.col; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(r.lbl, pad.left + 4, y - 4); ctx.restore();
+        });
+      } else if (state.dailyChartMode === 'hist') {
+        const src = baseBars.length ? baseBars : bars;
         const minV = st.min, maxV = st.max || 1000, bins = 8;
         const step = Math.max(50, Math.ceil((maxV - minV + 1) / bins / 50) * 50);
         const startV = Math.floor(minV / 50) * 50;
         const buckets = [];
         for (let i = 0; i < bins; i++) {
           const lo = startV + i * step, hi = lo + step;
-          const cnt = bars.filter(b => b.range >= lo && (i === bins - 1 ? b.range <= hi + 9999 : b.range < hi)).length;
+          const cnt = src.filter(b => b.range >= lo && (i === bins - 1 ? b.range <= hi + 9999 : b.range < hi)).length;
           buckets.push({ lo, hi, cnt });
         }
         let cum = 0;
-        buckets.forEach(bk => { cum += bk.cnt; bk.cdf = Math.round(cum / bars.length * 100); });
+        buckets.forEach(bk => { cum += bk.cnt; bk.cdf = Math.round(cum / src.length * 100); });
         const maxCnt = Math.max(...buckets.map(b => b.cnt), 1);
         const todayR = bars[bars.length - 1].range;
         const slotW = plotW / bins, bw = slotW * 0.65;
 
         buckets.forEach((bk, i) => {
           const x = pad.left + i * slotW + (slotW - bw) / 2;
-          const bh = (bk.cnt / maxCnt) * plotH;
-          const y = pad.top + plotH - bh;
+          const bh = (bk.cnt / maxCnt) * plotH, y = pad.top + plotH - bh;
           const isTodayBin = todayR >= bk.lo && (i === bins - 1 || todayR < bk.hi);
           ctx.fillStyle = isTodayBin ? 'rgba(245, 158, 11, 0.85)' : 'rgba(56, 189, 248, 0.52)';
           ctx.fillRect(x, y, bw, bh);
-          if (isTodayBin) { ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(x, y, bw, bh); }
-
           ctx.fillStyle = '#e2e8f0'; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
           ctx.fillText(`${bk.cnt}次`, x + bw / 2, y - 5);
           ctx.fillStyle = '#94a3b8'; ctx.font = '9.5px ui-monospace, monospace';
@@ -1722,18 +1804,36 @@
           state.hitboxes.dailyMain.push({ x, w: bw, type: 'hist', bk, isTodayBin });
         });
 
-        // CDF 折線 (0~100%)
         ctx.save(); ctx.strokeStyle = '#d946ef'; ctx.lineWidth = 2; ctx.beginPath();
         buckets.forEach((bk, i) => {
-          const cx = pad.left + i * slotW + slotW / 2;
-          const cy = pad.top + ((100 - bk.cdf) / 100) * plotH;
+          const cx = pad.left + i * slotW + slotW / 2, cy = pad.top + ((100 - bk.cdf) / 100) * plotH;
           i === 0 ? ctx.moveTo(cx, cy) : ctx.lineTo(cx, cy);
         });
-        ctx.stroke();
-        ctx.fillStyle = '#f0abfc'; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'left';
-        ctx.fillText('100%', W - pad.right + 5, pad.top + 4);
-        ctx.fillText('50%', W - pad.right + 5, pad.top + plotH / 2 + 4);
-        ctx.restore();
+        ctx.stroke(); ctx.restore();
+      } else {
+        // 散佈圖：X = 振幅, Y = 效率比 ER (0~1)
+        const maxR = Math.max(...bars.map(b => b.range), r20) * 1.1 || 1000;
+        const xOf = r => pad.left + (r / maxR) * plotW;
+        const yOf = er => pad.top + (1 - er) * plotH;
+
+        ctx.strokeStyle = '#1e293b'; ctx.fillStyle = '#64748b'; ctx.font = '10px ui-monospace, monospace';
+        [0, 0.25, 0.5, 0.75, 1].forEach(v => {
+          const y = yOf(v);
+          ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+          ctx.textAlign = 'left'; ctx.fillText(`ER ${v.toFixed(2)}`, W - pad.right + 4, y + 4);
+        });
+        // R20 垂直參考線
+        const xR = xOf(r20);
+        ctx.save(); ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(xR, pad.top); ctx.lineTo(xR, pad.top + plotH); ctx.stroke(); ctx.restore();
+
+        bars.forEach(b => {
+          const cx = xOf(b.range), cy = yOf(b.er);
+          ctx.beginPath(); ctx.arc(cx, cy, b.ongoing ? 6 : 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = b.ongoing ? '#fbbf24' : (b.chg >= 0 ? 'rgba(239, 68, 68, 0.85)' : 'rgba(16, 185, 129, 0.85)');
+          ctx.fill();
+          state.hitboxes.dailyMain.push({ x: cx - 7, w: 14, y: cy - 7, h: 14, type: 'scatter', bar: b });
+        });
       }
     }
 
@@ -1759,13 +1859,10 @@
       const slotW = plotW / 5, bw = Math.min(38, slotW * 0.56);
 
       dows.forEach((item, i) => {
-        const x = pad.left + i * slotW + (slotW - bw) / 2;
-        const y = yOf(item.avg), bh = Math.max(2, pad.top + plotH - y);
+        const x = pad.left + i * slotW + (slotW - bw) / 2, y = yOf(item.avg), bh = Math.max(2, pad.top + plotH - y);
         const isWed = item.d === 3;
         ctx.fillStyle = isWed ? 'rgba(245, 158, 11, 0.85)' : 'rgba(56, 189, 248, 0.58)';
         ctx.fillRect(x, y, bw, bh);
-        if (isWed) { ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.strokeRect(x, y, bw, bh); }
-
         ctx.fillStyle = isWed ? '#fbbf24' : '#e2e8f0'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText(fmt(item.avg), x + bw / 2, y - 6);
         ctx.fillStyle = isWed ? '#fbbf24' : '#94a3b8'; ctx.font = '11px sans-serif';
@@ -1778,8 +1875,56 @@
       ctx.beginPath(); ctx.moveTo(pad.left, yR); ctx.lineTo(W - pad.right, yR); ctx.stroke(); ctx.restore();
     }
 
-    /* --- TAB 3：月合約與月振幅 --- */
+    /* --- TAB 3：週振幅統計 --- */
     function renderTab3() {
+      const bars = getNormalizedWeekly(state.weekCycle, state.weekSess);
+      const st = computeVolStats(bars, computeVolStats(bars).mean);
+      const act = bars[bars.length - 1] || { label: '--', period: '--', open: 0, high: 0, low: 0, close: 0, range: 0, pct: 0 };
+
+      document.querySelectorAll('#weekCyclePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.wc === state.weekCycle));
+      document.querySelectorAll('#weekSessPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.ws === state.weekSess));
+
+      document.getElementById('wActiveTitle').textContent = `${act.label} 即時週振幅戰情`;
+      document.getElementById('wActivePeriod').textContent = act.period;
+      document.getElementById('wActO').textContent = fmt(act.open); document.getElementById('wActH').textContent = fmt(act.high);
+      document.getElementById('wActL').textContent = fmt(act.low);  document.getElementById('wActC').textContent = fmt(act.close);
+      document.getElementById('wActRange').textContent = `${fmt(act.range)} 點`; document.getElementById('wActPct').textContent = `${act.pct.toFixed(2)}%`;
+
+      document.getElementById('wExhaustBadge').style.display = (act.range >= st.largeMean || act.range >= st.p90) ? 'inline-flex' : 'none';
+      const wrb = document.getElementById('wRegimeBadge');
+      wrb.textContent = act.range >= st.p90 ? '極端週振 (≥P90)' : (act.range >= st.mean ? '大波動區間' : '小波動區間');
+      wrb.className = `badge ${act.range >= st.mean ? 'badge-amber' : 'badge-cyan'}`;
+      document.getElementById('wGaugeBar').style.width = `${Math.min(100, Math.round(act.range / (st.p90 || 1) * 100))}%`;
+      document.getElementById('wGaugeLegend').textContent = `小波週均 ${fmt(st.smallMean)} ｜ 週均 ${fmt(st.mean)} ｜ 大波週均 ${fmt(st.largeMean)} ｜ P90 ${fmt(st.p90)}`;
+
+      const mkW = (lbl, baseP, amp, isLong) => {
+        const tgt = isLong ? baseP + amp : baseP - amp, rem = isLong ? tgt - act.close : act.close - tgt;
+        return `<div style="display:flex; justify-content:space-between;"><span class="text-sub">${lbl}</span><span><strong>${fmt(tgt)}</strong> (${rem > 0 ? `差${fmt(rem)}` : '已達'})</span></div>`;
+      };
+      document.getElementById('wLongTargets').innerHTML = mkW('週低 + 小波週均', act.low, st.smallMean, true) + mkW('週低 + 全體週均', act.low, st.mean, true) + mkW('週低 + 大波週均', act.low, st.largeMean, true);
+      document.getElementById('wShortTargets').innerHTML = mkW('週高 - 小波週均', act.high, st.smallMean, false) + mkW('週高 - 全體週均', act.high, st.mean, false) + mkW('週高 - 大波週均', act.high, st.largeMean, false);
+
+      document.getElementById('wKpiCount').textContent = `${st.count} 週`; document.getElementById('wKpiMean').textContent = `${fmt(st.mean)} 點`;
+      document.getElementById('wKpiSmall').textContent = `${fmt(st.smallMean)} 點`; document.getElementById('wKpiLarge').textContent = `${fmt(st.largeMean)} 點`;
+      document.getElementById('wKpiPct').textContent = `${st.p25}/${st.p50}/${st.p75}/${st.p90}`; document.getElementById('wKpiRatio').textContent = `${st.largeProb}%`;
+
+      const list = [...bars].reverse().filter(b => state.weekFilter === 'large' ? b.range >= st.mean : (state.weekFilter === 'small' ? b.range < st.mean : true));
+      document.getElementById('weeklyTableBody').innerHTML = list.map(b => {
+        const isCur = b.label === act.label, isL = b.range >= st.mean, dm = b.range - st.mean;
+        return `<tr class="${isCur ? 'active-row' : ''}">
+          <td style="font-weight:700;">${b.label}</td><td class="text-sub">${b.period}</td>
+          <td>${fmt(b.open)}</td><td class="text-bull">${fmt(b.high)}</td><td class="text-bear">${fmt(b.low)}</td><td style="font-weight:700;">${fmt(b.close)}</td>
+          <td class="${b.chg >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(b.chg)}</td><td class="text-amber" style="font-weight:700;">${fmt(b.range)}</td>
+          <td>${b.pct.toFixed(2)}%</td><td><span class="badge ${isCur ? 'badge-cyan' : (isL ? 'badge-bull' : 'badge-muted')}">${isCur ? '進行中' : (isL ? '大波動' : '小波動')}</span></td>
+          <td class="${dm >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(dm)}</td>
+        </tr>`;
+      }).join('');
+
+      if (document.getElementById('tab3').classList.contains('active')) drawBarOrKline('weeklyCanvas', 'weekly', bars.slice(-26), st, 'bar');
+    }
+
+    /* --- TAB 4：月合約與月振幅 --- */
+    function renderTab4() {
       const bars = getNormalizedMonthly(state.monthMarket);
       const st = computeVolStats(bars, computeVolStats(bars).mean);
       const act = bars[bars.length - 1] || { label: '--', period: '--', open: 0, high: 0, low: 0, close: 0, range: 0, pct: 0 };
@@ -1820,57 +1965,10 @@
         </tr>`;
       }).join('');
 
-      if (document.getElementById('tab3').classList.contains('active')) drawSimpleBarOrKline('monthlyCanvas', 'monthly', bars, st, state.monthChartMode);
+      if (document.getElementById('tab4').classList.contains('active')) drawBarOrKline('monthlyCanvas', 'monthly', bars, st, state.monthChartMode);
     }
 
-    /* --- TAB 4：週振幅統計 --- */
-    function renderTab4() {
-      const bars = getNormalizedWeekly(state.weekCycle, state.globalSession);
-      const st = computeVolStats(bars, computeVolStats(bars).mean);
-      const act = bars[bars.length - 1] || { label: '--', period: '--', open: 0, high: 0, low: 0, close: 0, range: 0, pct: 0 };
-
-      document.querySelectorAll('#weekCyclePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.wc === state.weekCycle));
-      document.getElementById('wSessionLabel').textContent = state.weekCycle === 'nqWeekly' ? '市場：小那 (NQ)' : `盤別：${state.globalSession === 'full' ? '全盤' : '日盤'}`;
-      document.getElementById('wActiveTitle').textContent = `${act.label} 即時週振幅戰情`;
-      document.getElementById('wActivePeriod').textContent = act.period;
-      document.getElementById('wActO').textContent = fmt(act.open); document.getElementById('wActH').textContent = fmt(act.high);
-      document.getElementById('wActL').textContent = fmt(act.low);  document.getElementById('wActC').textContent = fmt(act.close);
-      document.getElementById('wActRange').textContent = `${fmt(act.range)} 點`; document.getElementById('wActPct').textContent = `${act.pct.toFixed(2)}%`;
-
-      document.getElementById('wExhaustBadge').style.display = (act.range >= st.largeMean || act.range >= st.p90) ? 'inline-flex' : 'none';
-      const wrb = document.getElementById('wRegimeBadge');
-      wrb.textContent = act.range >= st.p90 ? '極端週振 (≥P90)' : (act.range >= st.mean ? '大波動區間' : '小波動區間');
-      wrb.className = `badge ${act.range >= st.mean ? 'badge-amber' : 'badge-cyan'}`;
-      document.getElementById('wGaugeBar').style.width = `${Math.min(100, Math.round(act.range / (st.p90 || 1) * 100))}%`;
-      document.getElementById('wGaugeLegend').textContent = `小波週均 ${fmt(st.smallMean)} ｜ 週均 ${fmt(st.mean)} ｜ 大波週均 ${fmt(st.largeMean)} ｜ P90 ${fmt(st.p90)}`;
-
-      const mkW = (lbl, baseP, amp, isLong) => {
-        const tgt = isLong ? baseP + amp : baseP - amp, rem = isLong ? tgt - act.close : act.close - tgt;
-        return `<div style="display:flex; justify-content:space-between;"><span class="text-sub">${lbl}</span><span><strong>${fmt(tgt)}</strong> (${rem > 0 ? `差${fmt(rem)}` : '已達'})</span></div>`;
-      };
-      document.getElementById('wLongTargets').innerHTML = mkW('週低 + 小波週均', act.low, st.smallMean, true) + mkW('週低 + 全體週均', act.low, st.mean, true) + mkW('週低 + 大波週均', act.low, st.largeMean, true);
-      document.getElementById('wShortTargets').innerHTML = mkW('週高 - 小波週均', act.high, st.smallMean, false) + mkW('週高 - 全體週均', act.high, st.mean, false) + mkW('週高 - 大波週均', act.high, st.largeMean, false);
-
-      document.getElementById('wKpiCount').textContent = `${st.count} 週`; document.getElementById('wKpiMean').textContent = `${fmt(st.mean)} 點`;
-      document.getElementById('wKpiSmall').textContent = `${fmt(st.smallMean)} 點`; document.getElementById('wKpiLarge').textContent = `${fmt(st.largeMean)} 點`;
-      document.getElementById('wKpiPct').textContent = `${st.p25}/${st.p50}/${st.p75}/${st.p90}`; document.getElementById('wKpiRatio').textContent = `${st.largeProb}%`;
-
-      const list = [...bars].reverse().filter(b => state.weekFilter === 'large' ? b.range >= st.mean : (state.weekFilter === 'small' ? b.range < st.mean : true));
-      document.getElementById('weeklyTableBody').innerHTML = list.map(b => {
-        const isCur = b.label === act.label, isL = b.range >= st.mean, dm = b.range - st.mean;
-        return `<tr class="${isCur ? 'active-row' : ''}">
-          <td style="font-weight:700;">${b.label}</td><td class="text-sub">${b.period}</td>
-          <td>${fmt(b.open)}</td><td class="text-bull">${fmt(b.high)}</td><td class="text-bear">${fmt(b.low)}</td><td style="font-weight:700;">${fmt(b.close)}</td>
-          <td class="${b.chg >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(b.chg)}</td><td class="text-amber" style="font-weight:700;">${fmt(b.range)}</td>
-          <td>${b.pct.toFixed(2)}%</td><td><span class="badge ${isCur ? 'badge-cyan' : (isL ? 'badge-bull' : 'badge-muted')}">${isCur ? '進行中' : (isL ? '大波動' : '小波動')}</span></td>
-          <td class="${dm >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(dm)}</td>
-        </tr>`;
-      }).join('');
-
-      if (document.getElementById('tab4').classList.contains('active')) drawSimpleBarOrKline('weeklyCanvas', 'weekly', bars.slice(-26), st, 'bar');
-    }
-
-    function drawSimpleBarOrKline(canvasId, hbKey, bars, st, mode) {
+    function drawBarOrKline(canvasId, hbKey, bars, st, mode) {
       const c = setupCanvas(canvasId);
       if (!c || !bars.length) return;
       const { ctx, W, H } = c;
@@ -1900,7 +1998,7 @@
             ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.font = '9.5px ui-monospace, monospace';
             ctx.fillText(b.label.slice(-5), x + bw / 2, H - 8);
           }
-          state.hitboxes[hbKey].push({ x, w: bw, bar: b, isL, isCur });
+          state.hitboxes[hbKey].push({ x, w: bw, bar: b, isCur });
         });
         [{ v: st.smallMean, lbl: `小波均 ${fmt(st.smallMean)}`, col: '#38bdf8' }, { v: st.mean, lbl: `均值 ${fmt(st.mean)}`, col: '#f59e0b' }, { v: st.largeMean, lbl: `大波均 ${fmt(st.largeMean)}`, col: '#ef4444' }].forEach(r => {
           const y = yOf(r.v);
@@ -1909,7 +2007,7 @@
           ctx.fillStyle = r.col; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(r.lbl, pad.left + 4, y - 4); ctx.restore();
         });
       } else {
-        const minP = Math.min(...bars.map(b => b.low)) - 200, maxP = Math.max(...bars.map(b => b.high)) + 200;
+        const minP = Math.min(...bars.map(b => b.low)) - 250, maxP = Math.max(...bars.map(b => b.high)) + 250;
         const yOf = p => pad.top + ((maxP - p) / (maxP - minP || 1)) * plotH;
         const cw = Math.max(4, Math.min(24, slotW * 0.52));
         bars.forEach((b, i) => {
@@ -1918,97 +2016,138 @@
           ctx.beginPath(); ctx.moveTo(cx, yOf(b.high)); ctx.lineTo(cx, yOf(b.low)); ctx.stroke();
           ctx.fillStyle = col;
           ctx.fillRect(cx - cw / 2, Math.min(yOf(b.open), yOf(b.close)), cw, Math.max(3, Math.abs(yOf(b.close) - yOf(b.open))));
-          state.hitboxes[hbKey].push({ x: cx - cw / 2, w: cw, bar: b, isL: b.range >= st.mean, isCur: i === bars.length - 1 });
+          state.hitboxes[hbKey].push({ x: cx - cw / 2, w: cw, bar: b, isCur: i === bars.length - 1 });
         });
       }
     }
 
-    /* --- TAB 5：籌碼結構與美股共振 --- */
+    /* --- TAB 5：美股 5m 權值共振 & 籌碼結構 --- */
     function renderTab5() {
-      const d = getIntradayQuote();
+      const leaders = (Array.isArray(state.intradayData?.us?.leaders) && state.intradayData.us.leaders.length)
+        ? state.intradayData.us.leaders : DEMO_INTRADAY.us.leaders;
+
+      let up = 0, down = 0, semiSum = 0, semiCnt = 0, megaSum = 0, megaCnt = 0;
+      leaders.forEach(u => {
+        const pct = Number(u.changePct || 0);
+        if (pct >= 0) up++; else down++;
+        if (SEMI_SET.has(u.symbol)) { semiSum += pct; semiCnt++; }
+        if (MEGA_SET.has(u.symbol)) { megaSum += pct; megaCnt++; }
+      });
+
+      const semiAvg = semiCnt ? semiSum / semiCnt : 0;
+      const megaAvg = megaCnt ? megaSum / megaCnt : 0;
+      document.getElementById('usBreadthVal').textContent = `${up} 漲 / ${down} 跌`;
+      document.getElementById('usBreadthPct').textContent = `${Math.round(up / (leaders.length || 1) * 100)}% 紅`;
+      const sEl = document.getElementById('usSemiAvg');
+      sEl.textContent = `${fmtSign(semiAvg, 2)}%`; sEl.className = `metric-val num ${semiAvg >= 0 ? 'text-bull' : 'text-bear'}`;
+      const mEl = document.getElementById('usMegaAvg');
+      mEl.textContent = `${fmtSign(megaAvg, 2)}%`; mEl.className = `metric-val num ${megaAvg >= 0 ? 'text-bull' : 'text-bear'}`;
+
+      const sigEl = document.getElementById('usLinkSignal'), subEl = document.getElementById('usLinkSub');
+      if (semiAvg >= 1.2 && up >= leaders.length * 0.65) {
+        sigEl.textContent = '🔥 強勢多頭共振'; sigEl.className = 'metric-val text-bull'; subEl.textContent = '半導體領軍，台指夜/早盤偏多助推';
+      } else if (semiAvg <= -1.2 && down >= leaders.length * 0.65) {
+        sigEl.textContent = '❄️ 全面偏空壓制'; sigEl.className = 'metric-val text-bear'; subEl.textContent = '費半與權值同步走弱，留意開低測撐';
+      } else {
+        sigEl.textContent = '⚖️ 族群輪動分歧'; sigEl.className = 'metric-val text-amber'; subEl.textContent = '科技股表現分化，台指以區間震盪看待';
+      }
+
+      document.getElementById('usLeadersTime').textContent = `更新：${state.intradayData?.us?.updatedAt || '--'}`;
+      document.getElementById('usLeadersBody').innerHTML = leaders.map(u => {
+        const pct = Number(u.changePct || 0), chg = Number(u.change || 0);
+        const grp = SEMI_SET.has(u.symbol) ? '半導體' : (MEGA_SET.has(u.symbol) ? '科技巨頭' : '大盤ETF');
+        const span = Math.max(0.01, (u.high || u.close) - (u.low || u.close));
+        const pos = Math.max(0, Math.min(100, Math.round(((u.close - (u.low || u.close)) / span) * 100)));
+        const preBadge = u.preClose ? `<span class="badge ${u.preChangePct >= 0 ? 'badge-bull' : 'badge-bear'}">${fmt(u.preClose, 2)} (${fmtSign(u.preChangePct, 2)}%)</span>` : '<span class="text-muted">--</span>';
+        const postBadge = u.postClose ? `<span class="badge ${u.postChangePct >= 0 ? 'badge-bull' : 'badge-bear'}">${fmt(u.postClose, 2)} (${fmtSign(u.postChangePct, 2)}%)</span>` : '<span class="text-muted">--</span>';
+
+        return `<tr>
+          <td><strong>${u.symbol}</strong> <span class="badge badge-muted" style="font-size:10px;">${grp}</span></td>
+          <td style="font-weight:700;">${fmt(u.close, 2)}</td>
+          <td class="${pct >= 0 ? 'text-bull' : 'text-bear'}" style="font-weight:700;">${fmtSign(pct, 2)}%</td>
+          <td class="${chg >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(chg, 2)}</td>
+          <td><div class="hl-bar-wrap" title="低 ${fmt(u.low,2)} ~ 高 ${fmt(u.high,2)}"><div class="hl-bar-dot" style="left:${pos}%;"></div></div> <span class="text-sub" style="font-size:10.5px;">${pos}%</span></td>
+          <td>${preBadge}</td>
+          <td>${postBadge}</td>
+        </tr>`;
+      }).join('');
+
+      // 台指籌碼與價差
+      const txfC = (state.intradayData.day || state.intradayData.full || DEMO_INTRADAY.day).close;
       const spot = +document.getElementById('inpSpot').value || 38700;
       const vwap = +document.getElementById('inpVwap').value || 38950;
-      const basis = d.close - spot, vDiff = d.close - vwap;
+      const basis = txfC - spot, vDiff = txfC - vwap;
       const bEl = document.getElementById('t5Basis'); bEl.textContent = `${fmtSign(basis)} 點`; bEl.className = `metric-val num ${basis >= 0 ? 'text-bull' : 'text-bear'}`;
       const vEl = document.getElementById('t5Vwap');  vEl.textContent = `${fmtSign(vDiff)} 點`; vEl.className = `metric-val num ${vDiff >= 0 ? 'text-bull' : 'text-bear'}`;
 
-      document.getElementById('instBody').innerHTML = state.institutions.map((ins, i) => {
+      document.getElementById('instBody').innerHTML = state.institutions.map(ins => {
         const avgPts = ins.call ? Math.round((Math.abs(ins.callAmt) * 1e8) / Math.abs(ins.call) / 50) : 0;
         const deep = avgPts >= 1000;
         return `<tr>
           <td style="font-weight:700;">${ins.name}</td>
-          <td class="${ins.spot >= 0 ? 'text-bull' : 'text-bear'}">${fmtSign(ins.spot, 2)}</td>
           <td>${fmt(ins.fut)} (${fmtSign(ins.futDiff)})</td>
-          <td><input type="number" class="input-num" style="width:74px;" value="${ins.call}" onchange="editInst(${i},'call',this.value)" /></td>
-          <td><input type="number" step="0.01" class="input-num" style="width:66px;" value="${ins.callAmt}" onchange="editInst(${i},'callAmt',this.value)" /></td>
-          <td class="${deep ? 'text-amber' : ''}" style="font-weight:700;">${fmt(avgPts)} 點</td>
-          <td>${fmt(ins.put)}</td>
-          <td style="text-align:left;"><span class="badge ${deep ? 'badge-amber' : 'badge-muted'}">${deep ? (ins.call > 0 ? '深價內 Buy Call' : '期多＋賣深價內 Call') : '一般部位'}</span></td>
+          <td>${fmt(ins.call)}</td><td>${fmtSign(ins.callAmt, 2)}</td>
+          <td class="${deep ? 'text-amber' : ''}" style="font-weight:700;">${fmt(avgPts)}</td>
+          <td><span class="badge ${deep ? 'badge-amber' : 'badge-muted'}">${deep ? '深價內結構' : '一般部位'}</span></td>
         </tr>`;
       }).join('');
 
-      const maxOI = Math.max(...state.oiWalls.map(w => Math.max(w.call, w.put)));
-      document.getElementById('oiChartBox').innerHTML = state.oiWalls.map(w => {
-        const near = Math.abs(d.close - w.strike) <= 130;
-        return `<div class="oi-row ${near ? 'current-zone' : (w.vacuum ? 'vacuum' : '')}">
-          <div class="num text-bull" style="text-align:right;">${fmt(w.call)}</div>
-          <div class="oi-bar-left"><div class="oi-call" style="width:${Math.round(w.call/maxOI*100)}%;"></div></div>
-          <div class="num" style="text-align:center; font-weight:800; color:${near ? 'var(--amber-light)' : 'var(--text-main)'};">${fmt(w.strike)}${near ? ' ◀' : ''}</div>
-          <div class="oi-bar-right"><div class="oi-put" style="width:${Math.round(w.put/maxOI*100)}%;"></div></div>
-          <div class="num text-bear">${fmt(w.put)}</div>
-        </div>`;
-      }).join('');
-
-      let leaders = state.latestData?.us?.leaders;
-      if (leaders && !Array.isArray(leaders)) leaders = Object.entries(leaders).map(([k, v]) => ({ symbol: k, ...(typeof v === 'object' ? v : { price: v }) }));
-      if (!Array.isArray(leaders) || !leaders.length) leaders = generateDemoLatest().us.leaders;
-      let upCnt = 0;
-      document.getElementById('usLeadersBody').innerHTML = leaders.map(u => {
-        const sym = pickStr(u, ['symbol', 'ticker'], '--'), name = pickStr(u, ['name', 'cname'], sym);
-        const price = pickNum(u, ['price', 'close', 'c'], 0), chgPct = pickNum(u, ['chgPct', 'changePct', 'pct'], 0);
-        if (chgPct >= 0) upCnt++;
-        return `<tr>
-          <td><strong>${sym}</strong> <span class="text-sub">${name}</span></td><td>${fmt(price, 2)}</td>
-          <td class="${chgPct >= 0 ? 'text-bull' : 'text-bear'}" style="font-weight:700;">${fmtSign(chgPct, 2)}%</td>
-          <td class="text-sub">${pickStr(u, ['status', 'trend'], chgPct >= 0 ? '偏多' : '偏弱')}</td>
-          <td><span class="badge ${chgPct >= 0 ? 'badge-bull' : 'badge-bear'}">${chgPct >= 0 ? '多方' : '空方'}</span></td>
-        </tr>`;
-      }).join('');
-      document.getElementById('usLeadersBadge').textContent = `上漲：${upCnt} / ${leaders.length}`;
-
-      const done = state.checklist.filter(c => c.checked).length;
-      document.getElementById('chkBadge').textContent = `${done} / ${state.checklist.length} 達成`;
-      document.getElementById('chkListBox').innerHTML = state.checklist.map((c, i) => `
-        <label class="check-item"><input type="checkbox" ${c.checked ? 'checked' : ''} onchange="toggleChk(${i})" />
-        <span style="font-size:12.5px; color:${c.checked ? 'var(--text-main)' : 'var(--text-sub)'};">${c.text}</span></label>
-      `).join('');
+      if (document.getElementById('tab5').classList.contains('active')) drawOiWallCanvas(txfC);
     }
 
-    /* --- TAB 6：雲端同步診斷與戰報 --- */
+    function drawOiWallCanvas(curPrice) {
+      const c = setupCanvas('oiWallCanvas');
+      if (!c) return;
+      const { ctx, W, H } = c;
+      ctx.clearRect(0, 0, W, H);
+      const walls = state.oiWalls;
+      const maxOI = Math.max(...walls.map(w => Math.max(w.call, w.put)), 1);
+      const rowH = H / walls.length;
+      const midX = W / 2, halfBar = (W - 110) / 2;
+
+      walls.forEach((w, i) => {
+        const y = i * rowH + rowH * 0.2, bh = Math.max(12, rowH * 0.58);
+        const cW = (w.call / maxOI) * halfBar, pW = (w.put / maxOI) * halfBar;
+        const isNear = Math.abs(curPrice - w.strike) <= 150;
+
+        if (isNear) { ctx.fillStyle = 'rgba(245, 158, 11, 0.14)'; ctx.fillRect(4, i * rowH + 2, W - 8, rowH - 4); }
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(midX - 38 - cW, y, cW, bh);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(midX + 38, y, pW, bh);
+
+        ctx.fillStyle = isNear ? '#fbbf24' : '#e2e8f0'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(fmt(w.strike), midX, y + bh * 0.72);
+        ctx.fillStyle = '#f87171'; ctx.textAlign = 'right'; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(fmt(w.call), midX - 42 - cW, y + bh * 0.72);
+        ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+        ctx.fillText(fmt(w.put), midX + 42 + pW, y + bh * 0.72);
+      });
+    }
+
+    /* --- TAB 6：雲端診斷 & 戰報匯出 --- */
     function renderTab6() {
-      document.getElementById('diagIntra').textContent = `${state.intraHttp} (${state.intraLive ? '雲端即時' : '示範'})`;
-      document.getElementById('diagLatest').textContent = `${state.latestHttp} (${state.latestLive ? '雲端即時' : '示範'})`;
-      document.getElementById('diagDailyCnt').textContent = `${getNormalizedDaily('tw.day').length} / ${getNormalizedDaily('tw.full').length} / ${getNormalizedDaily('us.nq').length} 筆`;
-      document.getElementById('diagWmCnt').textContent = `${getNormalizedWeekly('weekly', 'day').length} 週 / ${getNormalizedMonthly('tw.day').length} 月`;
+      const id = state.intradayData, nq = id?.us?.nq || {};
+      document.getElementById('diagTxfHttp').textContent = state.intraHttp;
+      document.getElementById('diagTxfInfo').textContent = `${id.symbol || '--'} (${id.source || 'demo'}) · ${id.updatedAt || '--'}`;
+      document.getElementById('diagNqPhase').textContent = nq.sessionPhase || '--';
+      document.getElementById('diagNqInfo').textContent = `${nq.cmeDate || '--'} · ${nq.bars || 0} bars · ${nq.lastBarNY || '--'}`;
+      document.getElementById('diagLeadersInfo').textContent = `${(id?.us?.leaders || []).length} 檔即時報價 (${id?.us?.updatedAt || '--'})`;
+      document.getElementById('diagLatestHttp').textContent = state.latestHttp;
+      document.getElementById('diagLatestInfo').textContent = `${state.latestLive ? '雲端已載入' : '離線示範'} · ${state.latestData.updatedAt || '--'}`;
 
-      const d = getIntradayQuote(), benches = getIntradayBenchmarks();
-      const bull = evalBases('bull', d.high, d.low, d.close, benches), bear = evalBases('bear', d.high, d.low, d.close, benches);
-      const dBars = getNormalizedDaily(state.globalSession === 'full' ? 'tw.full' : 'tw.day'), dSt = computeVolStats(dBars.slice(-20));
-      const wBars = getNormalizedWeekly('weekly', state.globalSession), wSt = computeVolStats(wBars);
-      const mBars = getNormalizedMonthly(state.globalSession === 'full' ? 'tw.full' : 'tw.day'), mSt = computeVolStats(mBars);
-
+      const q = getActiveT1Quote(), benches = getT1Benchmarks();
+      const bull = evalBases('bull', q.high, q.low, q.close, benches), bear = evalBases('bear', q.high, q.low, q.close, benches);
       document.getElementById('mdReportBox').value = [
-        `# 期海戰情室 v2.3｜日・週・月全週期振幅與壘包戰報`,
-        `- **更新時間**：\`${state.intradayData.updatedAt || '--'}\`（${state.globalSession === 'full' ? '全盤' : '日盤'}）`,
-        `- **盤中報價**：O \`${fmt(d.open)}\` ｜ H \`${fmt(d.high)}\` ｜ L \`${fmt(d.low)}\` ｜ C \`${fmt(d.close)}\` ｜ 振幅 \`${fmt(d.high - d.low)}\` 點`,
-        `- **盤中壘包**：多方最高「${bull.maxHit}」｜ 空方最高「${bear.maxHit}」`,
-        `- **日振幅基準 (近20日)**：R̄20 \`${fmt(dSt.r20)}\` ｜ 小波均 \`${fmt(dSt.smallMean)}\` ｜ 大波均 \`${fmt(dSt.largeMean)}\` ｜ P90 \`${fmt(dSt.p90)}\``,
-        `- **週／月消耗**：本週 \`${fmt(wBars[wBars.length-1]?.range)}\` / 週均 \`${fmt(wSt.mean)}\` 點 ｜ 本月 \`${fmt(mBars[mBars.length-1]?.range)}\` / 月均 \`${fmt(mSt.mean)}\` 點`
+        `# 期海戰情室 v2.4｜台指・小那・美股權值即時戰報`,
+        `- **更新時間**：\`${id.updatedAt || '--'}\`（盤中：${state.intraLive ? '雲端' : '示範'} / 盤後：${state.latestLive ? '雲端' : '示範'}）`,
+        `- **台指近 (${id.symbol || 'TXF'})**：C \`${fmt(id.day?.close || id.full?.close)}\` ｜ 日盤振幅 \`${fmt((id.day?.high || 0) - (id.day?.low || 0))}\` 點`,
+        `- **小那近 (${nq.symbol || 'NQ=F'})**：C \`${fmt(nq.close, 1)}\` (${fmtSign(nq.changePct, 2)}%) ｜ 當盤振幅 \`${fmt(nq.range, 1)}\` 點 (${nq.sessionPhase || '--'})`,
+        `- **目前鎖定標的壘包 (${q.symbol})**：多方最高「${bull.maxHit}」｜ 空方最高「${bear.maxHit}」`,
+        `- **美股權值訊號**：${document.getElementById('usLinkSignal').textContent}（半導體 ${document.getElementById('usSemiAvg').textContent} / 科技巨頭 ${document.getElementById('usMegaAvg').textContent}）`
       ].join('\n');
     }
 
     /* ==========================================================================
-       6. 互動控制與觸控/滑鼠 Tooltip 綁定
+       6. 互動事件與 Tooltip 綁定
        ========================================================================== */
     function switchTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
@@ -2017,87 +2156,67 @@
         if (tabId === 'tab2') renderTab2();
         if (tabId === 'tab3') renderTab3();
         if (tabId === 'tab4') renderTab4();
+        if (tabId === 'tab5') renderTab5();
       }, 25);
     }
-
     document.getElementById('navTabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) switchTab(b.dataset.tab); });
 
-    function setGlobalSession(s) {
-      state.globalSession = s; state.intradaySession = s;
-      if (state.dailyMarket !== 'us.nq') state.dailyMarket = s === 'full' ? 'tw.full' : 'tw.day';
-      if (state.monthMarket !== 'us.nq') state.monthMarket = s === 'full' ? 'tw.full' : 'tw.day';
-      renderAll();
-    }
-    function setIntradaySession(s) { state.intradaySession = s; state.manualOverride = null; renderTab1(); }
+    function setT1Asset(a) { state.t1Asset = a; renderTab1(); }
     function setBenchMode(b) {
       state.benchMode = b;
       document.querySelectorAll('#benchPills .pill-btn').forEach(el => el.classList.toggle('active', el.dataset.b === b));
       document.getElementById('customBenchBox').style.display = b === 'custom' ? 'inline-flex' : 'none';
       renderTab1();
     }
+    function onInlineQuoteEdit() {
+      const o = +document.getElementById('inO').value, h = +document.getElementById('inH').value, l = +document.getElementById('inL').value, c = +document.getElementById('inC').value;
+      if (!o || !h || !l || !c) return;
+      state.manualOverrides[state.t1Asset] = { open: o, high: Math.max(h, c), low: Math.min(l, c), close: c };
+      renderTab1();
+    }
+    function restoreCloudQuote() { delete state.manualOverrides[state.t1Asset]; renderTab1(); showToast('已恢復雲端報價數據'); }
     function toggleSimMode() {
       state.simMode = !state.simMode;
       const btn = document.getElementById('btnSim');
-      btn.textContent = `模擬 5m：${state.simMode ? '開' : '關'}`; btn.classList.toggle('btn-amber', state.simMode);
-      showToast(state.simMode ? '已開啟離線 5m 模擬跳動' : '已關閉模擬跳動');
+      btn.textContent = `模擬 5m 跳動：${state.simMode ? '開' : '關'}`; btn.classList.toggle('btn-amber', state.simMode);
     }
-    function toggleManualRow() {
-      const row = document.getElementById('manualRow'); row.classList.toggle('open');
-      if (row.classList.contains('open')) {
-        const d = getIntradayQuote();
-        ['O','H','L','C'].forEach((k, i) => document.getElementById('ov'+k).value = [d.open, d.high, d.low, d.close][i]);
-      }
-    }
-    function applyManualOverride() {
-      const o = +document.getElementById('ovO').value, h = +document.getElementById('ovH').value, l = +document.getElementById('ovL').value, c = +document.getElementById('ovC').value;
-      if (!o || !h || !l || !c) return showToast('請輸入有效數值');
-      state.manualOverride = { open: o, high: Math.max(h, c), low: Math.min(l, c), close: c };
-      renderAll(); showToast('已套用假設價位');
-    }
-    function clearManualOverride() { state.manualOverride = null; renderAll(); showToast('已還原雲端數據'); }
 
-    // Tab 2 控制
     function setDailyMarket(m) { state.dailyMarket = m; renderTab2(); }
     function setDailyWindow(w) { state.dailyWindow = w; renderTab2(); }
-    function setDailyChartMode(cm) {
-      state.dailyChartMode = cm;
-      document.querySelectorAll('#dailyChartModePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dc === cm));
-      renderTab2();
-    }
-    function setDailyFilter(f) {
-      state.dailyFilter = f;
-      document.querySelectorAll('#dailyFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.df === f));
-      renderTab2();
-    }
-    function sortDailyTable(key) {
-      if (state.dailySort.key === key) state.dailySort.asc = !state.dailySort.asc;
-      else { state.dailySort.key = key; state.dailySort.asc = false; }
-      renderTab2();
-    }
+    function onToggleExcludeOngoing() { state.excludeOngoing = document.getElementById('chkExcludeOngoing').checked; renderAll(); }
+    function setDailyChartMode(cm) { state.dailyChartMode = cm; document.querySelectorAll('#dailyChartModePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.dc === cm)); renderTab2(); }
+    function setDailyFilter(f) { state.dailyFilter = f; document.querySelectorAll('#dailyFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.df === f)); renderTab2(); }
+    function sortDailyTable(key) { if (state.dailySort.key === key) state.dailySort.asc = !state.dailySort.asc; else { state.dailySort.key = key; state.dailySort.asc = false; } renderTab2(); }
     function applyDailyToBases() {
-      const bars = getNormalizedDaily(state.dailyMarket);
-      const win = state.dailyWindow === 'all' ? bars : bars.slice(-state.dailyWindow);
-      const st20 = computeVolStats(bars.slice(-20)), st = computeVolStats(win, st20.r20);
+      const { bars } = getDailySeriesWithReconciliation(state.dailyMarket);
+      const base = state.excludeOngoing ? bars.filter(b => !b.ongoing) : bars;
+      const win = state.dailyWindow === 'all' ? base : base.slice(-state.dailyWindow);
+      const st20 = computeVolStats(base.slice(-20)), st = computeVolStats(win, st20.r20);
       document.getElementById('cB1').value = st.smallMean || 300;
       document.getElementById('cB2').value = st20.r20 || 500;
       document.getElementById('cB3').value = st.largeMean || 750;
       document.getElementById('cB4').value = st.p90 || 1050;
+      if (state.dailyMarket === 'us.nq') state.t1Asset = 'nq';
+      else state.t1Asset = state.dailyMarket === 'tw.full' ? 'full' : 'day';
       setBenchMode('custom');
       switchTab('tab1');
       showToast(`已套用至盤中壘包：1B=${st.smallMean} / 2B=${st20.r20} / 3B=${st.largeMean} / HR=${st.p90}`);
     }
 
-    // Tab 3, 4, 5, 6 控制
-    function setMonthMarket(m) { state.monthMarket = m; renderTab3(); }
-    function setMonthChartMode(cm) { state.monthChartMode = cm; document.querySelectorAll('#monthChartModePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.cm === cm)); renderTab3(); }
-    function setMonthFilter(f) { state.monthFilter = f; document.querySelectorAll('#monthFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f)); renderTab3(); }
-    function setWeekCycle(wc) { state.weekCycle = wc; renderTab4(); }
-    function setWeekFilter(f) { state.weekFilter = f; document.querySelectorAll('#weekFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f)); renderTab4(); }
-    function editInst(i, f, v) { state.institutions[i][f] = +v || 0; renderTab5(); }
-    function toggleChk(i) { state.checklist[i].checked = !state.checklist[i].checked; renderTab5(); }
-    function applyManualJson() {
-      try { state.latestData = JSON.parse(document.getElementById('rawLatestBox').value); state.latestLive = true; renderAll(); showToast('已套用盤後 JSON'); }
-      catch (_) { showToast('JSON 語法錯誤'); }
+    function setWeekCycle(wc) { state.weekCycle = wc; renderTab3(); }
+    function setWeekSess(ws) { state.weekSess = ws; renderTab3(); }
+    function setWeekFilter(f) { state.weekFilter = f; document.querySelectorAll('#weekFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f)); renderTab3(); }
+    function setMonthMarket(m) { state.monthMarket = m; renderTab4(); }
+    function setMonthChartMode(cm) { state.monthChartMode = cm; document.querySelectorAll('#monthChartModePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.cm === cm)); renderTab4(); }
+    function setMonthFilter(f) { state.monthFilter = f; document.querySelectorAll('#monthFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f)); renderTab4(); }
+
+    function applyManualIntradayJson() {
+      try { state.intradayData = JSON.parse(document.getElementById('rawIntraBox').value); state.intraLive = true; state.manualOverrides = {}; renderAll(); showToast('已套用 Intraday JSON'); }
+      catch (_) { showToast('Intraday JSON 語法錯誤'); }
+    }
+    function applyManualLatestJson() {
+      try { state.latestData = JSON.parse(document.getElementById('rawLatestBox').value); state.latestLive = true; renderAll(); showToast('已套用 Latest JSON'); }
+      catch (_) { showToast('Latest JSON 語法錯誤'); }
     }
     function copyMarkdownReport() {
       const ta = document.createElement('textarea'); ta.value = document.getElementById('mdReportBox').value;
@@ -2106,20 +2225,19 @@
       document.body.removeChild(ta);
     }
 
-    // 通用 Canvas Tooltip (支援桌面 Hover 與手機觸控點擊)
     function bindTooltip(canvasId, tipId, hbKey, formatter) {
       const cv = document.getElementById(canvasId), tip = document.getElementById(tipId);
-      const handle = clientX => {
-        const rect = cv.getBoundingClientRect(), mx = clientX - rect.left;
-        const hit = state.hitboxes[hbKey].find(h => mx >= h.x - 4 && mx <= h.x + h.w + 4);
+      const handle = (clientX, clientY) => {
+        const rect = cv.getBoundingClientRect(), mx = clientX - rect.left, my = clientY - rect.top;
+        const hit = state.hitboxes[hbKey].find(h => mx >= h.x - 4 && mx <= h.x + h.w + 4 && (h.y === undefined || (my >= h.y - 4 && my <= h.y + h.h + 4)));
         if (!hit) { tip.style.display = 'none'; return; }
         tip.innerHTML = formatter(hit);
         tip.style.display = 'block';
-        tip.style.left = `${Math.max(8, mx + 14 + 190 > rect.width ? mx - 196 : mx + 14)}px`;
+        tip.style.left = `${Math.max(8, mx + 14 + 195 > rect.width ? mx - 200 : mx + 14)}px`;
         tip.style.top = '12px';
       };
-      cv.addEventListener('mousemove', e => handle(e.clientX));
-      cv.addEventListener('touchstart', e => { if (e.touches[0]) handle(e.touches[0].clientX); }, { passive: true });
+      cv.addEventListener('mousemove', e => handle(e.clientX, e.clientY));
+      cv.addEventListener('touchstart', e => { if (e.touches[0]) handle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       cv.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
     }
 
@@ -2127,6 +2245,7 @@
       if (document.getElementById('tab2').classList.contains('active')) renderTab2();
       if (document.getElementById('tab3').classList.contains('active')) renderTab3();
       if (document.getElementById('tab4').classList.contains('active')) renderTab4();
+      if (document.getElementById('tab5').classList.contains('active')) renderTab5();
     });
 
     setInterval(() => {
@@ -2141,15 +2260,14 @@
         if (h.type === 'hist') {
           return `<div style="font-weight:700; color:var(--cyan);">區間：${h.bk.lo} ~ ${h.bk.hi} 點</div>
             <div class="num">出現次數：<strong>${h.bk.cnt} 次</strong></div>
-            <div class="num text-extreme">累積機率 (CDF)：<strong>${h.bk.cdf}%</strong></div>
-            ${h.isTodayBin ? '<div class="text-amber" style="margin-top:3px;">★ 今日振幅落在此區間</div>' : ''}`;
+            <div class="num text-extreme">累積機率 (CDF)：<strong>${h.bk.cdf}%</strong></div>`;
         }
         const b = h.bar;
-        return `<div style="font-weight:700; color:var(--cyan);">${b.date} ${b.dow>=0?`(週${DOW_NAMES[b.dow]})`:''} ${h.isCur?'(今)':''}</div>
+        return `<div style="font-weight:700; color:var(--cyan);">${b.date} ${b.dow>=0?`(週${DOW_NAMES[b.dow]})`:''} ${b.ongoing?'(進行中)':''}</div>
           <div class="num">開 ${fmt(b.open)} ｜ 收 ${fmt(b.close)} (${fmtSign(b.chg)})</div>
           <div class="num"><span class="text-bull">高 ${fmt(b.high)}</span> ｜ <span class="text-bear">低 ${fmt(b.low)}</span></div>
           <div class="num text-amber" style="font-weight:700;">日振幅：${fmt(b.range)} 點 (${b.pct.toFixed(2)}%)</div>
-          <div class="num text-sub">實體效率 ER：${b.er.toFixed(2)}</div>`;
+          <div class="num text-sub">趨勢效率 ER：${b.er.toFixed(2)}</div>`;
       });
       bindTooltip('dailyDowCanvas', 'dailyDowTooltip', 'dailyDow', h => `
         <div style="font-weight:700; color:var(--amber-light);">${h.item.name} ${h.item.d===3?'(週選結算日)':''}</div>
@@ -2161,8 +2279,8 @@
         <div class="num">開 ${fmt(h.bar.open)} ｜ 收 ${fmt(h.bar.close)}</div>
         <div class="num"><span class="text-bull">高 ${fmt(h.bar.high)}</span> ｜ <span class="text-bear">低 ${fmt(h.bar.low)}</span></div>
         <div class="num text-amber" style="font-weight:700;">振幅：${fmt(h.bar.range)} 點 (${h.bar.pct.toFixed(2)}%)</div>`;
-      bindTooltip('monthlyCanvas', 'monthlyTooltip', 'monthly', wmFmt);
       bindTooltip('weeklyCanvas', 'weeklyTooltip', 'weekly', wmFmt);
+      bindTooltip('monthlyCanvas', 'monthlyTooltip', 'monthly', wmFmt);
       syncAllCloud(false);
     };
   </script>
