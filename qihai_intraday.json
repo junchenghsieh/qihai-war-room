@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 14:35:23",
+  "updatedAt": "2026-12-15 14:40:36",
   "tradingCycle": "2026-12-15",
   "activeSession": "day",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-15 14:35:23",
+    "updatedAt": "2026-12-15 14:40:36",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-15",
-      "lastBarNY": "2026-12-15 01:25 ET",
+      "lastBarNY": "2026-12-15 01:30 ET",
       "open": 26312.25,
       "high": 26474.0,
       "low": 26247.0,
-      "close": 26442.5,
+      "close": 26458.5,
       "ref": 26367.25,
       "range": 227.0,
-      "change": 75.25,
-      "changePct": 0.29,
-      "volume": 48254,
-      "bars": 88,
+      "change": 91.25,
+      "changePct": 0.35,
+      "volume": 48446,
+      "bars": 89,
       "prevComplete": {
         "date": "2026-12-14",
         "open": 26389.75,
@@ -208,18 +208,26 @@
           "open": 26312.25,
           "high": 26474.0,
           "low": 26247.0,
-          "close": 26442.5,
-          "volume": 48254,
-          "bars": 88,
-          "lastTs": 1797315919,
+          "close": 26458.5,
+          "volume": 48446,
+          "bars": 89,
+          "lastTs": 1797316234,
           "range": 227.0,
           "ref": 26367.25,
-          "change": 75.25,
-          "changePct": 0.29
+          "change": 91.25,
+          "changePct": 0.35
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "14:40",
+        "phase": "electronic",
+        "close": 26458.5,
+        "high": 26474.0,
+        "low": 26247.0,
+        "range": 227.0
+      },
       {
         "time": "14:35",
         "phase": "electronic",
@@ -304,14 +312,6 @@
         "time": "13:45",
         "phase": "electronic",
         "close": 26422.0,
-        "high": 26469.5,
-        "low": 26247.0,
-        "range": 222.5
-      },
-      {
-        "time": "13:40",
-        "phase": "electronic",
-        "close": 26449.5,
         "high": 26469.5,
         "low": 26247.0,
         "range": 222.5
@@ -466,7 +466,7 @@
         "high": 129.16,
         "low": 129.16,
         "open": 129.16,
-        "volume": 406985,
+        "volume": 414856,
         "preClose": null,
         "preChangePct": null,
         "postClose": null,
