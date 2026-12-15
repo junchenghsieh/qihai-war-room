@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 09:55:30",
+  "updatedAt": "2026-12-15 10:00:48",
   "tradingCycle": "2026-12-15",
   "activeSession": "day",
   "source": "taifex",
@@ -9,9 +9,9 @@
     "open": 36731.0,
     "high": 36786.0,
     "low": 36057.0,
-    "close": 36228.0,
+    "close": 36148.0,
     "ref": 36731.0,
-    "volume": 21835
+    "volume": 23281
   },
   "night": {
     "open": 37300.0,
@@ -25,11 +25,19 @@
     "open": 37300.0,
     "high": 37719.0,
     "low": 36057.0,
-    "close": 36228.0,
+    "close": 36148.0,
     "ref": 37300.0,
-    "volume": 59203
+    "volume": 60649
   },
   "history": [
+    {
+      "time": "10:00",
+      "session": "day",
+      "close": 36148.0,
+      "high": 36786.0,
+      "low": 36057.0,
+      "range": 729.0
+    },
     {
       "time": "09:55",
       "session": "day",
@@ -117,35 +125,27 @@
       "high": 36786.0,
       "low": 36251.0,
       "range": 535.0
-    },
-    {
-      "time": "09:00",
-      "session": "day",
-      "close": 36266.0,
-      "high": 36786.0,
-      "low": 36259.0,
-      "range": 527.0
     }
   ],
   "us": {
-    "updatedAt": "2026-12-15 09:55:30",
+    "updatedAt": "2026-12-15 10:00:48",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-15",
-      "lastBarNY": "2026-12-14 20:45 ET",
+      "lastBarNY": "2026-12-14 20:50 ET",
       "open": 26312.25,
       "high": 26441.75,
       "low": 26253.0,
-      "close": 26291.75,
+      "close": 26277.25,
       "ref": 26367.25,
       "range": 188.75,
-      "change": -75.5,
-      "changePct": -0.29,
-      "volume": 21045,
-      "bars": 35,
+      "change": -90.0,
+      "changePct": -0.34,
+      "volume": 21938,
+      "bars": 36,
       "prevComplete": {
         "date": "2026-12-14",
         "open": 26389.75,
@@ -222,18 +222,26 @@
           "open": 26312.25,
           "high": 26441.75,
           "low": 26253.0,
-          "close": 26291.75,
-          "volume": 21045,
-          "bars": 35,
-          "lastTs": 1797299129,
+          "close": 26277.25,
+          "volume": 21938,
+          "bars": 36,
+          "lastTs": 1797299441,
           "range": 188.75,
           "ref": 26367.25,
-          "change": -75.5,
-          "changePct": -0.29
+          "change": -90.0,
+          "changePct": -0.34
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "10:00",
+        "phase": "electronic",
+        "close": 26277.25,
+        "high": 26441.75,
+        "low": 26253.0,
+        "range": 188.75
+      },
       {
         "time": "09:55",
         "phase": "electronic",
@@ -318,14 +326,6 @@
         "time": "09:05",
         "phase": "electronic",
         "close": 26338.25,
-        "high": 26441.75,
-        "low": 26295.75,
-        "range": 146.0
-      },
-      {
-        "time": "09:00",
-        "phase": "electronic",
-        "close": 26363.5,
         "high": 26441.75,
         "low": 26295.75,
         "range": 146.0
