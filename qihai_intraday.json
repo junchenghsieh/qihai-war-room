@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 15:45:32",
+  "updatedAt": "2026-12-16 15:50:33",
   "tradingCycle": "2026-12-17",
   "activeSession": "night",
   "source": "taifex",
@@ -17,19 +17,27 @@
     "open": 36896.0,
     "high": 37073.0,
     "low": 36853.0,
-    "close": 37050.0,
+    "close": 37010.0,
     "ref": 36896.0,
-    "volume": 2629
+    "volume": 2800
   },
   "full": {
     "open": 36896.0,
     "high": 37073.0,
     "low": 36853.0,
-    "close": 37050.0,
+    "close": 37010.0,
     "ref": 36896.0,
-    "volume": 2953
+    "volume": 3124
   },
   "history": [
+    {
+      "time": "15:50",
+      "session": "night",
+      "close": 37010.0,
+      "high": 37073.0,
+      "low": 36853.0,
+      "range": 220.0
+    },
     {
       "time": "15:45",
       "session": "night",
@@ -112,27 +120,27 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-16 15:45:32",
+    "updatedAt": "2026-12-16 15:50:33",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-16",
-      "lastBarNY": "2026-12-16 02:35 ET",
-      "open": 26066.0,
+      "lastBarNY": "2026-12-16 02:40 ET",
+      "open": 26067.5,
       "high": 26363.0,
       "low": 25811.5,
-      "close": 26272.5,
+      "close": 26268.25,
       "ref": 26055.25,
       "range": 551.5,
-      "change": 217.25,
-      "changePct": 0.83,
-      "volume": 95785,
-      "bars": 104,
+      "change": 213.0,
+      "changePct": 0.82,
+      "volume": 96126,
+      "bars": 105,
       "prevComplete": {
         "date": "2026-12-15",
-        "open": 26312.0,
+        "open": 26312.25,
         "high": 26579.0,
         "low": 26001.0,
         "close": 26055.25,
@@ -147,7 +155,7 @@
       "recentDays": [
         {
           "date": "2026-12-11",
-          "open": 25821.0,
+          "open": 25822.75,
           "high": 26520.75,
           "low": 25638.25,
           "close": 26322.5,
@@ -155,27 +163,27 @@
           "bars": 203,
           "lastTs": 1797026100,
           "range": 882.5,
-          "ref": 25821.0,
-          "change": 501.5,
+          "ref": 25822.75,
+          "change": 499.75,
           "changePct": 1.94
         },
         {
           "date": "2026-12-14",
           "open": 26389.75,
-          "high": 26767.5,
+          "high": 26770.5,
           "low": 26179.25,
           "close": 26367.25,
           "volume": 587931,
           "bars": 274,
           "lastTs": 1797285300,
-          "range": 588.25,
+          "range": 591.25,
           "ref": 26322.5,
           "change": 44.75,
           "changePct": 0.17
         },
         {
           "date": "2026-12-15",
-          "open": 26312.0,
+          "open": 26312.25,
           "high": 26579.0,
           "low": 26001.0,
           "close": 26055.25,
@@ -189,21 +197,29 @@
         },
         {
           "date": "2026-12-16",
-          "open": 26066.0,
+          "open": 26067.5,
           "high": 26363.0,
           "low": 25811.5,
-          "close": 26272.5,
-          "volume": 95785,
-          "bars": 104,
-          "lastTs": 1797406530,
+          "close": 26268.25,
+          "volume": 96126,
+          "bars": 105,
+          "lastTs": 1797406829,
           "range": 551.5,
           "ref": 26055.25,
-          "change": 217.25,
-          "changePct": 0.83
+          "change": 213.0,
+          "changePct": 0.82
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "15:50",
+        "phase": "electronic",
+        "close": 26268.25,
+        "high": 26363.0,
+        "low": 25811.5,
+        "range": 551.5
+      },
       {
         "time": "15:45",
         "phase": "electronic",
@@ -288,14 +304,6 @@
         "time": "14:55",
         "phase": "electronic",
         "close": 26286.0,
-        "high": 26363.0,
-        "low": 25811.5,
-        "range": 551.5
-      },
-      {
-        "time": "14:50",
-        "phase": "electronic",
-        "close": 26287.0,
         "high": 26363.0,
         "low": 25811.5,
         "range": 551.5
