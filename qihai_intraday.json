@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 14:40:35",
+  "updatedAt": "2026-12-16 14:45:42",
   "tradingCycle": "2026-12-16",
   "activeSession": "day",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-16 14:40:35",
+    "updatedAt": "2026-12-16 14:45:42",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-16",
-      "lastBarNY": "2026-12-16 01:30 ET",
+      "lastBarNY": "2026-12-16 01:35 ET",
       "open": 26066.0,
       "high": 26363.0,
       "low": 25811.5,
-      "close": 26281.5,
+      "close": 26278.25,
       "ref": 26055.25,
       "range": 551.5,
-      "change": 226.25,
-      "changePct": 0.87,
-      "volume": 89985,
-      "bars": 91,
+      "change": 223.0,
+      "changePct": 0.86,
+      "volume": 90261,
+      "bars": 92,
       "prevComplete": {
         "date": "2026-12-15",
         "open": 26312.0,
@@ -208,18 +208,26 @@
           "open": 26066.0,
           "high": 26363.0,
           "low": 25811.5,
-          "close": 26281.5,
-          "volume": 89985,
-          "bars": 91,
-          "lastTs": 1797402632,
+          "close": 26278.25,
+          "volume": 90261,
+          "bars": 92,
+          "lastTs": 1797402940,
           "range": 551.5,
           "ref": 26055.25,
-          "change": 226.25,
-          "changePct": 0.87
+          "change": 223.0,
+          "changePct": 0.86
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "14:45",
+        "phase": "electronic",
+        "close": 26278.25,
+        "high": 26363.0,
+        "low": 25811.5,
+        "range": 551.5
+      },
       {
         "time": "14:40",
         "phase": "electronic",
@@ -307,14 +315,6 @@
         "high": 26363.0,
         "low": 25811.5,
         "range": 551.5
-      },
-      {
-        "time": "13:45",
-        "phase": "electronic",
-        "close": 26308.5,
-        "high": 26363.0,
-        "low": 25853.5,
-        "range": 509.5
       }
     ],
     "leaders": [
