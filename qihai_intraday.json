@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 14:40:33",
+  "updatedAt": "2026-12-18 14:45:34",
   "tradingCycle": "2026-12-18",
   "activeSession": "day",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-18 14:40:33",
+    "updatedAt": "2026-12-18 14:45:34",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-18",
-      "lastBarNY": "2026-12-18 01:30 ET",
+      "lastBarNY": "2026-12-18 01:35 ET",
       "open": 27539.5,
       "high": 27547.0,
       "low": 27371.0,
-      "close": 27407.75,
+      "close": 27403.5,
       "ref": 27545.25,
       "range": 176.0,
-      "change": -137.5,
-      "changePct": -0.5,
-      "volume": 56522,
-      "bars": 72,
+      "change": -141.75,
+      "changePct": -0.51,
+      "volume": 57081,
+      "bars": 73,
       "prevComplete": {
         "date": "2026-12-17",
         "open": 26588.5,
@@ -222,18 +222,26 @@
           "open": 27539.5,
           "high": 27547.0,
           "low": 27371.0,
-          "close": 27407.75,
-          "volume": 56522,
-          "bars": 72,
-          "lastTs": 1797575431,
+          "close": 27403.5,
+          "volume": 57081,
+          "bars": 73,
+          "lastTs": 1797575733,
           "range": 176.0,
           "ref": 27545.25,
-          "change": -137.5,
-          "changePct": -0.5
+          "change": -141.75,
+          "changePct": -0.51
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "14:45",
+        "phase": "electronic",
+        "close": 27403.5,
+        "high": 27547.0,
+        "low": 27371.0,
+        "range": 176.0
+      },
       {
         "time": "14:40",
         "phase": "electronic",
@@ -318,14 +326,6 @@
         "time": "13:50",
         "phase": "electronic",
         "close": 27409.5,
-        "high": 27522.0,
-        "low": 27371.0,
-        "range": 151.0
-      },
-      {
-        "time": "13:45",
-        "phase": "electronic",
-        "close": 27401.25,
         "high": 27522.0,
         "low": 27371.0,
         "range": 151.0
