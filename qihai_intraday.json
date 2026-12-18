@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 06:50:45",
+  "updatedAt": "2026-12-19 06:55:31",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
   "source": "taifex",
@@ -128,7 +128,7 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-19 06:50:45",
+    "updatedAt": "2026-12-19 06:55:31",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
@@ -235,6 +235,14 @@
     },
     "nqHistory": [
       {
+        "time": "06:55",
+        "phase": "closed",
+        "close": 28126.0,
+        "high": 28153.25,
+        "low": 27371.0,
+        "range": 782.25
+      },
+      {
         "time": "06:50",
         "phase": "closed",
         "close": 28126.0,
@@ -321,14 +329,6 @@
         "high": 28153.25,
         "low": 27371.0,
         "range": 782.25
-      },
-      {
-        "time": "05:50",
-        "phase": "electronic",
-        "close": 28105.25,
-        "high": 28153.25,
-        "low": 27371.0,
-        "range": 782.25
       }
     ],
     "leaders": [
@@ -340,11 +340,11 @@
         "high": 141.72,
         "low": 134.57,
         "open": 137.69,
-        "volume": 376303370,
+        "volume": 376380431,
         "preClose": 137.65,
         "preChangePct": -0.09,
-        "postClose": 141.08,
-        "postChangePct": -0.1
+        "postClose": 141.18,
+        "postChangePct": -0.03
       },
       {
         "symbol": "TSM",
@@ -354,11 +354,11 @@
         "high": 357.81,
         "low": 348.32,
         "open": 352.74,
-        "volume": 13112734,
+        "volume": 13113287,
         "preClose": 352.98,
         "preChangePct": -1.15,
-        "postClose": 355.15,
-        "postChangePct": 0.03
+        "postClose": 355.35,
+        "postChangePct": 0.08
       },
       {
         "symbol": "AAPL",
@@ -368,11 +368,11 @@
         "high": 338.8,
         "low": 326.33,
         "open": 331.72,
-        "volume": 146088064,
+        "volume": 146091935,
         "preClose": 332.05,
         "preChangePct": 1.01,
-        "postClose": 337.75,
-        "postChangePct": -0.0
+        "postClose": 337.78,
+        "postChangePct": 0.01
       },
       {
         "symbol": "MSFT",
@@ -382,11 +382,11 @@
         "high": 453.76,
         "low": 441.78,
         "open": 445.22,
-        "volume": 62636289,
+        "volume": 62637733,
         "preClose": 444.64,
         "preChangePct": 1.24,
-        "postClose": 452.54,
-        "postChangePct": 0.09
+        "postClose": 452.31,
+        "postChangePct": 0.04
       },
       {
         "symbol": "AVGO",
@@ -396,10 +396,10 @@
         "high": 395.0,
         "low": 381.96,
         "open": 385.59,
-        "volume": 100261659,
+        "volume": 100263598,
         "preClose": 385.75,
         "preChangePct": -0.85,
-        "postClose": 389.99,
+        "postClose": 389.98,
         "postChangePct": -0.27
       },
       {
@@ -410,11 +410,11 @@
         "high": 716.38,
         "low": 706.7,
         "open": 710.75,
-        "volume": 19651718,
+        "volume": 19651956,
         "preClose": 710.64,
         "preChangePct": 0.97,
-        "postClose": 712.85,
-        "postChangePct": 0.05
+        "postClose": 713.0,
+        "postChangePct": 0.08
       },
       {
         "symbol": "GOOGL",
@@ -424,11 +424,11 @@
         "high": 283.27,
         "low": 276.03,
         "open": 279.32,
-        "volume": 59238415,
+        "volume": 59241550,
         "preClose": 279.24,
         "preChangePct": -0.24,
-        "postClose": 282.96,
-        "postChangePct": 0.17
+        "postClose": 283.01,
+        "postChangePct": 0.19
       },
       {
         "symbol": "AMZN",
@@ -438,10 +438,10 @@
         "high": 266.7,
         "low": 258.89,
         "open": 260.9,
-        "volume": 89561388,
+        "volume": 89565459,
         "preClose": 260.69,
         "preChangePct": 0.49,
-        "postClose": 265.05,
+        "postClose": 265.03,
         "postChangePct": 0.25
       },
       {
@@ -452,11 +452,11 @@
         "high": 393.82,
         "low": 374.59,
         "open": 375.5,
-        "volume": 57165883,
+        "volume": 57169374,
         "preClose": 375.23,
         "preChangePct": -0.21,
-        "postClose": 392.9,
-        "postChangePct": -0.11
+        "postClose": 393.1,
+        "postChangePct": -0.06
       },
       {
         "symbol": "AMD",
@@ -466,11 +466,11 @@
         "high": 515.64,
         "low": 491.23,
         "open": 502.1,
-        "volume": 34979151,
+        "volume": 34983174,
         "preClose": 501.72,
         "preChangePct": -1.08,
-        "postClose": 512.68,
-        "postChangePct": -0.03
+        "postClose": 512.9,
+        "postChangePct": 0.01
       },
       {
         "symbol": "SOXX",
@@ -480,11 +480,11 @@
         "high": 148.79,
         "low": 143.2,
         "open": 145.73,
-        "volume": 37923155,
+        "volume": 37924125,
         "preClose": 145.67,
         "preChangePct": -2.09,
-        "postClose": 148.28,
-        "postChangePct": -0.31
+        "postClose": 148.4,
+        "postChangePct": -0.23
       },
       {
         "symbol": "QQQ",
@@ -494,10 +494,10 @@
         "high": 678.0,
         "low": 663.33,
         "open": 664.88,
-        "volume": 63738510,
+        "volume": 63756922,
         "preClose": 664.95,
         "preChangePct": -0.37,
-        "postClose": 677.83,
+        "postClose": 677.82,
         "postChangePct": -0.01
       },
       {
@@ -508,11 +508,11 @@
         "high": 728.45,
         "low": 714.69,
         "open": 716.97,
-        "volume": 101428385,
+        "volume": 101461858,
         "preClose": 716.94,
         "preChangePct": -0.31,
-        "postClose": 726.97,
-        "postChangePct": -0.06
+        "postClose": 726.9,
+        "postChangePct": -0.07
       }
     ]
   }
