@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18 19:55:28",
+  "updatedAt": "2026-12-18 20:00:52",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
   "source": "taifex",
@@ -15,21 +15,29 @@
   },
   "night": {
     "open": 38670.0,
-    "high": 39139.0,
+    "high": 39161.0,
     "low": 38651.0,
-    "close": 39100.0,
+    "close": 39133.0,
     "ref": 38670.0,
-    "volume": 8748
+    "volume": 9079
   },
   "full": {
     "open": 38670.0,
-    "high": 39139.0,
+    "high": 39161.0,
     "low": 36840.0,
-    "close": 39100.0,
+    "close": 39133.0,
     "ref": 38670.0,
-    "volume": 17106
+    "volume": 17437
   },
   "history": [
+    {
+      "time": "20:00",
+      "session": "night",
+      "close": 39133.0,
+      "high": 39161.0,
+      "low": 38651.0,
+      "range": 510.0
+    },
     {
       "time": "19:55",
       "session": "night",
@@ -117,35 +125,27 @@
       "high": 39139.0,
       "low": 38651.0,
       "range": 488.0
-    },
-    {
-      "time": "19:00",
-      "session": "night",
-      "close": 39009.0,
-      "high": 39139.0,
-      "low": 38651.0,
-      "range": 488.0
     }
   ],
   "us": {
-    "updatedAt": "2026-12-18 19:55:28",
+    "updatedAt": "2026-12-18 20:00:52",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-18",
-      "lastBarNY": "2026-12-18 06:45 ET",
+      "lastBarNY": "2026-12-18 06:50 ET",
       "open": 27539.5,
       "high": 27576.25,
       "low": 27371.0,
-      "close": 27547.0,
+      "close": 27549.5,
       "ref": 27545.25,
       "range": 205.25,
-      "change": 1.75,
-      "changePct": 0.01,
-      "volume": 103344,
-      "bars": 154,
+      "change": 4.25,
+      "changePct": 0.02,
+      "volume": 103701,
+      "bars": 155,
       "prevComplete": {
         "date": "2026-12-17",
         "open": 26588.5,
@@ -222,18 +222,26 @@
           "open": 27539.5,
           "high": 27576.25,
           "low": 27371.0,
-          "close": 27547.0,
-          "volume": 103344,
-          "bars": 154,
-          "lastTs": 1797594318,
+          "close": 27549.5,
+          "volume": 103701,
+          "bars": 155,
+          "lastTs": 1797594647,
           "range": 205.25,
           "ref": 27545.25,
-          "change": 1.75,
-          "changePct": 0.01
+          "change": 4.25,
+          "changePct": 0.02
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "20:00",
+        "phase": "electronic",
+        "close": 27549.5,
+        "high": 27576.25,
+        "low": 27371.0,
+        "range": 205.25
+      },
       {
         "time": "19:55",
         "phase": "electronic",
@@ -321,14 +329,6 @@
         "high": 27576.25,
         "low": 27371.0,
         "range": 205.25
-      },
-      {
-        "time": "19:00",
-        "phase": "electronic",
-        "close": 27523.0,
-        "high": 27576.25,
-        "low": 27371.0,
-        "range": 205.25
       }
     ],
     "leaders": [
@@ -341,8 +341,8 @@
         "low": 130.35,
         "open": 130.41,
         "volume": 391112401,
-        "preClose": 135.94,
-        "preChangePct": -1.33,
+        "preClose": 136.22,
+        "preChangePct": -1.13,
         "postClose": null,
         "postChangePct": null
       },
@@ -355,8 +355,8 @@
         "low": 343.6,
         "open": 344.81,
         "volume": 15959464,
-        "preClose": 350.31,
-        "preChangePct": -1.89,
+        "preClose": 350.21,
+        "preChangePct": -1.92,
         "postClose": null,
         "postChangePct": null
       },
@@ -369,8 +369,8 @@
         "low": 324.96,
         "open": 326.05,
         "volume": 62634341,
-        "preClose": 330.5,
-        "preChangePct": 0.54,
+        "preClose": 330.58,
+        "preChangePct": 0.56,
         "postClose": null,
         "postChangePct": null
       },
@@ -383,8 +383,8 @@
         "low": 430.91,
         "open": 431.29,
         "volume": 35647592,
-        "preClose": 443.59,
-        "preChangePct": 1.0,
+        "preClose": 443.46,
+        "preChangePct": 0.97,
         "postClose": null,
         "postChangePct": null
       },
@@ -397,8 +397,8 @@
         "low": 368.0,
         "open": 369.9,
         "volume": 42659904,
-        "preClose": 384.25,
-        "preChangePct": -1.23,
+        "preClose": 384.24,
+        "preChangePct": -1.24,
         "postClose": null,
         "postChangePct": null
       },
@@ -411,7 +411,7 @@
         "low": 687.5,
         "open": 692.03,
         "volume": 17005483,
-        "preClose": 704.99,
+        "preClose": 705.0,
         "preChangePct": 0.17,
         "postClose": null,
         "postChangePct": null
@@ -425,8 +425,8 @@
         "low": 270.91,
         "open": 271.09,
         "volume": 36452664,
-        "preClose": 278.01,
-        "preChangePct": -0.68,
+        "preClose": 277.8,
+        "preChangePct": -0.76,
         "postClose": null,
         "postChangePct": null
       },
@@ -439,8 +439,8 @@
         "low": 253.87,
         "open": 254.8,
         "volume": 47643285,
-        "preClose": 260.27,
-        "preChangePct": 0.32,
+        "preClose": 259.96,
+        "preChangePct": 0.2,
         "postClose": null,
         "postChangePct": null
       },
@@ -453,8 +453,8 @@
         "low": 371.08,
         "open": 373.05,
         "volume": 26671916,
-        "preClose": 373.64,
-        "preChangePct": -0.64,
+        "preClose": 373.7,
+        "preChangePct": -0.62,
         "postClose": null,
         "postChangePct": null
       },
@@ -467,8 +467,8 @@
         "low": 471.92,
         "open": 473.09,
         "volume": 31411274,
-        "preClose": 497.75,
-        "preChangePct": -1.86,
+        "preClose": 498.4,
+        "preChangePct": -1.73,
         "postClose": null,
         "postChangePct": null
       },
@@ -481,8 +481,8 @@
         "low": 141.65,
         "open": 141.76,
         "volume": 41629772,
-        "preClose": 145.75,
-        "preChangePct": -2.04,
+        "preClose": 145.82,
+        "preChangePct": -1.99,
         "postClose": null,
         "postChangePct": null
       },
@@ -509,8 +509,8 @@
         "low": 704.86,
         "open": 704.91,
         "volume": 76296271,
-        "preClose": 715.25,
-        "preChangePct": -0.54,
+        "preClose": 715.05,
+        "preChangePct": -0.57,
         "postClose": null,
         "postChangePct": null
       }
