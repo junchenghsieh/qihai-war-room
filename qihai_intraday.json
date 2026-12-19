@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 09:15:38",
+  "updatedAt": "2026-12-19 09:20:30",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
   "source": "taifex",
@@ -128,7 +128,7 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-19 09:15:38",
+    "updatedAt": "2026-12-19 09:20:30",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
@@ -235,6 +235,14 @@
     },
     "nqHistory": [
       {
+        "time": "09:20",
+        "phase": "closed",
+        "close": 28126.0,
+        "high": 28153.25,
+        "low": 27371.0,
+        "range": 782.25
+      },
+      {
         "time": "09:15",
         "phase": "closed",
         "close": 28126.0,
@@ -316,14 +324,6 @@
       },
       {
         "time": "08:25",
-        "phase": "closed",
-        "close": 28126.0,
-        "high": 28153.25,
-        "low": 27371.0,
-        "range": 782.25
-      },
-      {
-        "time": "08:20",
         "phase": "closed",
         "close": 28126.0,
         "high": 28153.25,
@@ -483,8 +483,8 @@
         "volume": 38130818,
         "preClose": 145.67,
         "preChangePct": -2.09,
-        "postClose": 149.15,
-        "postChangePct": 0.28
+        "postClose": 149.12,
+        "postChangePct": 0.26
       },
       {
         "symbol": "QQQ",
@@ -511,8 +511,8 @@
         "volume": 101760880,
         "preClose": 716.94,
         "preChangePct": -0.31,
-        "postClose": 728.5,
-        "postChangePct": 0.15
+        "postClose": 728.41,
+        "postChangePct": 0.14
       }
     ]
   }
