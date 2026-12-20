@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 15:15:57",
+  "updatedAt": "2026-12-20 15:20:35",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
   "source": "taifex",
@@ -128,7 +128,7 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-20 15:15:57",
+    "updatedAt": "2026-12-20 15:20:35",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
@@ -221,6 +221,14 @@
     },
     "nqHistory": [
       {
+        "time": "15:20",
+        "phase": "closed",
+        "close": 28118.25,
+        "high": 28153.25,
+        "low": 27371.0,
+        "range": 782.25
+      },
+      {
         "time": "15:15",
         "phase": "closed",
         "close": 28118.25,
@@ -302,14 +310,6 @@
       },
       {
         "time": "14:25",
-        "phase": "closed",
-        "close": 28118.25,
-        "high": 28153.25,
-        "low": 27371.0,
-        "range": 782.25
-      },
-      {
-        "time": "14:20",
         "phase": "closed",
         "close": 28118.25,
         "high": 28153.25,
