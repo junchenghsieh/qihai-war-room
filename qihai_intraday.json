@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-21 03:30:42",
+  "updatedAt": "2026-12-21 03:35:26",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
-  "source": "tradingview",
-  "symbol": "TXF1!",
-  "name": "台指期近一 (TV)",
+  "source": "taifex",
+  "symbol": "TXFA7-M",
+  "name": "臺指期017",
   "day": {
     "open": 36896.0,
     "high": 37080.0,
@@ -14,22 +14,30 @@
     "volume": 8358
   },
   "night": {
-    "open": 36896.0,
-    "high": 37080.0,
-    "low": 36840.0,
-    "close": 36988.0,
-    "ref": 36914.0,
-    "volume": 8358
+    "open": 38670.0,
+    "high": 39766.0,
+    "low": 38651.0,
+    "close": 39571.0,
+    "ref": 38670.0,
+    "volume": 35406
   },
   "full": {
-    "open": 36896.0,
-    "high": 37080.0,
+    "open": 38670.0,
+    "high": 39766.0,
     "low": 36840.0,
-    "close": 36988.0,
-    "ref": 36914.0,
-    "volume": 16716
+    "close": 39571.0,
+    "ref": 38670.0,
+    "volume": 43764
   },
   "history": [
+    {
+      "time": "03:35",
+      "session": "night",
+      "close": 39571.0,
+      "high": 39766.0,
+      "low": 38651.0,
+      "range": 1115.0
+    },
     {
       "time": "03:30",
       "session": "night",
@@ -117,18 +125,10 @@
       "high": 39766.0,
       "low": 38651.0,
       "range": 1115.0
-    },
-    {
-      "time": "02:30",
-      "session": "night",
-      "close": 36988.0,
-      "high": 37080.0,
-      "low": 36840.0,
-      "range": 240.0
     }
   ],
   "us": {
-    "updatedAt": "2026-12-21 03:30:42",
+    "updatedAt": "2026-12-21 03:35:26",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
@@ -221,6 +221,14 @@
     },
     "nqHistory": [
       {
+        "time": "03:35",
+        "phase": "closed",
+        "close": 28118.25,
+        "high": 28153.25,
+        "low": 27371.0,
+        "range": 782.25
+      },
+      {
         "time": "03:30",
         "phase": "closed",
         "close": 28118.25,
@@ -302,14 +310,6 @@
       },
       {
         "time": "02:40",
-        "phase": "closed",
-        "close": 28118.25,
-        "high": 28153.25,
-        "low": 27371.0,
-        "range": 782.25
-      },
-      {
-        "time": "02:30",
         "phase": "closed",
         "close": 28118.25,
         "high": 28153.25,
