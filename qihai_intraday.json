@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21 15:00:48",
+  "updatedAt": "2026-12-21 15:05:29",
   "tradingCycle": "2026-12-22",
   "activeSession": "night",
   "source": "taifex",
@@ -15,21 +15,29 @@
   },
   "night": {
     "open": 39921.0,
-    "high": 39992.0,
+    "high": 40006.0,
     "low": 39903.0,
-    "close": 39966.0,
+    "close": 39946.0,
     "ref": 39921.0,
-    "volume": 160
+    "volume": 597
   },
   "full": {
     "open": 39921.0,
-    "high": 39992.0,
+    "high": 40006.0,
     "low": 39903.0,
-    "close": 39966.0,
+    "close": 39946.0,
     "ref": 39921.0,
-    "volume": 160
+    "volume": 757
   },
   "history": [
+    {
+      "time": "15:05",
+      "session": "night",
+      "close": 39946.0,
+      "high": 40006.0,
+      "low": 39903.0,
+      "range": 103.0
+    },
     {
       "time": "15:00",
       "session": "night",
@@ -40,27 +48,27 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-21 15:00:48",
+    "updatedAt": "2026-12-21 15:05:29",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-21",
-      "lastBarNY": "2026-12-21 01:50 ET",
+      "lastBarNY": "2026-12-21 01:55 ET",
       "open": 28195.0,
       "high": 28290.5,
       "low": 27988.75,
-      "close": 28265.0,
+      "close": 28262.0,
       "ref": 28118.25,
       "range": 301.75,
-      "change": 146.75,
-      "changePct": 0.52,
-      "volume": 49862,
-      "bars": 70,
+      "change": 143.75,
+      "changePct": 0.51,
+      "volume": 61134,
+      "bars": 87,
       "prevComplete": {
         "date": "2026-12-18",
-        "open": 27539.5,
+        "open": 27505.25,
         "high": 28153.25,
         "low": 27371.0,
         "close": 28118.25,
@@ -79,7 +87,7 @@
           "high": 26646.25,
           "low": 26062.0,
           "close": 26564.0,
-          "volume": 652961,
+          "volume": 652962,
           "bars": 203,
           "lastTs": 1797458100,
           "range": 584.25,
@@ -93,8 +101,8 @@
           "high": 27724.25,
           "low": 26500.5,
           "close": 27545.25,
-          "volume": 649923,
-          "bars": 275,
+          "volume": 649922,
+          "bars": 274,
           "lastTs": 1797544500,
           "range": 1223.75,
           "ref": 26564.0,
@@ -103,7 +111,7 @@
         },
         {
           "date": "2026-12-18",
-          "open": 27539.5,
+          "open": 27505.25,
           "high": 28153.25,
           "low": 27371.0,
           "close": 28118.25,
@@ -120,18 +128,26 @@
           "open": 28195.0,
           "high": 28290.5,
           "low": 27988.75,
-          "close": 28265.0,
-          "volume": 49862,
-          "bars": 70,
-          "lastTs": 1797835844,
+          "close": 28262.0,
+          "volume": 61134,
+          "bars": 87,
+          "lastTs": 1797836125,
           "range": 301.75,
           "ref": 28118.25,
-          "change": 146.75,
-          "changePct": 0.52
+          "change": 143.75,
+          "changePct": 0.51
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "15:05",
+        "phase": "electronic",
+        "close": 28262.0,
+        "high": 28290.5,
+        "low": 27988.75,
+        "range": 301.75
+      },
       {
         "time": "15:00",
         "phase": "electronic",
@@ -219,14 +235,6 @@
         "high": 28290.5,
         "low": 27988.75,
         "range": 301.75
-      },
-      {
-        "time": "14:05",
-        "phase": "electronic",
-        "close": 28268.5,
-        "high": 28290.5,
-        "low": 27988.75,
-        "range": 301.75
       }
     ],
     "leaders": [
@@ -294,7 +302,7 @@
         "high": 390.33,
         "low": 390.33,
         "open": 390.33,
-        "volume": 158181,
+        "volume": 158584,
         "preClose": null,
         "preChangePct": null,
         "postClose": null,
@@ -392,7 +400,7 @@
         "high": 676.72,
         "low": 676.72,
         "open": 676.72,
-        "volume": 614143,
+        "volume": 617538,
         "preClose": null,
         "preChangePct": null,
         "postClose": null,
