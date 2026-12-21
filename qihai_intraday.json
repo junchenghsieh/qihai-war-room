@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21 08:30:40",
+  "updatedAt": "2026-12-21 08:35:25",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-21 08:30:40",
+    "updatedAt": "2026-12-21 08:35:25",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-21",
-      "lastBarNY": "2026-12-20 19:20 ET",
+      "lastBarNY": "2026-12-20 19:25 ET",
       "open": 28195.0,
       "high": 28204.5,
       "low": 28132.25,
-      "close": 28179.5,
+      "close": 28177.0,
       "ref": 28118.25,
       "range": 72.25,
-      "change": 61.25,
-      "changePct": 0.22,
-      "volume": 8788,
-      "bars": 16,
+      "change": 58.75,
+      "changePct": 0.21,
+      "volume": 9482,
+      "bars": 17,
       "prevComplete": {
         "date": "2026-12-18",
         "open": 27505.25,
@@ -222,18 +222,26 @@
           "open": 28195.0,
           "high": 28204.5,
           "low": 28132.25,
-          "close": 28179.5,
-          "volume": 8788,
-          "bars": 16,
-          "lastTs": 1797812438,
+          "close": 28177.0,
+          "volume": 9482,
+          "bars": 17,
+          "lastTs": 1797812722,
           "range": 72.25,
           "ref": 28118.25,
-          "change": 61.25,
-          "changePct": 0.22
+          "change": 58.75,
+          "changePct": 0.21
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "08:35",
+        "phase": "electronic",
+        "close": 28177.0,
+        "high": 28204.5,
+        "low": 28132.25,
+        "range": 72.25
+      },
       {
         "time": "08:30",
         "phase": "electronic",
@@ -318,14 +326,6 @@
         "time": "07:40",
         "phase": "electronic",
         "close": 28183.25,
-        "high": 28204.5,
-        "low": 28149.75,
-        "range": 54.75
-      },
-      {
-        "time": "07:35",
-        "phase": "electronic",
-        "close": 28182.25,
         "high": 28204.5,
         "low": 28149.75,
         "range": 54.75
