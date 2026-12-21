@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21 08:05:29",
+  "updatedAt": "2026-12-21 08:10:37",
   "tradingCycle": "2026-12-21",
   "activeSession": "night",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-21 08:05:29",
+    "updatedAt": "2026-12-21 08:10:37",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-21",
-      "lastBarNY": "2026-12-20 18:55 ET",
+      "lastBarNY": "2026-12-20 19:00 ET",
       "open": 28195.0,
       "high": 28204.5,
       "low": 28149.75,
-      "close": 28198.75,
+      "close": 28176.75,
       "ref": 28118.25,
       "range": 54.75,
-      "change": 80.5,
-      "changePct": 0.29,
-      "volume": 4774,
-      "bars": 11,
+      "change": 58.5,
+      "changePct": 0.21,
+      "volume": 5069,
+      "bars": 12,
       "prevComplete": {
         "date": "2026-12-18",
         "open": 27505.25,
@@ -222,18 +222,26 @@
           "open": 28195.0,
           "high": 28204.5,
           "low": 28149.75,
-          "close": 28198.75,
-          "volume": 4774,
-          "bars": 11,
-          "lastTs": 1797810924,
+          "close": 28176.75,
+          "volume": 5069,
+          "bars": 12,
+          "lastTs": 1797811235,
           "range": 54.75,
           "ref": 28118.25,
-          "change": 80.5,
-          "changePct": 0.29
+          "change": 58.5,
+          "changePct": 0.21
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "08:10",
+        "phase": "electronic",
+        "close": 28176.75,
+        "high": 28204.5,
+        "low": 28149.75,
+        "range": 54.75
+      },
       {
         "time": "08:05",
         "phase": "electronic",
@@ -316,14 +324,6 @@
       },
       {
         "time": "07:15",
-        "phase": "electronic",
-        "close": 28118.25,
-        "high": 28118.25,
-        "low": 28118.25,
-        "range": 0.0
-      },
-      {
-        "time": "07:10",
         "phase": "electronic",
         "close": 28118.25,
         "high": 28118.25,
