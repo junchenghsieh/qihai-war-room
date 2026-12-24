@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 16:20:36",
+  "updatedAt": "2026-12-24 16:25:49",
   "tradingCycle": "2026-12-25",
   "activeSession": "night",
   "source": "taifex",
@@ -17,19 +17,27 @@
     "open": 38190.0,
     "high": 38353.0,
     "low": 38190.0,
-    "close": 38287.0,
+    "close": 38295.0,
     "ref": 38190.0,
-    "volume": 1597
+    "volume": 1636
   },
   "full": {
     "open": 38190.0,
     "high": 38353.0,
     "low": 38190.0,
-    "close": 38287.0,
+    "close": 38295.0,
     "ref": 38190.0,
-    "volume": 1732
+    "volume": 1771
   },
   "history": [
+    {
+      "time": "16:25",
+      "session": "night",
+      "close": 38295.0,
+      "high": 38353.0,
+      "low": 38190.0,
+      "range": 163.0
+    },
     {
       "time": "16:20",
       "session": "night",
@@ -117,18 +125,10 @@
       "high": 38303.0,
       "low": 38190.0,
       "range": 113.0
-    },
-    {
-      "time": "15:25",
-      "session": "night",
-      "close": 38283.0,
-      "high": 38303.0,
-      "low": 38190.0,
-      "range": 113.0
     }
   ],
   "us": {
-    "updatedAt": "2026-12-24 16:20:36",
+    "updatedAt": "2026-12-24 16:25:49",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
@@ -235,6 +235,14 @@
     },
     "nqHistory": [
       {
+        "time": "16:25",
+        "phase": "electronic",
+        "close": 28152.0,
+        "high": 28257.25,
+        "low": 28057.75,
+        "range": 199.5
+      },
+      {
         "time": "16:20",
         "phase": "electronic",
         "close": 28152.0,
@@ -316,14 +324,6 @@
       },
       {
         "time": "15:30",
-        "phase": "electronic",
-        "close": 28152.0,
-        "high": 28257.25,
-        "low": 28057.75,
-        "range": 199.5
-      },
-      {
-        "time": "15:25",
         "phase": "electronic",
         "close": 28152.0,
         "high": 28257.25,
@@ -480,7 +480,7 @@
         "high": 143.63,
         "low": 138.18,
         "open": 138.77,
-        "volume": 20150662,
+        "volume": 20149388,
         "preClose": 138.76,
         "preChangePct": -1.32,
         "postClose": 141.81,
