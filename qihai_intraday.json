@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28 07:15:33",
+  "updatedAt": "2026-12-28 07:20:51",
   "tradingCycle": "2026-12-28",
   "activeSession": "night",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-28 07:15:33",
+    "updatedAt": "2026-12-28 07:20:51",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-28",
-      "lastBarNY": "2026-12-27 18:05 ET",
+      "lastBarNY": "2026-12-27 18:10 ET",
       "open": 28240.75,
       "high": 28283.0,
       "low": 28172.25,
-      "close": 28187.0,
+      "close": 28176.75,
       "ref": 28267.25,
       "range": 110.75,
-      "change": -80.25,
-      "changePct": -0.28,
-      "volume": 1259,
-      "bars": 3,
+      "change": -90.5,
+      "changePct": -0.32,
+      "volume": 1963,
+      "bars": 4,
       "prevComplete": {
         "date": "2026-12-24",
         "open": 28217.75,
@@ -222,18 +222,26 @@
           "open": 28240.75,
           "high": 28283.0,
           "low": 28172.25,
-          "close": 28187.0,
-          "volume": 1259,
-          "bars": 3,
-          "lastTs": 1798412731,
+          "close": 28176.75,
+          "volume": 1963,
+          "bars": 4,
+          "lastTs": 1798413049,
           "range": 110.75,
           "ref": 28267.25,
-          "change": -80.25,
-          "changePct": -0.28
+          "change": -90.5,
+          "changePct": -0.32
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "07:20",
+        "phase": "electronic",
+        "close": 28176.75,
+        "high": 28283.0,
+        "low": 28172.25,
+        "range": 110.75
+      },
       {
         "time": "07:15",
         "phase": "electronic",
