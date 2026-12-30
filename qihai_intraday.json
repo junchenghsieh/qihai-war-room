@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 13:10:45",
+  "updatedAt": "2026-12-30 13:15:37",
   "tradingCycle": "2026-12-30",
   "activeSession": "day",
   "source": "taifex",
@@ -7,11 +7,11 @@
   "name": "臺指期017",
   "day": {
     "open": 38856.0,
-    "high": 39213.0,
+    "high": 39329.0,
     "low": 38580.0,
-    "close": 39200.0,
+    "close": 39291.0,
     "ref": 38856.0,
-    "volume": 33932
+    "volume": 35725
   },
   "night": {
     "open": 39079.0,
@@ -23,13 +23,21 @@
   },
   "full": {
     "open": 39079.0,
-    "high": 39303.0,
+    "high": 39329.0,
     "low": 38580.0,
-    "close": 39200.0,
+    "close": 39291.0,
     "ref": 39079.0,
-    "volume": 57580
+    "volume": 59373
   },
   "history": [
+    {
+      "time": "13:15",
+      "session": "day",
+      "close": 39291.0,
+      "high": 39329.0,
+      "low": 38580.0,
+      "range": 749.0
+    },
     {
       "time": "13:10",
       "session": "day",
@@ -117,18 +125,10 @@
       "high": 39150.0,
       "low": 38580.0,
       "range": 570.0
-    },
-    {
-      "time": "12:15",
-      "session": "day",
-      "close": 39048.0,
-      "high": 39150.0,
-      "low": 38580.0,
-      "range": 570.0
     }
   ],
   "us": {
-    "updatedAt": "2026-12-30 13:10:45",
+    "updatedAt": "2026-12-30 13:15:37",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
@@ -221,6 +221,14 @@
     },
     "nqHistory": [
       {
+        "time": "13:15",
+        "phase": "electronic",
+        "close": 28056.0,
+        "high": 28056.0,
+        "low": 27977.0,
+        "range": 79.0
+      },
+      {
         "time": "13:10",
         "phase": "electronic",
         "close": 28056.0,
@@ -304,14 +312,6 @@
         "time": "12:20",
         "phase": "electronic",
         "close": 28045.5,
-        "high": 28120.75,
-        "low": 27973.5,
-        "range": 147.25
-      },
-      {
-        "time": "12:15",
-        "phase": "electronic",
-        "close": 28036.0,
         "high": 28120.75,
         "low": 27973.5,
         "range": 147.25
@@ -438,7 +438,7 @@
         "high": 389.6,
         "low": 382.97,
         "open": 385.59,
-        "volume": 15708105,
+        "volume": 15708054,
         "preClose": 385.53,
         "preChangePct": -0.08,
         "postClose": 383.5,
