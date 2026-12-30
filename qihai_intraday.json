@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30 14:45:50",
+  "updatedAt": "2026-12-30 14:50:37",
   "tradingCycle": "2026-12-30",
   "activeSession": "day",
   "source": "taifex",
@@ -128,24 +128,24 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-30 14:45:50",
+    "updatedAt": "2026-12-30 14:50:37",
     "nq": {
       "source": "yahoo_5m_cme",
       "symbol": "NQ=F",
       "name": "小那斯達克近月 (NQ)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-30",
-      "lastBarNY": "2026-12-30 01:35 ET",
+      "lastBarNY": "2026-12-30 01:40 ET",
       "open": 28001.0,
       "high": 28169.5,
       "low": 27973.5,
-      "close": 28133.5,
+      "close": 28132.75,
       "ref": 28009.5,
       "range": 196.0,
-      "change": 124.0,
+      "change": 123.25,
       "changePct": 0.44,
-      "volume": 40811,
-      "bars": 92,
+      "volume": 41139,
+      "bars": 93,
       "prevComplete": {
         "date": "2026-12-29",
         "open": 28211.0,
@@ -208,18 +208,26 @@
           "open": 28001.0,
           "high": 28169.5,
           "low": 27973.5,
-          "close": 28133.5,
-          "volume": 40811,
-          "bars": 92,
-          "lastTs": 1798612548,
+          "close": 28132.75,
+          "volume": 41139,
+          "bars": 93,
+          "lastTs": 1798612830,
           "range": 196.0,
           "ref": 28009.5,
-          "change": 124.0,
+          "change": 123.25,
           "changePct": 0.44
         }
       ]
     },
     "nqHistory": [
+      {
+        "time": "14:50",
+        "phase": "electronic",
+        "close": 28132.75,
+        "high": 28169.5,
+        "low": 27973.5,
+        "range": 196.0
+      },
       {
         "time": "14:45",
         "phase": "electronic",
@@ -304,14 +312,6 @@
         "time": "13:55",
         "phase": "electronic",
         "close": 28140.25,
-        "high": 28169.5,
-        "low": 27973.5,
-        "range": 196.0
-      },
-      {
-        "time": "13:50",
-        "phase": "electronic",
-        "close": 28134.0,
         "high": 28169.5,
         "low": 27973.5,
         "range": 196.0
