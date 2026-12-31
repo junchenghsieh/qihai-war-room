@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 15:30:37",
+  "updatedAt": "2026-12-31 15:35:26",
   "tradingCycle": "2027-01-01",
   "activeSession": "night",
   "source": "taifex",
@@ -17,19 +17,27 @@
     "open": 38780.0,
     "high": 38819.0,
     "low": 38652.0,
-    "close": 38714.0,
+    "close": 38731.0,
     "ref": 38780.0,
-    "volume": 1532
+    "volume": 1800
   },
   "full": {
     "open": 38780.0,
     "high": 38819.0,
     "low": 38652.0,
-    "close": 38714.0,
+    "close": 38731.0,
     "ref": 38780.0,
-    "volume": 1914
+    "volume": 2182
   },
   "history": [
+    {
+      "time": "15:35",
+      "session": "night",
+      "close": 38731.0,
+      "high": 38819.0,
+      "low": 38652.0,
+      "range": 167.0
+    },
     {
       "time": "15:30",
       "session": "night",
@@ -88,28 +96,36 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-31 15:30:37",
+    "updatedAt": "2026-12-31 15:35:26",
     "nq": {
       "source": "tradingview",
       "symbol": "NQ1!",
       "name": "小那斯達克近一 (TV)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-31",
-      "lastBarNY": "2026-12-31 02:30 ET",
+      "lastBarNY": "2026-12-31 02:35 ET",
       "open": 27810.5,
       "high": 27884.0,
       "low": 27710.0,
-      "close": 27714.25,
+      "close": 27722.25,
       "ref": 27819.25,
       "range": 174.0,
-      "change": -105.0,
-      "changePct": -0.38,
-      "volume": 39165,
+      "change": -97.0,
+      "changePct": -0.35,
+      "volume": 39342,
       "bars": 0,
       "prevComplete": null,
       "recentDays": []
     },
     "nqHistory": [
+      {
+        "time": "15:35",
+        "phase": "electronic",
+        "close": 27722.25,
+        "high": 27884.0,
+        "low": 27710.0,
+        "range": 174.0
+      },
       {
         "time": "15:30",
         "phase": "electronic",
@@ -197,14 +213,6 @@
         "high": 27884.0,
         "low": 27751.5,
         "range": 132.5
-      },
-      {
-        "time": "14:35",
-        "phase": "electronic",
-        "close": 27762.75,
-        "high": 27884.0,
-        "low": 27760.25,
-        "range": 123.75
       }
     ],
     "leaders": [
