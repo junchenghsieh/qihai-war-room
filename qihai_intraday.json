@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 14:10:36",
+  "updatedAt": "2026-12-31 14:15:39",
   "tradingCycle": "2026-12-31",
   "activeSession": "day",
   "source": "taifex",
@@ -128,28 +128,36 @@
     }
   ],
   "us": {
-    "updatedAt": "2026-12-31 14:10:36",
+    "updatedAt": "2026-12-31 14:15:39",
     "nq": {
       "source": "tradingview",
       "symbol": "NQ1!",
       "name": "小那斯達克近一 (TV)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-31",
-      "lastBarNY": "2026-12-31 01:10 ET",
+      "lastBarNY": "2026-12-31 01:15 ET",
       "open": 27810.5,
       "high": 27884.0,
       "low": 27764.5,
-      "close": 27783.25,
+      "close": 27770.25,
       "ref": 27819.25,
       "range": 119.5,
-      "change": -36.0,
-      "changePct": -0.13,
-      "volume": 34446,
+      "change": -49.0,
+      "changePct": -0.18,
+      "volume": 34876,
       "bars": 0,
       "prevComplete": null,
       "recentDays": []
     },
     "nqHistory": [
+      {
+        "time": "14:15",
+        "phase": "electronic",
+        "close": 27770.25,
+        "high": 27884.0,
+        "low": 27764.5,
+        "range": 119.5
+      },
       {
         "time": "14:10",
         "phase": "electronic",
@@ -234,14 +242,6 @@
         "time": "13:20",
         "phase": "electronic",
         "close": 27802.0,
-        "high": 27884.0,
-        "low": 27764.5,
-        "range": 119.5
-      },
-      {
-        "time": "13:15",
-        "phase": "electronic",
-        "close": 27815.75,
         "high": 27884.0,
         "low": 27764.5,
         "range": 119.5
