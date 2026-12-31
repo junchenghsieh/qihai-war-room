@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 13:25:30",
+  "updatedAt": "2026-12-31 13:30:44",
   "tradingCycle": "2026-12-31",
   "activeSession": "day",
   "source": "taifex",
@@ -9,9 +9,9 @@
     "open": 38425.0,
     "high": 39205.0,
     "low": 38424.0,
-    "close": 39002.0,
+    "close": 38922.0,
     "ref": 38425.0,
-    "volume": 34176
+    "volume": 35239
   },
   "night": {
     "open": 39178.0,
@@ -25,11 +25,19 @@
     "open": 39178.0,
     "high": 39358.0,
     "low": 38215.0,
-    "close": 39002.0,
+    "close": 38922.0,
     "ref": 39178.0,
-    "volume": 62611
+    "volume": 63674
   },
   "history": [
+    {
+      "time": "13:30",
+      "session": "day",
+      "close": 38922.0,
+      "high": 39205.0,
+      "low": 38424.0,
+      "range": 781.0
+    },
     {
       "time": "13:25",
       "session": "day",
@@ -117,39 +125,39 @@
       "high": 39205.0,
       "low": 38424.0,
       "range": 781.0
-    },
-    {
-      "time": "12:30",
-      "session": "day",
-      "close": 39062.0,
-      "high": 39205.0,
-      "low": 38424.0,
-      "range": 781.0
     }
   ],
   "us": {
-    "updatedAt": "2026-12-31 13:25:30",
+    "updatedAt": "2026-12-31 13:30:44",
     "nq": {
       "source": "tradingview",
       "symbol": "NQ1!",
       "name": "小那斯達克近一 (TV)",
       "sessionPhase": "electronic",
       "cmeDate": "2026-12-31",
-      "lastBarNY": "2026-12-31 00:25 ET",
+      "lastBarNY": "2026-12-31 00:30 ET",
       "open": 27810.5,
       "high": 27884.0,
       "low": 27764.5,
-      "close": 27790.25,
+      "close": 27775.5,
       "ref": 27819.25,
       "range": 119.5,
-      "change": -29.0,
-      "changePct": -0.1,
-      "volume": 31184,
+      "change": -43.75,
+      "changePct": -0.16,
+      "volume": 32105,
       "bars": 0,
       "prevComplete": null,
       "recentDays": []
     },
     "nqHistory": [
+      {
+        "time": "13:30",
+        "phase": "electronic",
+        "close": 27775.5,
+        "high": 27884.0,
+        "low": 27764.5,
+        "range": 119.5
+      },
       {
         "time": "13:25",
         "phase": "electronic",
@@ -234,14 +242,6 @@
         "time": "12:35",
         "phase": "electronic",
         "close": 27808.75,
-        "high": 27884.0,
-        "low": 27764.5,
-        "range": 119.5
-      },
-      {
-        "time": "12:30",
-        "phase": "electronic",
-        "close": 27810.25,
         "high": 27884.0,
         "low": 27764.5,
         "range": 119.5
