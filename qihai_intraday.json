@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 09:15:30",
+  "updatedAt": "2027-01-01 09:20:28",
   "tradingCycle": "2027-01-01",
   "activeSession": "day",
   "source": "tradingview",
@@ -30,6 +30,14 @@
     "volume": 51718
   },
   "history": [
+    {
+      "time": "09:20",
+      "session": "day",
+      "close": 38366.0,
+      "high": 39041.0,
+      "low": 38065.0,
+      "range": 976.0
+    },
     {
       "time": "09:15",
       "session": "day",
@@ -117,25 +125,17 @@
       "high": 39041.0,
       "low": 38065.0,
       "range": 976.0
-    },
-    {
-      "time": "05:00",
-      "session": "night",
-      "close": 38366.0,
-      "high": 39041.0,
-      "low": 38065.0,
-      "range": 976.0
     }
   ],
   "us": {
-    "updatedAt": "2027-01-01 09:15:30",
+    "updatedAt": "2027-01-01 09:20:28",
     "nq": {
       "source": "tradingview",
       "symbol": "NQ1!",
       "name": "小那斯達克近一 (TV)",
       "sessionPhase": "electronic",
       "cmeDate": "2027-01-01",
-      "lastBarNY": "2026-12-31 20:15 ET",
+      "lastBarNY": "2026-12-31 20:20 ET",
       "open": 27810.5,
       "high": 27884.0,
       "low": 27267.0,
@@ -150,6 +150,14 @@
       "recentDays": []
     },
     "nqHistory": [
+      {
+        "time": "09:20",
+        "phase": "electronic",
+        "close": 27493.25,
+        "high": 27884.0,
+        "low": 27267.0,
+        "range": 617.0
+      },
       {
         "time": "09:15",
         "phase": "electronic",
@@ -237,14 +245,6 @@
         "high": 27884.0,
         "low": 27267.0,
         "range": 617.0
-      },
-      {
-        "time": "08:20",
-        "phase": "electronic",
-        "close": 27493.25,
-        "high": 27884.0,
-        "low": 27267.0,
-        "range": 617.0
       }
     ],
     "leaders": [
@@ -301,8 +301,8 @@
         "volume": 14586828,
         "preClose": 461.67,
         "preChangePct": -0.11,
-        "postClose": 456.56,
-        "postChangePct": -0.16
+        "postClose": 456.51,
+        "postChangePct": -0.17
       },
       {
         "symbol": "AVGO",
@@ -371,7 +371,7 @@
         "volume": 24273215,
         "preClose": 387.44,
         "preChangePct": -0.03,
-        "postClose": 389.59,
+        "postClose": 389.6,
         "postChangePct": -0.1
       },
       {
@@ -385,7 +385,7 @@
         "volume": 15787144,
         "preClose": 469.61,
         "preChangePct": -0.73,
-        "postClose": 465.03,
+        "postClose": 465.01,
         "postChangePct": -0.29
       },
       {
@@ -399,8 +399,8 @@
         "volume": 19500665,
         "preClose": 136.93,
         "preChangePct": -0.65,
-        "postClose": 135.37,
-        "postChangePct": -0.22
+        "postClose": 135.38,
+        "postChangePct": -0.21
       },
       {
         "symbol": "QQQ",
@@ -413,7 +413,7 @@
         "volume": 34306959,
         "preClose": 668.18,
         "preChangePct": -0.22,
-        "postClose": 661.96,
+        "postClose": 661.97,
         "postChangePct": -0.08
       },
       {
@@ -427,8 +427,8 @@
         "volume": 65498983,
         "preClose": 728.31,
         "preChangePct": -0.18,
-        "postClose": 722.55,
-        "postChangePct": -0.12
+        "postClose": 722.47,
+        "postChangePct": -0.13
       }
     ]
   }
